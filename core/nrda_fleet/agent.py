@@ -1990,6 +1990,10 @@ class EdgeAgent:
                 return
             if self._in_station(self.rid):
                 return
+            if self.goal and self.goal in self.site.stations:
+                gst = self.site.stations[self.goal]
+                if math.hypot(self.pose[0] - gst.x, self.pose[1] - gst.y) <= 2.5:
+                    return  # let robot finish docking into its goal bay instead of rerouting away from it
             self._rhcr_reroute_t = self.t
             k, i = d.avoid_res
             self._forbid_resource(k, i)

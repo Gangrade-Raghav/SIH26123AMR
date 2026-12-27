@@ -133,3 +133,21 @@ def test_go_park_prefers_assigned_home_station(world):
     goals.clear()
     ag._go_park()
     assert len(goals) == 1 and goals[0][1] == "to_park" and goals[0][0] != "REST_W6"
+
+
+def test_gd_rhcr_skips_reroute_near_goal_station(world):
+    from nrda_fleet.gd_rhcr import Directive, RHCRPlan
+
+    ag = _agent(world, "AMR_12", start="REST_E1")
+    gst = ag.site.stations["REST_E1"]
+    ag.goal = "REST_E1"
+    ag.mode = "to_park"
+    ag.t = 100.0
+    ag.pose = (gst.x - 1.8, gst.y + 0.5, 0.0)  # within 2.5 m of REST_E1
+    calls = []
+    ag._forbid_resource = lambda k, i: calls.append(("forbid", k, i))
+    ag._reroute = lambda reason="": calls.append(("reroute", reason))
+    plan = RHCRPlan("rhcr:AMR_9:1000", "AMR_9", ("AMR_9", "AMR_12"), 100.0, 104.0,
+                    (Directive("AMR_9", "pass"), Directive("AMR_12", "reroute", 8.7, ("VE/A", 61))))
+    ag._gd_rhcr_on_plan(plan)
+    assert calls == []
