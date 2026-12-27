@@ -3,7 +3,7 @@
   <name>nrda_fleet_ros</name>
   <version>1.0.0</version>
   <description>NRDA-FA on ROS 2: one edge agent per AMR, lidar emulator, independent safety monitor, fleet visualisation and the web operations console</description>
-  <maintainer email="vaadi9902@gmail.com">NRDA</maintainer>
+  <maintainer email="gangraderaghav1@gmail.com">Raghav Gangrade</maintainer>
   <license>Proprietary</license>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>nrda_core</exec_depend>
