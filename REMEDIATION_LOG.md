@@ -289,3 +289,19 @@ Observed in `52:59` live Gazebo run (**`120/120` delivered, `0` RR collisions, `
 - **`E00019` (`AMR_9` vs. `charger_E2_tower_141`, `rel=0.0`):** Added `"to_park"` to `safety_monitor_node.py:91` charger-docking ignore tuple (`("charging", "parked", "to_charger", "to_park")`) so returning home to an assigned charger bay is ignored identically to `"to_charger"`.
 - **`E00016` (`AMR_10` vs. `ops_glass_290`, `rel=0.19`):** Nudged `REST_W5` east (`x: -30.93 → -30.25`) in `ros2_ws/src/nrds_warehouse_sim/config/fleet.yaml` so `AMR_10`'s rear clears the `ops_glass_289`/`290` doorway plane (`x = -31.0`).
 - Relaunched live Gazebo simulation (`./nrda.sh sim scenario:=nominal`).
+
+### Post-Freeze Hotfixes — Docking, Deadlock Escapes & Transitive DRP Hold (2026-12-27)
+- **`b399171` (`v3.1.1-phase-g-frozen`) — Near-Goal `GD-RHCR` Skip:** Skipped proactive `GD-RHCR` reroutes within `2.5 m` of `self.goal` in `core/nrda_fleet/agent.py` so robots finish docking into their goal bays (`AMR_12` → `REST_E1`). Added `test_gd_rhcr_skips_reroute_near_goal_station` (`core/tests/test_gd_rhcr.py`: **8/8 passed**).
+- **`b85a4f5` — Deadlock / Freeze Escape Fixes:**
+  - Added `_escape_move()` + `_peer_body_clear()` in `core/nrda_fleet/agent.py`: when `_back_off(t, 0.8)` is rejected by peer booking cells, tries shorter reverse (`0.5 m`, `0.35 m`) and forward creep (`0.5 m`, `0.35 m`) checked against static geometry and physical peer bodies (allowing moves that strictly increase separation from close peers). Wired into `_drp_tick()` (`rotation guard`), `_drp_on_plan()` (`reroute` under `rotation guard`), and `_drp_timeout()` (post-escalation).
+  - Cleared stale `_drp_escalated[key]` in `_drp_tick()` once the `20.0 s` cooldown elapses so escalated groups retry autonomously instead of locking out forever (keeping `_drp_escalated` populated during cooldown to prevent replay spam).
+  - Preserved `_wait_since` across `_go()` reroutes to the same goal when the robot has moved `< 0.5 m`, so reroute loops no longer starve `patience` / `bypass_trigger`.
+  - Updated `standoff.request()` in `core/nrda_fleet/standoff.py` to hand control back to L3 (`session.gave_up`, clear `book.extra`, `15.0 s` `_l2_retry` cooldown, `_reroute()`) once `MAX_ATTEMPTS` is exhausted.
+  - Updated `_gd_rhcr_tick()` in `core/nrda_fleet/agent.py` to pass `_effective_priority()` (PIBT-TP dead-end exit + bounded priority inheritance) for both `self` and peers.
+  - Kept `_drp_supervise()`'s `backoffs_done >= mv.dist - 0.1` contract intact to honor `test_drp_rungs.py:test_partial_backoff_is_not_mistaken_for_completed_clearance`.
+  - Added `core/tests/test_deadlock_escapes.py` (6 regression tests) and updated the `_escape_move` stub in `core/tests/test_deadlock.py`.
+- **`39c2bab` — Transitive DRP Hold Cycle Prevention:**
+  - Diagnosed live 2-hop self-inflicted cycle `AMR_1 (DRP hold) -> AMR_3 -> AMR_4 -> AMR_1` at `charger_A1`/`A2` where `AMR_1` had `first_wait = ''`.
+  - Added `_waits_on_me_transitively()` (bounded BFS over peer `waiting_for` edges) in `core/nrda_fleet/agent.py` and checked it in both `_drp_on_plan()` (skip `hold` if the priority robot waits on us transitively) and `_drp_tick()` (release active `hold` immediately if a transitive wait appears).
+  - Added `test_drp_hold_skipped_and_released_on_transitive_wait` in `core/tests/test_deadlock_escapes.py`.
+  - Verified: affected suites (`test_deadlock.py`, `test_deadlock_escapes.py`, `test_drp_rungs.py`, `test_standoff_wiring.py`, `test_gd_rhcr.py`) **78/78 passed** (`448` total core tests).
