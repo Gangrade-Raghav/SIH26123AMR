@@ -26,6 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 import rclpy
+from diagnostic_msgs.msg import DiagnosticArray
 from ament_index_python.packages import get_package_share_directory
 from rclpy.node import Node
 from rclpy.parameter import Parameter
@@ -68,6 +69,8 @@ class Gateway(Node):
         self.site, self.graph = load_site()
         self.ledger = FleetLedger()
         self.lock = threading.Lock()
+        self.control_diag: dict[str, dict] = {}
+        self.create_subscription(DiagnosticArray, "/diagnostics", self._on_diagnostics, 20)
         self._pubs = {cls: self.create_publisher(ROS_TYPE[cls], TOPIC[cls], qos_for(cls))
                       for cls in (B.TaskMsg, B.ControlMsg)}
         self.obs_pub = self.create_publisher(ObstacleList, "/fleet/obstacles", QOS_LATCHED)
@@ -154,14 +157,28 @@ class Gateway(Node):
 
     def _save_run(self) -> None:
         os.makedirs(self.run_dir, exist_ok=True)
+        # Capture full diagnostic context, not only aggregate KPIs. snapshot()
+        # takes the lock itself, so call it before the non-reentrant lock below.
+        snapshot = self.snapshot()
         with self.lock:
             data = {"run_id": self.run_id, "backend": "gazebo",
                     "kpis": self.ledger.kpis(), "tasks": [r.as_dict() for r in self.ledger.tasks.values()],
-                    "safety_events": [e.__dict__ for e in self.ledger.safety]}
+                    "safety_events": [e.__dict__ for e in self.ledger.safety], "snapshot": snapshot}
         tmp = os.path.join(self.run_dir, f".{self.run_id}.json")
         with open(tmp, "w") as f:
             json.dump(data, f, indent=1, default=str)
         os.replace(tmp, os.path.join(self.run_dir, f"{self.run_id}.json"))
+
+    def _on_diagnostics(self, msg) -> None:
+        """Retain each agent's actual command owner and stop reason for postmortems."""
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        with self.lock:
+            for status in msg.status:
+                if not status.name.startswith("nrda/") or not status.hardware_id.startswith("AMR_"):
+                    continue
+                self.control_diag[status.hardware_id] = {
+                    "stamp": stamp, "mode": status.message,
+                    "values": {entry.key: entry.value for entry in status.values}}
 
     # ------------------------------------------------------------------ views
 
@@ -174,7 +191,8 @@ class Gateway(Node):
                            compute_ms=s.compute_ms, stale=(L.t - s.stamp) > 3.0,
                            age=round(max(L.t - s.stamp, 0.0), 2),  # s since this robot's last report
                            path=[[round(float(p[0]), 2), round(float(p[1]), 2)] for p in s.path][:30],
-                           safety=dict(L.per_robot.get(s.robot_id, {})))
+                           safety=dict(L.per_robot.get(s.robot_id, {})),
+                           control=self.control_diag.get(s.robot_id, {}))
                       for s in sorted(L.robots.values(), key=lambda s: int(s.robot_id.split("_")[1]))]
             tasks = [r.as_dict() for r in list(L.tasks.values())[-150:]]
             out = {"t": round(L.t, 2), "robots": robots, "kpis": L.kpis(),

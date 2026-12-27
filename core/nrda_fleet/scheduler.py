@@ -131,6 +131,7 @@ class Scheduler:
     hold_step: float = 0.1
     max_iter: int = 25
     horizon_wait: float = 120.0
+    green_wave: bool = True  # Phase F3: smoothly slow down instead of full stop for short delays
 
     def __post_init__(self):
         amr = self.graph.site.amr
@@ -152,6 +153,7 @@ class Scheduler:
         full_len = geo[-1].u1 if geo else 0.0
         start_ln = self.graph.single_file_line(x, y)
         u_brake = v * v / (2 * self.graph.site.amr.e_decel) + 0.02  # what the robot can really stop in
+        green_used: set[Res] = set()
         for _ in range(self.max_iter):
             traj = self.builder.build(now, x, y, th, v, legs, w)
             t_claim = self._claim_horizon(traj, _geometry(x, y, th, legs), now)
@@ -169,6 +171,16 @@ class Scheduler:
                 waits.append(Wait(0.0, until, res, blockers))  # still tell L2 / WFG what blocks us
                 break
             wait_for = min(max(until - t_in, 0.3), self.horizon_wait)
+            if self.green_wave and res not in green_used and 0.1 < wait_for <= 4.0 and u_hold >= 1.5:
+                v_cruise = self.graph.site.amr.v_cruise
+                dt_need = (t_in - now) + wait_for
+                v_green = u_hold / dt_need if dt_need > 1e-6 else 0.0
+                if 0.35 * v_cruise <= v_green < v_cruise:
+                    scaled = _scale_approach_speed(legs, geo, u_hold, v_green)
+                    if scaled is not None:
+                        green_used.add(res)
+                        legs = scaled
+                        continue
             legs = _insert_wait(legs, geo, u_hold, wait_for, tag=f"wait:{res[0]}:{res[1]}")
             waits.append(Wait(u_hold, until, res, blockers))
             if wait_for >= self.window:
@@ -223,6 +235,13 @@ class Scheduler:
         return self.graph.cover(x + shift * math.cos(th), y + shift * math.sin(th), th,
                                 (self.pad_long + self.pad_rear) / 2, self.pad_lat)
 
+    def _cover_at(self, traj: PathTrajectory, t: float, x: float, y: float, th: float, v: float) -> set:
+        """Coverage along a timed trajectory: in-place rotations use the physical 0.02 m margin
+        instead of the 0.1 m forward lane-hold pad (prevents phantom adjacent-lane deadlocks)."""
+        if abs(v) <= 0.05 and traj.primitive_at(t).kind == "rotate":
+            return self.graph.cover(x, y, th, 0.02, 0.02)
+        return self._cover_moving(x, y, th, v)
+
     def _occupancy(self, traj: PathTrajectory, t0: float, t1: float, hold_final: float = 0.0,
                    rest_until: float | None = None) -> dict[Res, list[tuple[float, float, float]]]:
         """Per resource: merged (t_in, t_out, u_in) intervals the padded body covers between t0 and t1."""
@@ -232,7 +251,7 @@ class Scheduler:
         t = t0
         while True:
             x, y, th, v, u = traj.state(t)
-            for res in self._cover_moving(x, y, th, v):
+            for res in self._cover_at(traj, t, x, y, th, v):
                 ivs = occ[res]
                 if ivs and t - ivs[-1][1] <= dt * 1.5:
                     ivs[-1][1] = t
@@ -372,7 +391,7 @@ class Scheduler:
         auth_blockers: set[str] = set()
         while t <= min(traj.t_end, horizon):
             x, y, th, vv, u = traj.state(t)
-            cov = self._cover_moving(x, y, th, vv)
+            cov = self._cover_at(traj, t, x, y, th, vv)
             if not cov <= ok_res:
                 u_limit = min(u_limit, u)
                 for res in (cov - ok_res):
@@ -395,6 +414,23 @@ class Scheduler:
         return (max(u_brake, 0.0) if u_brake > 0 else 0.0), tuple(sorted(auth_blockers))
 
 
+
+
+def _scale_approach_speed(legs: list[Leg], geo: list[_Geo], u_hold: float, v_green: float) -> list[Leg] | None:
+    """Cap v_max on straight move legs up to ``u_hold`` so the robot glides instead of stopping."""
+    out = list(legs)
+    changed = False
+    for g in geo:
+        if g.u0 >= u_hold - 1e-6:
+            break
+        if g.kind != "move":
+            continue
+        lg = out[g.leg]
+        if lg.v_max is not None and lg.v_max <= v_green + 1e-6:
+            continue
+        out[g.leg] = Leg(lg.kind, lg.x1, lg.y1, lg.th1, lg.reverse, v_green, lg.duration, lg.tag)
+        changed = True
+    return out if changed else None
 
 
 def _insert_wait(legs: list[Leg], geo: list[_Geo], u: float, duration: float, tag: str) -> list[Leg]:

@@ -50,12 +50,14 @@ The browser console opens automatically.
 | Command | What it does |
 |---|---|
 | `./nrda.sh sim scenario:=busy` | Peak load stress test: 20 robots, 16 tasks per minute (reaches 225–251 tasks/hr) |
-| `./nrda.sh sim` | Standard interactive simulation: Gazebo GUI + RViz + Web Console (http://localhost:8080) |
+| `./nrda.sh sim` | Standard interactive simulation: Gazebo GUI + RViz + redesigned Web Console (http://localhost:8080: incident focus mode, inline Pause/Resume recovery, zoom/follow, collapsible Heartbeat & rail) |
+
+> **Master Report (Frozen Release):** See [`docs/MASTER_PROJECT_REPORT.md`](docs/MASTER_PROJECT_REPORT.md) for the complete top-to-bottom architecture, full algorithm/paper catalog, code line references, benchmark comparisons (`Baseline` → `Phase G`), visual gallery, and challenges/failures chapter. Phase G enables **GD-RHCR**, **PIBT-TP**, **`pack_zone_cap = 2`**, **15-scan obstacle broadcast gating**, and disables the 4 default lane-blocking test props in `config/floor_boxes.yaml` (`439/439` core tests passing).
 | `./nrda.sh sim sensor_profile:=fleet` | Gazebo GPU lidars instead of the CPU lidar model (runs at about half real time on a 4 GB GPU) |
 | `./nrda.sh sim gui:=false` | Headless Gazebo: RViz and the console only (~1.0x real time) |
 | `./nrda.sh sim sim_speed:=1.5` | Ask Gazebo for 1.5x real time (when CPU has headroom, e.g. with `gui:=false`) |
-| `./nrda.sh test` | 180 unit and integration tests (100% pass rate, ROS-free) |
-| `./nrda.sh bench --quick` | Scenario benchmark in the 2-D simulator, then the KPI report |
+| `./nrda.sh test` | 424 core unit/integration tests + 16 ROS 2 tests (sourced) |
+| `./nrda.sh bench --quick` | Scenario benchmark in the 2-D simulator, then the KPI report (`--realistic` for 271 beams, 0.1 s latency) |
 | `./nrda.sh stop` | Stop every simulation process cleanly |
 
 Requirements: Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic (`ros-jazzy-ros-gz`), `ros-jazzy-nav2-map-server`, and Python 3.12 with numpy, pyyaml and matplotlib. No other Python packages are needed.
@@ -98,7 +100,7 @@ More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/INTERFACES.m
 |---|---|
 | `core/visison/` | Core algorithm: reservation-aware bypass planner, ORCA-DD, emergency and standoff logic, MotionArbiter |
 | `core/nrda_fleet/` | Integration layer, ROS-free: site model, lane graph, claims, scheduler, CBBA allocation, DRP deadlock resolution, edge agent, safety, 2-D simulator, metrics |
-| `core/tests/` | Test suite: **180 unit and integration tests** (100% pass rate) |
+| `core/tests/` | Test suite: **424 unit and integration tests** (+ 16 ROS 2 tests, 10 JS heartbeat checks) |
 | `ros2_ws/src/nrds_warehouse_sim/` | NRDS warehouse world (open roof, 2 m racking: `scripts/declutter_mesh.py`), AMR-01 model, 10 chargers, 15 sleeping bays, fleet roster, Gazebo/RViz launch |
 | `ros2_ws/src/nrda_msgs/` | Typed peer-bus interfaces (`RobotState`, `ClaimSet`, `Bid`, `Alert`, `Control`, etc.) |
 | `ros2_ws/src/nrda_fleet_ros/` | Edge-agent node, lidar emulator, safety monitor, RViz fleet view, web gateway and console (`web/`) |

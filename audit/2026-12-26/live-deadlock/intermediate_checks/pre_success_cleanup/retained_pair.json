@@ -1,0 +1,1317 @@
+{
+  "collisions": [],
+  "robots": {
+    "AMR_11": {
+      "displacement": 32.0283093396854,
+      "pose": [
+        31.604797864100405,
+        7.152068477615162,
+        1.880147408832547
+      ],
+      "mode": "to_park",
+      "events": [
+        [
+          301.45,
+          "risk brake: AMR_17 P=1.00"
+        ],
+        [
+          301.45,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          306.15,
+          "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+        ],
+        [
+          306.15,
+          "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+        ],
+        [
+          307.05,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          307.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          308.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          308.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          308.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          318.05,
+          "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+        ],
+        [
+          375.1,
+          "arrived at drop_1"
+        ]
+      ]
+    },
+    "AMR_17": {
+      "displacement": 18.536626843208694,
+      "pose": [
+        24.516105207237423,
+        -10.001999242476895,
+        0.8620743004485669
+      ],
+      "mode": "to_park",
+      "events": [
+        [
+          301.55,
+          "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+        ],
+        [
+          311.4,
+          "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+        ],
+        [
+          321.55,
+          "no progress and nothing to wait for: planning the route again from here"
+        ],
+        [
+          355.85,
+          "arrived at P12"
+        ]
+      ]
+    }
+  },
+  "rows": [
+    {
+      "t": 301.25,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.55,
+            -9.99,
+            -0.021
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": []
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": []
+        }
+      }
+    },
+    {
+      "t": 306.25000000000114,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 311.2500000000023,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            3.9492770261267576,
+            -9.977547201888964,
+            -0.020728567797712136
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 316.2500000000034,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            2.6449039951446,
+            -9.950505543943647,
+            -0.020728567797709648
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 321.25000000000455,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            2.2318503099082343,
+            -9.950011479186204,
+            -0.09730471449860405
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.8550997790020807
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 326.2500000000057,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            3.422590890853279,
+            -10.003522530732583,
+            0.009998724089521207
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            3.780931063538419,
+            -8.78107841543024,
+            2.983968305639504
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 331.2500000000068,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            7.865906447802499,
+            -10.00001517688785,
+            5.0027168590282455e-05
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            2.578229007597108,
+            -8.808812957619603,
+            -3.0586360253222105
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 336.25000000000796,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            14.57966384412999,
+            -9.999999981155721,
+            4.6873907175632566e-08
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            2.7457946494937353,
+            -8.795561063355585,
+            -2.612810557354327
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 341.2500000000091,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            22.22877604334555,
+            -10.000000000024704,
+            3.127227992062038e-11
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            2.736076106389821,
+            -9.038565162602916,
+            -1.609434345871159
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 346.25000000001023,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            29.92415474680305,
+            -10.000000000000016,
+            3.1669165684190944e-14
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            2.693827353968302,
+            -10.058220630301005,
+            -1.4732268325577582
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 351.25000000001137,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            32.50096807732945,
+            -10.000000000000002,
+            -1.2059208668139006e-15
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            2.76152536091383,
+            -10.048674227974143,
+            0.03437045374069176
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 356.2500000000125,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            31.55248739330891,
+            -10.000049811768275,
+            0.18101820056214002
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            5.423765404250166,
+            -10.009019919648201,
+            -0.030346653181762443
+          ],
+          "mode": "loading",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ],
+            [
+              355.85,
+              "arrived at P12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 361.25000000001364,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            31.545135236574836,
+            -9.947300674937104,
+            1.507734969365341
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            5.44996040740157,
+            -10.009815088434337,
+            -0.030346361125675493
+          ],
+          "mode": "loading",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ],
+            [
+              355.85,
+              "arrived at P12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 366.2500000000148,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            31.605749455104462,
+            -6.823823163883351,
+            1.573163032758965
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.112496496814213,
+            -10.002576005805706,
+            0.020794193732417324
+          ],
+          "mode": "to_park",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ],
+            [
+              355.85,
+              "arrived at P12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 371.2500000000159,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            31.599994820353015,
+            -0.732978137204288,
+            1.5708324580193196
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; preferred reverse infeasible (AMR_17 cannot back off: static obstacle behind it); AMR_11 yields to AMR_17 using a feasible reverse; priority AMR_17; moves [('AMR_11', 'backoff', 2.4), ('AMR_17', 'pass', 0.0)]"
+            ],
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            10.65615691779771,
+            -9.999987114704389,
+            -5.574286164380178e-05
+          ],
+          "mode": "to_park",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ],
+            [
+              355.85,
+              "arrived at P12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 376.25000000001705,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            31.600002001811237,
+            5.0185568436159995,
+            1.570794361481922
+          ],
+          "mode": "unloading",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ],
+            [
+              375.1,
+              "arrived at drop_1"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            17.40916077356994,
+            -9.999999997164945,
+            -8.671333865010284e-09
+          ],
+          "mode": "to_park",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ],
+            [
+              355.85,
+              "arrived at P12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 381.2500000000182,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            31.600002072893886,
+            5.054725459289592,
+            1.5707943614819795
+          ],
+          "mode": "idle",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ],
+            [
+              375.1,
+              "arrived at drop_1"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            24.854287715062775,
+            -9.998958709817293,
+            0.013690000035463229
+          ],
+          "mode": "to_park",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ],
+            [
+              355.85,
+              "arrived at P12"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 386.2500000000193,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            31.600000045771292,
+            6.9467945749600455,
+            1.5707964132717913
+          ],
+          "mode": "to_park",
+          "wait": [],
+          "events": [
+            [
+              306.15,
+              "DRP AMR_11:3061: backing off 2.4 m for AMR_17"
+            ],
+            [
+              307.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              307.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              308.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              318.05,
+              "DRP AMR_11:3061: resolved (circular wait broken with physical yielding, AMR_17 still queued outside the group)"
+            ],
+            [
+              375.1,
+              "arrived at drop_1"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            25.199377039588718,
+            -9.977212823178297,
+            0.03737854947910683
+          ],
+          "mode": "to_park",
+          "wait": [],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              311.4,
+              "reroute: waiting 14 s for H2/A[63] held by AMR_11"
+            ],
+            [
+              321.55,
+              "no progress and nothing to wait for: planning the route again from here"
+            ],
+            [
+              355.85,
+              "arrived at P12"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

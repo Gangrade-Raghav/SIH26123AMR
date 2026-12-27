@@ -28,6 +28,15 @@ def test_a_resolved_deadlock_is_accounted_once():
     assert L.incidents_view()[-1]["status"] == "solved"
 
 
+def test_resolution_reason_is_preserved_without_inventing_priority_progress():
+    L = FleetLedger()
+    plan(L, 'AMR_1:100', ['AMR_1','AMR_2'])
+    done(L, 'AMR_1:100', json.dumps({'kind':'D6','reason':'cycle broken with physical yielding'}))
+    how = L.incidents_view()[-1]['how']
+    assert 'physical yielding' in how
+    assert 'got through' not in how
+
+
 def test_a_timed_out_rung_is_counted_and_left_open():
     """The rung expired, so the deadlock is genuinely unresolved - but the attempt must still be on the books."""
     L = FleetLedger()

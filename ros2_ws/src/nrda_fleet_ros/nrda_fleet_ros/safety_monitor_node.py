@@ -63,7 +63,7 @@ class SafetyMonitor(Node):
 
     def _on_truth(self, m: TFMessage) -> None:
         for tf in m.transforms:
-            name = tf.child_frame_id
+            name = tf.child_frame_id.split("/")[0].split("::")[0]
             if name in self.site.robots:
                 t = tf.transform
                 self.poses[name] = (t.translation.x, t.translation.y, yaw_of(t.rotation))
@@ -88,8 +88,8 @@ class SafetyMonitor(Node):
             label = model if (model in self.site.robots or model.startswith(("box_", "obs_", "charger_"))) \
                 else other.split("::")[-1]
             st = self.states.get(rid)
-            if label.startswith("charger_") and st is not None and st.mode in ("charging", "parked", "to_charger"):
-                continue  # docking contacts with its own charger
+            if label.startswith("charger_") and st is not None and st.mode in ("charging", "parked", "to_charger", "to_park"):
+                continue  # docking contacts with its own charger (including returning home to park)
             x, y, _ = self.poses.get(rid, (0.0, 0.0, 0.0))
             self._publish(self.truth.contact(sim_now(self), rid, label, x, y, self._rel_speed(rid, label)))
 

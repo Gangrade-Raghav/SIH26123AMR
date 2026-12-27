@@ -130,3 +130,22 @@ def test_reverse_on_an_arc_is_covered():
 def test_nothing_in_the_path_gives_no_gap():
     pts = np.array([[0.0, 6.0], [0.0, -6.0]])
     assert SUP._path_gap(pts, 1.5, 0.4, 1.0, L, W) is None
+
+
+@pytest.mark.parametrize("v", [0.015, -0.015, 0.005, -0.005])
+def test_creeping_motion_into_hard_stop_is_braked(v):
+    """Slow creep commands (0 < |v| <= 0.02) must not bypass the 0.28 m ESPE hard stop."""
+    d = 1.0 if v > 0 else -1.0
+    pts = np.array([[d * (L + 0.15), 0.0]])
+    out = SUP.filter(Command(v, 0.0), pts)
+    assert out.brake and out.cmd.v == 0.0 and "hard stop" in out.reason
+
+
+@pytest.mark.parametrize("v", [0.015, -0.015, 0.05, -0.05])
+def test_off_center_corner_within_base_gap_brakes(v):
+    """An obstacle corner inside the body band at <= base gap (0.08 m) must brake, not chatter."""
+    d = 1.0 if v > 0 else -1.0
+    pts = np.array([[d * (L + 0.075), 0.35]])
+    out = SUP.filter(Command(v, 0.0), pts)
+    assert out.brake and out.cmd.v == 0.0 and "protective field" in out.reason
+

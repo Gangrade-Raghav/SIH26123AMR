@@ -192,9 +192,17 @@ class CommProfile:
 
     @classmethod
     def lossy(cls, loss: float) -> "CommProfile":
-        """Average loss ``loss`` with bursts (stationary share of the bad state = 2 * loss)."""
-        pgb = 0.3 * min(2 * loss, 0.9) / max(1 - min(2 * loss, 0.9), 1e-6)
-        return cls(f"loss{loss:.2f}", 0.03, 0.02, loss / 4, min(0.5 + loss, 0.95), pgb, 0.3)
+        """Calibrate the stationary loss probability of the burst channel."""
+        if not 0 <= loss <= 1:
+            raise ValueError("loss must be in [0, 1]")
+        good, bad = loss / 4, min(0.5 + loss, 1.0)
+        share = (loss - good) / (bad - good)
+        if share == 1:
+            return cls(f"loss{loss:.2f}", 0.03, 0.02, good, bad, 1.0, 0.0)
+        pbg = min(0.3, (1 - share) / max(share, 1e-12))
+        pgb = pbg * share / (1 - share)
+        return cls(f"loss{loss:.2f}", 0.03, 0.02, good, bad, pgb, pbg)
+
 
 
 @dataclass

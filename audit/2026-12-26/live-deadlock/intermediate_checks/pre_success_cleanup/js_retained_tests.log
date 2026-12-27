@@ -1,0 +1,12 @@
+PASS  stationary robots that still report are live
+PASS    and their strips are solid bars
+PASS  age 2.0 s reads as late
+PASS  age 4.0 s reads as silent
+PASS    and those two snapshots are gaps
+PASS  gateway stale flag overrides a fresh age
+PASS  a moving robot is live
+PASS  missing age field degrades to live, not silent
+PASS  departed robots are dropped
+PASS  strip is capped at HB_LEN
+
+all heartbeat checks passed

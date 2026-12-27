@@ -1,0 +1,793 @@
+{
+  "collisions": [],
+  "pose": [
+    -11.169474800222908,
+    -2.020987816158282,
+    -1.663008787876815
+  ],
+  "mode": "to_pickup",
+  "events": [
+    [
+      206.65,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      208.75,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      212.95,
+      "L2 lidar:AMR_17:4: squeeze (lateral gap fits; nudge to y=1.71 m)"
+    ],
+    [
+      233.25,
+      "reroute: L2 lidar:AMR_17:4: stalled 12 s in passing"
+    ],
+    [
+      233.25,
+      "L2 lidar:AMR_17:4: rerouting"
+    ],
+    [
+      233.25,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      235.35,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      237.45,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      239.55,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      241.65,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      243.75,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      245.85,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      247.95,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      250.05,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      252.15,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      253.55,
+      "reroute: waiting inf s for H3/A[35] held by lidar:AMR_17:4"
+    ],
+    [
+      254.25,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      256.35,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      258.45,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      260.55,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      261.25,
+      "wait chain ends at lidar:AMR_17:4 (silent): it will not move, so re-routing instead of waiting"
+    ],
+    [
+      261.25,
+      "reroute: wait chain dead at lidar:AMR_17:4 (silent)"
+    ],
+    [
+      262.65,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      264.75,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      266.85,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      268.95,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      271.05,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      273.15,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      275.25,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      277.35,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      279.45,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      281.55,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      281.9,
+      "reroute: waiting inf s for H3/A[35] held by lidar:AMR_17:4"
+    ],
+    [
+      281.9,
+      "wait chain ends at lidar:AMR_17:4 (silent): it will not move, so re-routing instead of waiting"
+    ],
+    [
+      281.9,
+      "reroute: wait chain dead at lidar:AMR_17:4 (silent)"
+    ],
+    [
+      283.65,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      285.75,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      287.85,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ],
+    [
+      289.95,
+      "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+    ]
+  ],
+  "rows": [
+    {
+      "t": 170.25,
+      "pose": [
+        -6.58,
+        -1.99,
+        1.008
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 175.25000000000114,
+      "pose": [
+        -6.6019218314770125,
+        -1.5613222143509013,
+        1.5739454470414427
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 180.25000000000227,
+      "pose": [
+        -6.600006071249935,
+        2.3718824573549067,
+        1.5707950694817139
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 185.2500000000034,
+      "pose": [
+        -6.6215891870866965,
+        7.89154663809273,
+        1.6200353998693129
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 190.25000000000455,
+      "pose": [
+        -6.597068446087967,
+        7.155998098639444,
+        1.655950573076214
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 195.25000000000568,
+      "pose": [
+        -6.6465972287211645,
+        7.147828006059927,
+        -3.0854246883376373
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 200.25000000000682,
+      "pose": [
+        -9.104789623697688,
+        7.204758214036578,
+        -3.137086020336499
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 205.25000000000796,
+      "pose": [
+        -11.558960008073933,
+        7.198198875645469,
+        -3.1326169961950447
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": []
+    },
+    {
+      "t": 210.2500000000091,
+      "pose": [
+        -11.252838619482713,
+        7.200866567083295,
+        -2.217125298442183
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          206.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          208.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 215.25000000001023,
+      "pose": [
+        -11.246352262786854,
+        5.784315895338277,
+        -1.5719952493900937
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": [
+        [
+          206.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          208.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          212.95,
+          "L2 lidar:AMR_17:4: squeeze (lateral gap fits; nudge to y=1.71 m)"
+        ]
+      ]
+    },
+    {
+      "t": 220.25000000001137,
+      "pose": [
+        -11.174642403579918,
+        -1.635145510438191,
+        -1.5028833185810069
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": [
+        [
+          206.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          208.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          212.95,
+          "L2 lidar:AMR_17:4: squeeze (lateral gap fits; nudge to y=1.71 m)"
+        ]
+      ]
+    },
+    {
+      "t": 225.2500000000125,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.6626288859792384
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": [
+        [
+          206.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          208.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          212.95,
+          "L2 lidar:AMR_17:4: squeeze (lateral gap fits; nudge to y=1.71 m)"
+        ]
+      ]
+    },
+    {
+      "t": 230.25000000001364,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.6630078576717324
+      ],
+      "mode": "to_pickup",
+      "wait": [],
+      "events": [
+        [
+          206.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          208.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          212.95,
+          "L2 lidar:AMR_17:4: squeeze (lateral gap fits; nudge to y=1.71 m)"
+        ]
+      ]
+    },
+    {
+      "t": 235.25000000001478,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.6630087878768147
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          206.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          208.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          212.95,
+          "L2 lidar:AMR_17:4: squeeze (lateral gap fits; nudge to y=1.71 m)"
+        ],
+        [
+          233.25,
+          "reroute: L2 lidar:AMR_17:4: stalled 12 s in passing"
+        ],
+        [
+          233.25,
+          "L2 lidar:AMR_17:4: rerouting"
+        ],
+        [
+          233.25,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 240.25000000001592,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          233.25,
+          "reroute: L2 lidar:AMR_17:4: stalled 12 s in passing"
+        ],
+        [
+          233.25,
+          "L2 lidar:AMR_17:4: rerouting"
+        ],
+        [
+          233.25,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          235.35,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          237.45,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          239.55,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 245.25000000001705,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          233.25,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          235.35,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          237.45,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          239.55,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          241.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          243.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 250.2500000000182,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          239.55,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          241.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          243.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          245.85,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          247.95,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          250.05,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 255.25000000001933,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          245.85,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          247.95,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          250.05,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          252.15,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          253.55,
+          "reroute: waiting inf s for H3/A[35] held by lidar:AMR_17:4"
+        ],
+        [
+          254.25,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 260.25000000002046,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          250.05,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          252.15,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          253.55,
+          "reroute: waiting inf s for H3/A[35] held by lidar:AMR_17:4"
+        ],
+        [
+          254.25,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          256.35,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          258.45,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 265.2500000000216,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          258.45,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          260.55,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          261.25,
+          "wait chain ends at lidar:AMR_17:4 (silent): it will not move, so re-routing instead of waiting"
+        ],
+        [
+          261.25,
+          "reroute: wait chain dead at lidar:AMR_17:4 (silent)"
+        ],
+        [
+          262.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          264.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 270.25000000002274,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          261.25,
+          "wait chain ends at lidar:AMR_17:4 (silent): it will not move, so re-routing instead of waiting"
+        ],
+        [
+          261.25,
+          "reroute: wait chain dead at lidar:AMR_17:4 (silent)"
+        ],
+        [
+          262.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          264.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          266.85,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          268.95,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 275.2500000000239,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          264.75,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          266.85,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          268.95,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          271.05,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          273.15,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          275.25,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 280.250000000025,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          268.95,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          271.05,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          273.15,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          275.25,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          277.35,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          279.45,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    },
+    {
+      "t": 285.25000000002615,
+      "pose": [
+        -11.169474800222908,
+        -2.020987816158282,
+        -1.663008787876815
+      ],
+      "mode": "to_pickup",
+      "wait": [
+        "lidar:AMR_17:4"
+      ],
+      "events": [
+        [
+          279.45,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          281.55,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ],
+        [
+          281.9,
+          "reroute: waiting inf s for H3/A[35] held by lidar:AMR_17:4"
+        ],
+        [
+          281.9,
+          "wait chain ends at lidar:AMR_17:4 (silent): it will not move, so re-routing instead of waiting"
+        ],
+        [
+          281.9,
+          "reroute: wait chain dead at lidar:AMR_17:4 (silent)"
+        ],
+        [
+          283.65,
+          "L2 lidar:AMR_17:4: continue (obstacle does not intersect the robot's path)"
+        ]
+      ]
+    }
+  ]
+}

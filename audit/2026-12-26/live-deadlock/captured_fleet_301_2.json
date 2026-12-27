@@ -1,0 +1,2356 @@
+{
+  "wall": 1798276530.8241189,
+  "kpi": {
+    "sim_time": 301.2,
+    "robots": 20,
+    "tasks_total": 37,
+    "tasks_completed": 19,
+    "tasks_in_progress": 18,
+    "tasks_queued": 0,
+    "completion_rate_pct": 51.4,
+    "throughput_per_hour": 230.1,
+    "makespan_s": 276.2,
+    "latency_mean_s": 146.9,
+    "latency_p50_s": 145.2,
+    "latency_p95_s": 195.4,
+    "assign_wait_mean_s": 23.8,
+    "deadline_compliance_pct": 100.0,
+    "utilisation_pct": 67.3,
+    "mission_engaged_pct": 67.3,
+    "mission_moving_pct": 51.2,
+    "charging_pct": 0.0,
+    "collisions": 0,
+    "collisions_robot_robot": 0,
+    "collisions_robot_static": 0,
+    "collisions_obstacle": 0,
+    "near_misses": 0,
+    "deadlocks": 8,
+    "deadlock_episodes": 8,
+    "deadlocks_resolved": 7,
+    "deadlocks_escalated": 0,
+    "deadlocks_timed_out": 0,
+    "deadlocks_in_flight": 1,
+    "deadlocks_unaccounted": 0,
+    "standoffs": 1,
+    "standoff_plans": 1,
+    "standoff_movers": 1,
+    "dead_chains": 0,
+    "incidents_open": 1,
+    "incidents_solved": 7,
+    "avoided": 3,
+    "compute_ms_p95": 38.5,
+    "messages": {
+      "BidMsg": 11836,
+      "RobotStateMsg": 29614,
+      "TaskMsg": 74,
+      "TaskEventMsg": 86,
+      "AlertMsg": 24,
+      "SafetyEventMsg": 3
+    },
+    "modes": {
+      "to_drop": 11,
+      "to_park": 2,
+      "to_pickup": 7
+    }
+  },
+  "fleet": [
+    {
+      "id": "AMR_1",
+      "x": 25.51,
+      "y": -18.53,
+      "th": 1.578,
+      "v": 0.44,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0014",
+      "goal": "packing_induct_1",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "passing",
+      "compute_ms": 15.449999809265137,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          26.7,
+          -22.22
+        ],
+        [
+          26.7,
+          -20.7
+        ],
+        [
+          26.7,
+          -19.2
+        ],
+        [
+          26.7,
+          -17.0
+        ],
+        [
+          26.7,
+          -14.8
+        ],
+        [
+          26.7,
+          -22.22
+        ],
+        [
+          26.7,
+          -19.2
+        ],
+        [
+          26.7,
+          -17.0
+        ],
+        [
+          26.7,
+          -14.8
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0014",
+          "plan_ms_p95": "15.45",
+          "tick_ms_p95": "6.0",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "0",
+          "command": "(0.4468520469043739, -0.003322102506794497)",
+          "measured_speed": "(0.44799511622759525, -0.0034092904619850255)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "8.595176402768404",
+          "first_wait": "Wait(u=2.6999999999993864, until=301.651, res=('VP/A', 8), blockers=('AMR_4',), t_start=inf)",
+          "first_leg": "Leg(kind='move', x1=26.700000000000003, y1=-22.22, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VP_HB:NE')",
+          "last_event": "(290.6, 'L2 AMR_4: bypass_now (other lane is free long enough: clear by t=307.1 s (16.5 s from now) with margin tau=1.00 s)')"
+        }
+      }
+    },
+    {
+      "id": "AMR_2",
+      "x": 6.36,
+      "y": 14.0,
+      "th": -0.0,
+      "v": 1.55,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "OP0005",
+      "goal": "drop_3",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 15.989999771118164,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          7.4,
+          14.0
+        ],
+        [
+          9.7,
+          14.0
+        ],
+        [
+          10.9,
+          14.0
+        ],
+        [
+          13.2,
+          14.0
+        ],
+        [
+          13.2,
+          12.87
+        ],
+        [
+          7.4,
+          14.0
+        ],
+        [
+          9.7,
+          14.0
+        ],
+        [
+          10.9,
+          14.0
+        ],
+        [
+          13.2,
+          14.0
+        ],
+        [
+          13.2,
+          7.2
+        ],
+        [
+          13.2,
+          6.0
+        ],
+        [
+          13.2,
+          -0.8
+        ],
+        [
+          13.2,
+          -2.0
+        ],
+        [
+          13.2,
+          -8.8
+        ],
+        [
+          13.2,
+          -10.0
+        ],
+        [
+          13.2,
+          -16.8
+        ],
+        [
+          13.2,
+          -18.0
+        ],
+        [
+          13.2,
+          -22.22
+        ],
+        [
+          13.2,
+          -23.42
+        ],
+        [
+          14.4,
+          -23.42
+        ],
+        [
+          16.7,
+          -23.42
+        ],
+        [
+          17.9,
+          -23.42
+        ],
+        [
+          20.2,
+          -23.42
+        ],
+        [
+          21.4,
+          -23.42
+        ],
+        [
+          23.59,
+          -23.42
+        ],
+        [
+          24.56,
+          -23.42
+        ],
+        [
+          25.5,
+          -23.42
+        ],
+        [
+          26.7,
+          -23.42
+        ],
+        [
+          30.4,
+          -23.42
+        ],
+        [
+          31.6,
+          -23.42
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "OP0005",
+          "plan_ms_p95": "15.99",
+          "tick_ms_p95": "10.95",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(1.5359043003135486, 5.4058034028224076e-05)",
+          "measured_speed": "(1.4559043003135486, 7.74600627367715e-05)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "8.504801830024341",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=6.2, y1=14.0, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_V10_H5:SW')",
+          "last_event": "(273.15, 'arrived at P01')"
+        }
+      }
+    },
+    {
+      "id": "AMR_3",
+      "x": -22.98,
+      "y": -23.42,
+      "th": 0.0,
+      "v": 1.55,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0016",
+      "goal": "packing_induct_1",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 16.030000686645508,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          -21.8,
+          -23.42
+        ],
+        [
+          -20.6,
+          -23.42
+        ],
+        [
+          -18.3,
+          -23.42
+        ],
+        [
+          -17.1,
+          -23.42
+        ],
+        [
+          -14.8,
+          -23.42
+        ],
+        [
+          -13.6,
+          -23.42
+        ],
+        [
+          -11.3,
+          -23.42
+        ],
+        [
+          -10.1,
+          -23.42
+        ],
+        [
+          -8.92,
+          -23.42
+        ],
+        [
+          -21.8,
+          -23.42
+        ],
+        [
+          -20.6,
+          -23.42
+        ],
+        [
+          -18.3,
+          -23.42
+        ],
+        [
+          -17.1,
+          -23.42
+        ],
+        [
+          -14.8,
+          -23.42
+        ],
+        [
+          -13.6,
+          -23.42
+        ],
+        [
+          -11.3,
+          -23.42
+        ],
+        [
+          -10.1,
+          -23.42
+        ],
+        [
+          -7.8,
+          -23.42
+        ],
+        [
+          -6.6,
+          -23.42
+        ],
+        [
+          -4.3,
+          -23.42
+        ],
+        [
+          -3.1,
+          -23.42
+        ],
+        [
+          -0.8,
+          -23.42
+        ],
+        [
+          0.4,
+          -23.42
+        ],
+        [
+          2.7,
+          -23.42
+        ],
+        [
+          3.9,
+          -23.42
+        ],
+        [
+          6.2,
+          -23.42
+        ],
+        [
+          7.4,
+          -23.42
+        ],
+        [
+          9.7,
+          -23.42
+        ],
+        [
+          10.9,
+          -23.42
+        ],
+        [
+          13.2,
+          -23.42
+        ]
+      ],
+      "safety": {
+        "AVOIDED": 1
+      },
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0016",
+          "plan_ms_p95": "16.03",
+          "tick_ms_p95": "8.75",
+          "safety_brakes": "0",
+          "risk_brakes": "4",
+          "tasks_done": "0",
+          "command": "(1.4985891902328492, 0.0006902122204368611)",
+          "measured_speed": "(1.4312668791433225, 0.0009365029067643878)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "14.573741594280426",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=-21.799999999999997, y1=-23.42, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_V02_HB:SW')",
+          "last_event": "(285.7, 'predictive crossing brake: AMR_6 TTC=0.88 s')"
+        }
+      }
+    },
+    {
+      "id": "AMR_4",
+      "x": 26.7,
+      "y": -15.34,
+      "th": 1.571,
+      "v": 0.1,
+      "mode": "to_park",
+      "battery": 1.0,
+      "task": "",
+      "goal": "REST_E5",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 18.25,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          26.7,
+          -14.8
+        ],
+        [
+          26.7,
+          -14.77
+        ],
+        [
+          26.7,
+          -11.16
+        ],
+        [
+          26.7,
+          -14.8
+        ],
+        [
+          26.7,
+          -10.0
+        ],
+        [
+          26.7,
+          -8.8
+        ],
+        [
+          25.5,
+          -8.8
+        ],
+        [
+          24.56,
+          -8.8
+        ],
+        [
+          24.56,
+          -4.52
+        ],
+        [
+          27.63,
+          -4.5
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_park",
+        "values": {
+          "battery": "1.0",
+          "task": "",
+          "plan_ms_p95": "18.25",
+          "tick_ms_p95": "5.62",
+          "safety_brakes": "0",
+          "risk_brakes": "2",
+          "tasks_done": "1",
+          "command": "(0.10555893726944596, 1.5901354902355137e-06)",
+          "measured_speed": "(0.1058869605730095, 2.318215010635897e-06)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "4.199320020589926",
+          "first_wait": "Wait(u=0.5890251507763111, until=313.8, res=('VP/A', 20), blockers=('AMR_5',), t_start=inf)",
+          "first_leg": "Leg(kind='move', x1=26.7, y1=-14.8, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:packing_induct_1')",
+          "last_event": "(292.65, 'task T0012 completed')"
+        }
+      }
+    },
+    {
+      "id": "AMR_5",
+      "x": 26.7,
+      "y": -13.41,
+      "th": 1.571,
+      "v": 0.0,
+      "mode": "to_pickup",
+      "battery": 1.0,
+      "task": "T0027",
+      "goal": "overflow_induct_3",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_16"
+      ],
+      "bypass": "",
+      "compute_ms": 19.979999542236328,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          26.7,
+          -13.29
+        ],
+        [
+          26.7,
+          -10.0
+        ],
+        [
+          26.7,
+          -8.8
+        ],
+        [
+          25.5,
+          -8.8
+        ],
+        [
+          24.56,
+          -8.8
+        ],
+        [
+          23.59,
+          -8.8
+        ],
+        [
+          21.4,
+          -8.8
+        ],
+        [
+          20.2,
+          -8.8
+        ],
+        [
+          19.05,
+          -8.8
+        ],
+        [
+          26.7,
+          -10.0
+        ],
+        [
+          26.7,
+          -8.8
+        ],
+        [
+          25.5,
+          -8.8
+        ],
+        [
+          24.56,
+          -8.8
+        ],
+        [
+          23.59,
+          -8.8
+        ],
+        [
+          21.4,
+          -8.8
+        ],
+        [
+          20.2,
+          -8.8
+        ],
+        [
+          17.9,
+          -8.8
+        ],
+        [
+          16.7,
+          -8.8
+        ],
+        [
+          14.4,
+          -8.8
+        ],
+        [
+          13.2,
+          -8.8
+        ],
+        [
+          10.9,
+          -8.8
+        ],
+        [
+          9.7,
+          -8.8
+        ],
+        [
+          7.4,
+          -8.8
+        ],
+        [
+          6.2,
+          -8.8
+        ],
+        [
+          3.9,
+          -8.8
+        ],
+        [
+          2.7,
+          -8.8
+        ],
+        [
+          0.4,
+          -8.8
+        ],
+        [
+          -0.8,
+          -8.8
+        ],
+        [
+          -3.1,
+          -8.8
+        ],
+        [
+          -4.3,
+          -8.8
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_pickup",
+        "values": {
+          "battery": "1.0",
+          "task": "T0027",
+          "plan_ms_p95": "19.98",
+          "tick_ms_p95": "12.72",
+          "safety_brakes": "0",
+          "risk_brakes": "4",
+          "tasks_done": "2",
+          "command": "(2.4663705818837944e-05, 1.080619029741902e-12)",
+          "measured_speed": "(1.1868588600805197e-05, 1.8485571496468414e-09)",
+          "motion_owner": "1",
+          "waiting_for": "AMR_16",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "12.261554515135266",
+          "first_wait": "Wait(u=0.12149999999996317, until=311.415, res=('VP/A', 23), blockers=('AMR_16',), t_start=301.5363960770945)",
+          "first_leg": "Leg(kind='move', x1=26.700000000000003, y1=-10.0, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VP_H2:SE')",
+          "last_event": "(289.35, 'task T0027: overflow_induct_3 -> packing_induct_2')"
+        }
+      }
+    },
+    {
+      "id": "AMR_6",
+      "x": -27.89,
+      "y": 1.01,
+      "th": 1.571,
+      "v": 1.42,
+      "mode": "to_pickup",
+      "battery": 1.0,
+      "task": "T0025",
+      "goal": "overflow_induct_3",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 13.789999961853027,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          -27.88,
+          6.0
+        ],
+        [
+          -27.88,
+          7.2
+        ],
+        [
+          -29.09,
+          7.2
+        ],
+        [
+          -29.08,
+          6.62
+        ],
+        [
+          -27.88,
+          6.0
+        ],
+        [
+          -27.88,
+          7.2
+        ],
+        [
+          -29.09,
+          7.2
+        ],
+        [
+          -29.08,
+          6.35
+        ],
+        [
+          -29.09,
+          6.0
+        ],
+        [
+          -29.09,
+          4.48
+        ],
+        [
+          -29.09,
+          2.98
+        ],
+        [
+          -29.09,
+          1.45
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_pickup",
+        "values": {
+          "battery": "1.0",
+          "task": "T0025",
+          "plan_ms_p95": "13.79",
+          "tick_ms_p95": "11.84",
+          "safety_brakes": "0",
+          "risk_brakes": "1",
+          "tasks_done": "0",
+          "command": "(1.548008388865045, 2.577449793991932e-05)",
+          "measured_speed": "(1.5471675302887178, 3.312969482978603e-05)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "8.689293552585758",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=-27.884999999999998, y1=6.0, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VW_H4:SE')",
+          "last_event": "(284.9, 'predictive crossing brake: AMR_3 TTC=1.36 s')"
+        }
+      }
+    },
+    {
+      "id": "AMR_7",
+      "x": 15.57,
+      "y": -10.0,
+      "th": -0.023,
+      "v": 0.04,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0023",
+      "goal": "packing_induct_3",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_16"
+      ],
+      "bypass": "",
+      "compute_ms": 24.31999969482422,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          15.76,
+          -10.0
+        ],
+        [
+          16.7,
+          -10.0
+        ],
+        [
+          17.9,
+          -10.0
+        ],
+        [
+          20.2,
+          -10.0
+        ],
+        [
+          21.4,
+          -10.0
+        ],
+        [
+          22.55,
+          -10.0
+        ],
+        [
+          23.59,
+          -10.0
+        ],
+        [
+          24.56,
+          -10.0
+        ],
+        [
+          25.5,
+          -10.0
+        ],
+        [
+          25.5,
+          -22.22
+        ],
+        [
+          25.5,
+          -23.42
+        ],
+        [
+          26.7,
+          -23.42
+        ],
+        [
+          26.7,
+          -22.22
+        ],
+        [
+          26.7,
+          -19.2
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "loading",
+        "values": {
+          "battery": "1.0",
+          "task": "T0023",
+          "plan_ms_p95": "24.32",
+          "tick_ms_p95": "4.54",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(0.0, 0.0)",
+          "measured_speed": "(0.0, 0.0)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "0.0",
+          "first_wait": "",
+          "first_leg": "",
+          "last_event": "(294.7, 'arrived at P13')"
+        }
+      }
+    },
+    {
+      "id": "AMR_8",
+      "x": 31.62,
+      "y": -1.43,
+      "th": 1.601,
+      "v": 0.78,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0013",
+      "goal": "drop_1",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 17.229999542236328,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          31.6,
+          -0.8
+        ],
+        [
+          31.6,
+          4.0
+        ],
+        [
+          31.6,
+          -0.8
+        ],
+        [
+          31.6,
+          4.0
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0013",
+          "plan_ms_p95": "17.23",
+          "tick_ms_p95": "8.41",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(0.6637364565843492, -0.00489191685630843)",
+          "measured_speed": "(0.6269601473960051, -0.005172898735024994)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "5.606615248378939",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=31.6, y1=-0.8000000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE2_H3:NE')",
+          "last_event": "(233.0, 'arrived at P10')"
+        }
+      }
+    },
+    {
+      "id": "AMR_9",
+      "x": 28.71,
+      "y": -2.0,
+      "th": -0.0,
+      "v": 0.0,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0020",
+      "goal": "drop_2",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_8"
+      ],
+      "bypass": "",
+      "compute_ms": 16.219999313354492,
+      "stale": false,
+      "age": 0.11,
+      "path": [
+        [
+          30.4,
+          -2.0
+        ],
+        [
+          30.4,
+          -8.8
+        ],
+        [
+          30.4,
+          -10.0
+        ],
+        [
+          31.6,
+          -10.0
+        ],
+        [
+          31.6,
+          -8.8
+        ],
+        [
+          31.6,
+          -4.4
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0020",
+          "plan_ms_p95": "16.22",
+          "tick_ms_p95": "12.66",
+          "safety_brakes": "0",
+          "risk_brakes": "1",
+          "tasks_done": "1",
+          "command": "(0.0, -4.0657581468206415e-21)",
+          "measured_speed": "(0.0, 0.0)",
+          "motion_owner": "1",
+          "waiting_for": "AMR_8",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "0.0",
+          "first_wait": "Wait(u=0.0, until=302.65200000000004, res=('H3/A', 121), blockers=('AMR_8',), t_start=300.85200000000003)",
+          "first_leg": "Leg(kind='move', x1=30.4, y1=-2.0, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE2_H3:SW')",
+          "last_event": "(259.9, 'arrived at P04')"
+        }
+      }
+    },
+    {
+      "id": "AMR_10",
+      "x": -29.09,
+      "y": 8.05,
+      "th": -1.571,
+      "v": 1.01,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0017",
+      "goal": "drop_2",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 24.530000686645508,
+      "stale": false,
+      "age": 0.11,
+      "path": [
+        [
+          -29.08,
+          7.98
+        ],
+        [
+          -29.09,
+          7.2
+        ],
+        [
+          -29.08,
+          6.35
+        ],
+        [
+          -29.09,
+          6.0
+        ],
+        [
+          -29.09,
+          4.48
+        ],
+        [
+          -29.09,
+          2.98
+        ],
+        [
+          -29.09,
+          1.45
+        ],
+        [
+          -29.09,
+          1.15
+        ],
+        [
+          -29.09,
+          -0.02
+        ],
+        [
+          -29.09,
+          -0.8
+        ],
+        [
+          -29.09,
+          -2.0
+        ],
+        [
+          -29.09,
+          -2.52
+        ],
+        [
+          -29.09,
+          -4.52
+        ],
+        [
+          -29.09,
+          -5.92
+        ],
+        [
+          -29.08,
+          7.98
+        ],
+        [
+          -29.09,
+          7.2
+        ],
+        [
+          -29.08,
+          6.35
+        ],
+        [
+          -29.09,
+          6.0
+        ],
+        [
+          -29.09,
+          4.48
+        ],
+        [
+          -29.09,
+          2.98
+        ],
+        [
+          -29.09,
+          1.45
+        ],
+        [
+          -29.09,
+          -0.02
+        ],
+        [
+          -29.09,
+          -0.8
+        ],
+        [
+          -29.09,
+          -2.0
+        ],
+        [
+          -29.09,
+          -2.52
+        ],
+        [
+          -29.09,
+          -4.52
+        ],
+        [
+          -29.09,
+          -8.02
+        ],
+        [
+          -29.09,
+          -8.8
+        ],
+        [
+          -29.09,
+          -10.0
+        ],
+        [
+          -27.88,
+          -10.0
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0017",
+          "plan_ms_p95": "24.53",
+          "tick_ms_p95": "24.35",
+          "safety_brakes": "1",
+          "risk_brakes": "2",
+          "tasks_done": "0",
+          "command": "(0.9864706489254882, 0.00015604803355168394)",
+          "measured_speed": "(1.0664706489254883, 4.331113360429358e-05)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.02400000000000091",
+          "arbiter_gates": "[]",
+          "plan_authority": "14.025980406313455",
+          "first_wait": "Wait(u=6.955806121295224, until=306.452, res=('H3/A', 0), blockers=('AMR_15',), t_start=inf)",
+          "first_leg": "Leg(kind='move', x1=-29.084999999999997, y1=7.98, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='root:REST_W9')",
+          "last_event": "(299.25, 'no progress and nothing to wait for: planning the route again from here')"
+        }
+      }
+    },
+    {
+      "id": "AMR_11",
+      "x": 4.55,
+      "y": -9.99,
+      "th": -0.021,
+      "v": 0.0,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0019",
+      "goal": "drop_1",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_17"
+      ],
+      "bypass": "",
+      "compute_ms": 14.470000267028809,
+      "stale": false,
+      "age": 0.11,
+      "path": [
+        [
+          5.05,
+          -10.0
+        ],
+        [
+          6.2,
+          -10.0
+        ],
+        [
+          7.4,
+          -10.0
+        ],
+        [
+          9.7,
+          -10.0
+        ],
+        [
+          10.9,
+          -10.0
+        ],
+        [
+          13.2,
+          -10.0
+        ],
+        [
+          14.4,
+          -10.0
+        ],
+        [
+          15.55,
+          -10.0
+        ],
+        [
+          16.7,
+          -10.0
+        ],
+        [
+          17.9,
+          -10.0
+        ],
+        [
+          20.2,
+          -10.0
+        ],
+        [
+          21.4,
+          -10.0
+        ],
+        [
+          22.55,
+          -10.0
+        ],
+        [
+          23.59,
+          -10.0
+        ],
+        [
+          24.56,
+          -10.0
+        ],
+        [
+          25.5,
+          -10.0
+        ],
+        [
+          26.7,
+          -10.0
+        ],
+        [
+          30.4,
+          -10.0
+        ],
+        [
+          31.6,
+          -10.0
+        ],
+        [
+          31.6,
+          -8.8
+        ],
+        [
+          31.6,
+          -4.4
+        ],
+        [
+          31.6,
+          -2.0
+        ],
+        [
+          31.6,
+          -0.8
+        ],
+        [
+          31.6,
+          4.0
+        ]
+      ],
+      "safety": {
+        "AVOIDED": 1
+      },
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0019",
+          "plan_ms_p95": "14.47",
+          "tick_ms_p95": "7.19",
+          "safety_brakes": "0",
+          "risk_brakes": "4",
+          "tasks_done": "1",
+          "command": "(0.0, 4.163336342344337e-18)",
+          "measured_speed": "(0.0, 0.0)",
+          "motion_owner": "1",
+          "waiting_for": "AMR_17",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.04800000000000182",
+          "arbiter_gates": "[]",
+          "plan_authority": "0.0",
+          "first_wait": "Wait(u=0.0, until=303.802, res=('V10/B', 28), blockers=('AMR_17',), t_start=300.65200000000004)",
+          "first_leg": "Leg(kind='move', x1=5.050000000000001, y1=-10.0, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:P12')",
+          "last_event": "(292.6, \"DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]\")"
+        }
+      }
+    },
+    {
+      "id": "AMR_12",
+      "x": 25.47,
+      "y": -9.98,
+      "th": -1.421,
+      "v": 0.01,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0018",
+      "goal": "packing_induct_3",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_1"
+      ],
+      "bypass": "",
+      "compute_ms": 26.010000228881836,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          25.48,
+          -13.7
+        ],
+        [
+          25.48,
+          -13.71
+        ],
+        [
+          25.48,
+          -13.72
+        ],
+        [
+          25.5,
+          -22.22
+        ],
+        [
+          25.5,
+          -23.42
+        ],
+        [
+          26.7,
+          -23.42
+        ],
+        [
+          26.7,
+          -22.22
+        ],
+        [
+          26.7,
+          -19.2
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0018",
+          "plan_ms_p95": "26.01",
+          "tick_ms_p95": "11.05",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(0.0026984073835577766, -0.6921285154270319)",
+          "measured_speed": "(0.00036095563284987975, -0.7593729740232761)",
+          "motion_owner": "1",
+          "waiting_for": "AMR_1",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.05200000000002092",
+          "arbiter_gates": "[]",
+          "plan_authority": "3.7315518768671034",
+          "first_wait": "Wait(u=3.776753568634592, until=308.67400000000004, res=('VP/B', 18), blockers=('AMR_1',), t_start=inf)",
+          "first_leg": "Leg(kind='rotate', x1=0.0, y1=0.0, th1=-1.5707963267948966, reverse=False, v_max=None, duration=0.0, tag='')",
+          "last_event": "(288.95, 'patience: waited 15 s for AMR_14; driving on bodies and lidar')"
+        }
+      }
+    },
+    {
+      "id": "AMR_13",
+      "x": -29.09,
+      "y": 3.05,
+      "th": -1.567,
+      "v": 1.44,
+      "mode": "to_pickup",
+      "battery": 1.0,
+      "task": "OP0009",
+      "goal": "overflow_induct_3",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 21.020000457763672,
+      "stale": false,
+      "age": 0.11,
+      "path": [
+        [
+          -29.09,
+          2.98
+        ],
+        [
+          -29.09,
+          1.45
+        ],
+        [
+          -29.09,
+          2.98
+        ],
+        [
+          -29.09,
+          1.45
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_pickup",
+        "values": {
+          "battery": "1.0",
+          "task": "OP0009",
+          "plan_ms_p95": "21.02",
+          "tick_ms_p95": "8.73",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(1.4230739836877593, 0.0033012352754997385)",
+          "measured_speed": "(1.3430739836877592, 0.004108983435366275)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.04800000000000182",
+          "arbiter_gates": "[]",
+          "plan_authority": "2.006417641028292",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=-29.085, y1=2.9800000000000004, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='root:REST_W7')",
+          "last_event": "(239.8, 'L2 lidar:AMR_5:3: reroute (reroute cost 8.0 s < bypass cost 9.1 s)')"
+        }
+      }
+    },
+    {
+      "id": "AMR_14",
+      "x": 26.9,
+      "y": -8.8,
+      "th": 3.139,
+      "v": 0.0,
+      "mode": "to_pickup",
+      "battery": 1.0,
+      "task": "T0026",
+      "goal": "P12",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_12"
+      ],
+      "bypass": "",
+      "compute_ms": 17.229999542236328,
+      "stale": false,
+      "age": 0.11,
+      "path": [
+        [
+          26.7,
+          -8.8
+        ],
+        [
+          25.5,
+          -8.8
+        ],
+        [
+          24.56,
+          -8.8
+        ],
+        [
+          23.59,
+          -8.8
+        ],
+        [
+          21.4,
+          -8.8
+        ],
+        [
+          20.2,
+          -8.8
+        ],
+        [
+          17.9,
+          -8.8
+        ],
+        [
+          16.7,
+          -8.8
+        ],
+        [
+          14.4,
+          -8.8
+        ],
+        [
+          13.2,
+          -8.8
+        ],
+        [
+          10.9,
+          -8.8
+        ],
+        [
+          9.7,
+          -8.8
+        ],
+        [
+          7.4,
+          -8.8
+        ],
+        [
+          6.2,
+          -8.8
+        ],
+        [
+          3.9,
+          -8.8
+        ],
+        [
+          2.7,
+          -8.8
+        ],
+        [
+          2.7,
+          -10.0
+        ],
+        [
+          3.9,
+          -10.0
+        ],
+        [
+          5.05,
+          -10.0
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_pickup",
+        "values": {
+          "battery": "1.0",
+          "task": "T0026",
+          "plan_ms_p95": "17.23",
+          "tick_ms_p95": "9.14",
+          "safety_brakes": "0",
+          "risk_brakes": "1",
+          "tasks_done": "2",
+          "command": "(0.0, 0.0)",
+          "measured_speed": "(0.0, 0.0)",
+          "motion_owner": "3",
+          "waiting_for": "AMR_12",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.04800000000000182",
+          "arbiter_gates": "[]",
+          "plan_authority": "0.0",
+          "first_wait": "Wait(u=0.0, until=302.40000000000003, res=('VP/B', 29), blockers=('AMR_12',), t_start=300.8)",
+          "first_leg": "Leg(kind='move', x1=26.700000000000003, y1=-8.8, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VP_H2:NE')",
+          "last_event": "(300.4, 'predictive crossing brake: AMR_12 TTC=0.09 s')"
+        }
+      }
+    },
+    {
+      "id": "AMR_15",
+      "x": -29.09,
+      "y": -1.53,
+      "th": -1.571,
+      "v": 1.0,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0007",
+      "goal": "drop_1",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 21.059999465942383,
+      "stale": false,
+      "age": 0.11,
+      "path": [
+        [
+          -29.09,
+          -2.0
+        ],
+        [
+          -27.88,
+          -2.0
+        ],
+        [
+          -25.3,
+          -2.0
+        ],
+        [
+          -24.1,
+          -2.0
+        ],
+        [
+          -22.95,
+          -2.0
+        ],
+        [
+          -22.67,
+          -2.0
+        ],
+        [
+          -29.09,
+          -2.0
+        ],
+        [
+          -27.88,
+          -2.0
+        ],
+        [
+          -25.3,
+          -2.0
+        ],
+        [
+          -24.1,
+          -2.0
+        ],
+        [
+          -22.95,
+          -2.0
+        ],
+        [
+          -21.8,
+          -2.0
+        ],
+        [
+          -20.6,
+          -2.0
+        ],
+        [
+          -18.3,
+          -2.0
+        ],
+        [
+          -17.1,
+          -2.0
+        ],
+        [
+          -14.8,
+          -2.0
+        ],
+        [
+          -13.6,
+          -2.0
+        ],
+        [
+          -11.3,
+          -2.0
+        ],
+        [
+          -10.1,
+          -2.0
+        ],
+        [
+          -8.95,
+          -2.0
+        ],
+        [
+          -7.8,
+          -2.0
+        ],
+        [
+          -6.6,
+          -2.0
+        ],
+        [
+          -4.3,
+          -2.0
+        ],
+        [
+          -3.1,
+          -2.0
+        ],
+        [
+          -0.8,
+          -2.0
+        ],
+        [
+          0.4,
+          -2.0
+        ],
+        [
+          2.7,
+          -2.0
+        ],
+        [
+          3.9,
+          -2.0
+        ],
+        [
+          6.2,
+          -2.0
+        ],
+        [
+          7.4,
+          -2.0
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0007",
+          "plan_ms_p95": "21.06",
+          "tick_ms_p95": "5.24",
+          "safety_brakes": "0",
+          "risk_brakes": "1",
+          "tasks_done": "1",
+          "command": "(1.0369146371734843, 3.739308129852691e-05)",
+          "measured_speed": "(1.0943895401791082, 4.611595979638643e-05)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.04800000000000182",
+          "arbiter_gates": "[]",
+          "plan_authority": "7.164067232490827",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=-29.085, y1=-2.0, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VW_H3:SW')",
+          "last_event": "(290.2, 'arrived at overflow_induct_3')"
+        }
+      }
+    },
+    {
+      "id": "AMR_16",
+      "x": 26.7,
+      "y": -11.68,
+      "th": 1.571,
+      "v": 0.0,
+      "mode": "to_pickup",
+      "battery": 1.0,
+      "task": "T0024",
+      "goal": "P08",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_14"
+      ],
+      "bypass": "",
+      "compute_ms": 38.5,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          26.7,
+          -11.28
+        ],
+        [
+          26.7,
+          -10.0
+        ],
+        [
+          26.7,
+          -8.8
+        ],
+        [
+          25.5,
+          -8.8
+        ],
+        [
+          24.56,
+          -8.8
+        ],
+        [
+          23.59,
+          -8.8
+        ],
+        [
+          21.4,
+          -8.8
+        ],
+        [
+          20.2,
+          -8.8
+        ],
+        [
+          17.9,
+          -8.8
+        ],
+        [
+          16.7,
+          -8.8
+        ],
+        [
+          14.4,
+          -8.8
+        ],
+        [
+          13.2,
+          -8.8
+        ],
+        [
+          10.9,
+          -8.8
+        ],
+        [
+          9.7,
+          -8.8
+        ],
+        [
+          7.4,
+          -8.8
+        ],
+        [
+          6.2,
+          -8.8
+        ],
+        [
+          3.9,
+          -8.8
+        ],
+        [
+          3.9,
+          -2.0
+        ],
+        [
+          3.9,
+          -0.8
+        ],
+        [
+          3.9,
+          6.0
+        ],
+        [
+          3.9,
+          7.2
+        ],
+        [
+          3.9,
+          14.0
+        ],
+        [
+          5.05,
+          14.0
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_pickup",
+        "values": {
+          "battery": "1.0",
+          "task": "T0024",
+          "plan_ms_p95": "38.5",
+          "tick_ms_p95": "26.14",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(0.0, 0.0)",
+          "measured_speed": "(0.0, 0.0)",
+          "motion_owner": "1",
+          "waiting_for": "AMR_14,AMR_20",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.05200000000002092",
+          "arbiter_gates": "[]",
+          "plan_authority": "0.013862399999966489",
+          "first_wait": "Wait(u=0.0, until=309.85, res=('VP/A', 29), blockers=('AMR_14', 'AMR_20'), t_start=300.65200000000004)",
+          "first_leg": "Leg(kind='move', x1=26.700000000000003, y1=-10.0, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VP_H2:SE')",
+          "last_event": "(288.4, 'reroute: waiting inf s for VP/A[27] held by AMR_12,drp:AMR_14:2777')"
+        }
+      }
+    },
+    {
+      "id": "AMR_17",
+      "x": 6.0,
+      "y": -9.13,
+      "th": 2.38,
+      "v": 0.0,
+      "mode": "to_pickup",
+      "battery": 1.0,
+      "task": "T0021",
+      "goal": "P12",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [
+        "AMR_11"
+      ],
+      "bypass": "",
+      "compute_ms": 27.139999389648438,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          3.9,
+          -8.8
+        ],
+        [
+          2.7,
+          -8.8
+        ],
+        [
+          2.7,
+          -10.0
+        ],
+        [
+          3.9,
+          -10.0
+        ],
+        [
+          5.05,
+          -10.0
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_pickup",
+        "values": {
+          "battery": "1.0",
+          "task": "T0021",
+          "plan_ms_p95": "27.14",
+          "tick_ms_p95": "12.86",
+          "safety_brakes": "1",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(0.0, 0.0)",
+          "measured_speed": "(0.0, 0.0)",
+          "motion_owner": "1",
+          "waiting_for": "AMR_11",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.01999999999998181",
+          "pose_age": "0.004000000000019099",
+          "arbiter_gates": "[]",
+          "plan_authority": "0.0",
+          "first_wait": "Wait(u=0.0, until=303.35200000000003, res=('H2/A', 69), blockers=('AMR_11',), t_start=300.70000000000005)",
+          "first_leg": "Leg(kind='move', x1=3.9, y1=-8.8, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_V09_H2:NE')",
+          "last_event": "(292.6, 'reroute: DRP AMR_11:2926: re-route')"
+        }
+      }
+    },
+    {
+      "id": "AMR_18",
+      "x": 20.2,
+      "y": 1.06,
+      "th": -1.571,
+      "v": 1.56,
+      "mode": "to_drop",
+      "battery": 1.0,
+      "task": "T0015",
+      "goal": "drop_3",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 21.469999313354492,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          20.2,
+          -0.8
+        ],
+        [
+          20.2,
+          -2.0
+        ],
+        [
+          20.2,
+          -8.8
+        ],
+        [
+          20.2,
+          -10.0
+        ],
+        [
+          20.2,
+          -13.24
+        ],
+        [
+          20.2,
+          -0.8
+        ],
+        [
+          20.2,
+          -2.0
+        ],
+        [
+          20.2,
+          -8.8
+        ],
+        [
+          20.2,
+          -10.0
+        ],
+        [
+          20.2,
+          -16.8
+        ],
+        [
+          20.2,
+          -18.0
+        ],
+        [
+          20.2,
+          -22.22
+        ],
+        [
+          20.2,
+          -23.42
+        ],
+        [
+          21.4,
+          -23.42
+        ],
+        [
+          23.59,
+          -23.42
+        ],
+        [
+          24.56,
+          -23.42
+        ],
+        [
+          25.5,
+          -23.42
+        ],
+        [
+          26.7,
+          -23.42
+        ],
+        [
+          30.4,
+          -23.42
+        ],
+        [
+          31.6,
+          -23.42
+        ],
+        [
+          31.6,
+          -22.22
+        ],
+        [
+          31.6,
+          -12.0
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_drop",
+        "values": {
+          "battery": "1.0",
+          "task": "T0015",
+          "plan_ms_p95": "21.47",
+          "tick_ms_p95": "7.79",
+          "safety_brakes": "0",
+          "risk_brakes": "0",
+          "tasks_done": "1",
+          "command": "(1.596314023016463, 2.408816210650877e-05)",
+          "measured_speed": "(1.516314023016463, 2.2562115616657993e-05)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.05200000000002092",
+          "arbiter_gates": "[]",
+          "plan_authority": "14.373432008363887",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=20.200000000000003, y1=-0.8000000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_V14_H3:NW')",
+          "last_event": "(267.15, 'arrived at P07')"
+        }
+      }
+    },
+    {
+      "id": "AMR_19",
+      "x": -3.12,
+      "y": 7.2,
+      "th": -3.142,
+      "v": 1.6,
+      "mode": "to_pickup",
+      "battery": 1.0,
+      "task": "T0022",
+      "goal": "P02",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 17.860000610351562,
+      "stale": false,
+      "age": 0.01,
+      "path": [
+        [
+          -3.1,
+          7.2
+        ],
+        [
+          -4.3,
+          7.2
+        ],
+        [
+          -6.6,
+          7.2
+        ],
+        [
+          -7.8,
+          7.2
+        ],
+        [
+          -10.1,
+          7.2
+        ],
+        [
+          -10.1,
+          8.33
+        ],
+        [
+          -3.1,
+          7.2
+        ],
+        [
+          -4.3,
+          7.2
+        ],
+        [
+          -6.6,
+          7.2
+        ],
+        [
+          -7.8,
+          7.2
+        ],
+        [
+          -10.1,
+          7.2
+        ],
+        [
+          -10.1,
+          14.0
+        ],
+        [
+          -8.95,
+          14.0
+        ]
+      ],
+      "safety": {
+        "AVOIDED": 1
+      },
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_pickup",
+        "values": {
+          "battery": "1.0",
+          "task": "T0022",
+          "plan_ms_p95": "17.86",
+          "tick_ms_p95": "10.63",
+          "safety_brakes": "0",
+          "risk_brakes": "1",
+          "tasks_done": "1",
+          "command": "(1.4558178762468876, 6.638286252342606e-05)",
+          "measured_speed": "(1.4204781474585815, 8.444437693902552e-05)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.05200000000002092",
+          "arbiter_gates": "[]",
+          "plan_authority": "8.491850464866108",
+          "first_wait": "",
+          "first_leg": "Leg(kind='move', x1=-3.1, y1=7.199999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_V07_H4:NE')",
+          "last_event": "(259.95, 'task T0022: P02 -> drop_3')"
+        }
+      }
+    },
+    {
+      "id": "AMR_20",
+      "x": 29.32,
+      "y": -8.8,
+      "th": 3.14,
+      "v": 0.38,
+      "mode": "to_park",
+      "battery": 1.0,
+      "task": "",
+      "goal": "REST_E4",
+      "health": "HEALTHY",
+      "station": "",
+      "waiting_for": [],
+      "bypass": "",
+      "compute_ms": 20.290000915527344,
+      "stale": false,
+      "age": 0.11,
+      "path": [
+        [
+          28.64,
+          -8.8
+        ],
+        [
+          28.64,
+          -8.8
+        ],
+        [
+          28.6,
+          -8.8
+        ],
+        [
+          28.32,
+          -8.8
+        ],
+        [
+          26.7,
+          -8.8
+        ],
+        [
+          25.5,
+          -8.8
+        ],
+        [
+          24.56,
+          -8.8
+        ],
+        [
+          24.56,
+          -4.52
+        ],
+        [
+          24.56,
+          -3.02
+        ],
+        [
+          26.83,
+          -3.3
+        ],
+        [
+          27.63,
+          -3.3
+        ]
+      ],
+      "safety": {},
+      "control": {
+        "stamp": 301.0,
+        "mode": "to_park",
+        "values": {
+          "battery": "1.0",
+          "task": "",
+          "plan_ms_p95": "20.29",
+          "tick_ms_p95": "18.52",
+          "safety_brakes": "0",
+          "risk_brakes": "2",
+          "tasks_done": "2",
+          "command": "(0.38243401793939596, -0.0001783886814369311)",
+          "measured_speed": "(0.41233543056229394, -0.0001662810998570216)",
+          "motion_owner": "1",
+          "waiting_for": "",
+          "crossing_brake_peer": "",
+          "safety_reason": "",
+          "odom_age": "0.016000000000019554",
+          "pose_age": "0.05200000000002092",
+          "arbiter_gates": "[]",
+          "plan_authority": "1.1317683802738518",
+          "first_wait": "Wait(u=0.8554976546246547, until=303.473, res=('H2/B', 114), blockers=('AMR_14',), t_start=305.952434402129)",
+          "first_leg": "Leg(kind='move', x1=26.700000000000003, y1=-8.8, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VP_H2:NE')",
+          "last_event": "(274.95, 'task T0011 completed')"
+        }
+      }
+    }
+  ]
+}

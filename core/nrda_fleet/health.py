@@ -11,7 +11,7 @@ place defines the degraded-mode policy.
 
 The state travels between robots as the ``health`` string of
 :class:`nrda_fleet.bus.RobotStateMsg` (and ``nrda_msgs/RobotState``);
-:meth:`FaultState.from_str` is the inbound parse and falls back to ``HEALTHY``
+:meth:`FaultState.from_str` is the inbound parse and falls back to ``MOTION_FAILURE``
 for a name it does not know.
 """
 
@@ -35,7 +35,7 @@ class FaultState(Enum):
         upper = val.strip().upper()
         if upper in cls.__members__:
             return cls[upper]
-        return cls.HEALTHY
+        return cls.MOTION_FAILURE
 
     @property
     def can_move(self) -> bool:

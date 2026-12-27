@@ -1,0 +1,1489 @@
+{
+  "collisions": [],
+  "robots": {
+    "AMR_11": {
+      "displacement": 0.011112498417360788,
+      "pose": [
+        4.5611100880193245,
+        -9.990231441739331,
+        -0.02072856779771021
+      ],
+      "mode": "to_drop",
+      "events": [
+        [
+          301.45,
+          "risk brake: AMR_17 P=1.00"
+        ],
+        [
+          301.45,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          306.15,
+          "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+        ],
+        [
+          316.65,
+          "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          324.7,
+          "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          332.75,
+          "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          340.8,
+          "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          346.75,
+          "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+        ],
+        [
+          348.85,
+          "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          356.9,
+          "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          364.95,
+          "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          373.0,
+          "patience: waited 71 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          381.05,
+          "patience: waited 79 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          387.35,
+          "DRP D3 rung 3 for AMR_11, AMR_17: rung 3: AMR_17 re-routes with the contested stretch forbidden; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+        ],
+        [
+          389.1,
+          "patience: waited 88 s for AMR_17; driving on bodies and lidar"
+        ]
+      ]
+    },
+    "AMR_17": {
+      "displacement": 0.0,
+      "pose": [
+        6.0,
+        -9.13,
+        2.38
+      ],
+      "mode": "to_pickup",
+      "events": [
+        [
+          301.55,
+          "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+        ],
+        [
+          306.15,
+          "reroute: DRP AMR_11:3061: re-route"
+        ],
+        [
+          321.55,
+          "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+        ],
+        [
+          326.45,
+          "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+        ],
+        [
+          326.45,
+          "reroute: DRP AMR_17:3264: re-route"
+        ],
+        [
+          341.85,
+          "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+        ],
+        [
+          346.75,
+          "reroute: DRP AMR_11:3467: re-route"
+        ],
+        [
+          362.15,
+          "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+        ],
+        [
+          367.05,
+          "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+        ],
+        [
+          367.05,
+          "reroute: DRP AMR_17:3670: re-route"
+        ],
+        [
+          382.45,
+          "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+        ],
+        [
+          387.35,
+          "reroute: DRP AMR_11:3873: re-route"
+        ]
+      ]
+    }
+  },
+  "rows": [
+    {
+      "t": 301.25,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.55,
+            -9.99,
+            -0.021
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": []
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [],
+          "events": []
+        }
+      }
+    },
+    {
+      "t": 306.25000000000114,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 311.2500000000023,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 316.2500000000034,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 321.25000000000455,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 326.2500000000057,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 331.2500000000068,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 336.25000000000796,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 341.2500000000091,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 346.25000000001023,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "risk brake: AMR_17 P=1.00"
+            ],
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 351.25000000001137,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 356.2500000000125,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              301.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 361.25000000001364,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              306.15,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              356.9,
+              "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 366.2500000000148,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              356.9,
+              "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              364.95,
+              "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              301.55,
+              "lidar: unmapped obstacle lidar:AMR_17:1 at (8.5, -8.8)"
+            ],
+            [
+              306.15,
+              "reroute: DRP AMR_11:3061: re-route"
+            ],
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ],
+            [
+              362.15,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 371.2500000000159,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              316.65,
+              "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              356.9,
+              "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              364.95,
+              "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ],
+            [
+              362.15,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              367.05,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              367.05,
+              "reroute: DRP AMR_17:3670: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 376.25000000001705,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              324.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              356.9,
+              "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              364.95,
+              "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              373.0,
+              "patience: waited 71 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ],
+            [
+              362.15,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              367.05,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              367.05,
+              "reroute: DRP AMR_17:3670: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 381.2500000000182,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              356.9,
+              "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              364.95,
+              "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              373.0,
+              "patience: waited 71 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              381.05,
+              "patience: waited 79 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              321.55,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ],
+            [
+              362.15,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              367.05,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              367.05,
+              "reroute: DRP AMR_17:3670: re-route"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 386.2500000000193,
+      "robots": {
+        "AMR_11": {
+          "pose": [
+            4.5611100880193245,
+            -9.990231441739331,
+            -0.02072856779771021
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              332.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              340.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              348.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              356.9,
+              "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              364.95,
+              "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              373.0,
+              "patience: waited 71 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              381.05,
+              "patience: waited 79 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            6.0,
+            -9.13,
+            2.38
+          ],
+          "mode": "to_pickup",
+          "wait": [
+            "AMR_11"
+          ],
+          "events": [
+            [
+              326.45,
+              "DRP D3 rung 1 for AMR_11, AMR_17: a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              326.45,
+              "reroute: DRP AMR_17:3264: re-route"
+            ],
+            [
+              341.85,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              346.75,
+              "reroute: DRP AMR_11:3467: re-route"
+            ],
+            [
+              362.15,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ],
+            [
+              367.05,
+              "DRP D6 rung 2 for AMR_11, AMR_17: rung 2: the rule of the type did not resolve it; general cycle rule; chain reverse infeasible (AMR_17 cannot back off: static obstacle behind it): AMR_17 re-routes; priority AMR_11; moves [('AMR_17', 'reroute', 0.0), ('AMR_11', 'pass', 0.0)]"
+            ],
+            [
+              367.05,
+              "reroute: DRP AMR_17:3670: re-route"
+            ],
+            [
+              382.45,
+              "patience: waited 15 s for AMR_11; driving on bodies and lidar"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

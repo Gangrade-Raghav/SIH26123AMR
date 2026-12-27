@@ -11,7 +11,7 @@ from __future__ import annotations
 from nrda_fleet.agent import CYCLE_SETTLE, AgentConfig, EdgeAgent
 from nrda_fleet.allocation import StationDistances
 from nrda_fleet.bus import RobotStateMsg
-from nrda_fleet.deadlock import DRPPlan
+from nrda_fleet.deadlock import DRPPlan, Move
 from nrda_fleet.lane_graph import LaneGraph
 from nrda_fleet.site import Site
 
@@ -63,7 +63,7 @@ def test_a_cycle_outside_the_group_does_not_count():
     assert a._cycle_broken(_plan(["AMR_1", "AMR_2"], "AMR_1"))
 
 
-def test_supervise_closes_the_incident_on_a_broken_cycle():
+def test_supervise_does_not_close_a_stationary_group_just_because_edges_changed():
     a = _agent("AMR_1")
     published = []
     a.publish = published.append
@@ -73,9 +73,39 @@ def test_supervise_closes_the_incident_on_a_broken_cycle():
     a._drp_mine = _plan(["AMR_1", "AMR_2"], "AMR_2")
     a._drp_prio_start = (0.0, 0.0)       # AMR_2 has not moved at all
     a._drp_supervise(a.t)
-    assert a._drp_mine is None, "incident left open although the cycle was broken"
+    assert a._drp_mine is not None, "reported recovery without any physical progress"
     done = [m for m in published if getattr(m, "kind", "") == "drp_done"]
-    assert done and done[0].detail != "timeout", f"closed as {done[0].detail if done else None}"
+    assert not done
+
+
+def test_supervise_accepts_real_yielding_with_a_broken_cycle():
+    a = _agent("AMR_1")
+    published = []
+    a.publish = published.append
+    a.waiting_for = ["AMR_2"]
+    _peer(a, "AMR_2", ["AMR_9"], x=1.)
+    _peer(a, "AMR_9", [])
+    a._drp_mine = _plan(["AMR_1", "AMR_2"], "AMR_1")
+    a._drp_prio_start = a.pose[:2]
+    a._drp_member_starts = {"AMR_2": (0., 0.)}
+    a._drp_supervise(a.t)
+    assert a._drp_mine is None
+    assert any(m.kind == "drp_done" and m.detail != "timeout" for m in published)
+
+
+def test_partial_backoff_is_not_mistaken_for_completed_clearance():
+    a = _agent('AMR_1')
+    a.waiting_for = ['AMR_2']
+    _peer(a,'AMR_2',['AMR_9'],x=.4)
+    _peer(a,'AMR_9',[])
+    a._drp_mine = _plan(['AMR_1','AMR_2'],'AMR_1')
+    a._drp_mine.moves = [Move('AMR_2','backoff',2.)]
+    a._drp_member_starts = {'AMR_2':(0.,0.)}
+    a._drp_supervise(a.t)
+    assert a._drp_mine is not None
+    _peer(a,'AMR_2',['AMR_9'],x=2.)
+    a._drp_supervise(a.t)
+    assert a._drp_mine is None
 
 
 def test_escalation_is_remembered_and_not_replayed():
@@ -136,3 +166,52 @@ def test_a_missing_member_blocks_the_conclusion():
     plan = _plan(["AMR_1", "AMR_7"], "AMR_7")   # AMR_7 never heard from at all
     plan.t_plan = a.t - CYCLE_SETTLE - 1.0
     assert not a._cycle_broken(plan)
+
+
+def test_received_timeout_advances_rung_without_granting_success_tokens():
+    from nrda_fleet.bus import AlertMsg
+    a = _agent("AMR_2")
+    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
+    plan.zone = [(0., 0., 1.4, .98, 0.)]
+    a._drp_on_plan(plan)
+    a.t = plan.expires + .3
+    a._sync_static_blocks()
+    assert plan.epoch in a._drp_plans
+    a._on_alert(AlertMsg("AMR_1", a.t, "drp_done", plan.epoch, 0., 0., 1., "timeout"))
+    assert a._drp_rung[frozenset(plan.members)] == 2
+    assert not a.book.tokens
+    assert plan.epoch not in a._drp_plans
+
+
+def test_plan_expiry_does_not_inherit_an_old_takeover_timer():
+    a = _agent("AMR_2")
+    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
+    key = frozenset(plan.members)
+    a._drp_detect[key] = 0.
+    a._drp_on_plan(plan)
+    assert a._drp_detect[key] == plan.expires
+
+
+def test_received_final_timeout_remembers_escalation_on_every_replica():
+    from nrda_fleet.bus import AlertMsg
+    a = _agent("AMR_2")
+    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
+    plan.rung = 3
+    a._drp_on_plan(plan)
+    a._on_alert(AlertMsg("AMR_1", a.t, "drp_done", plan.epoch, 0., 0., 3., "timeout"))
+    key = frozenset(plan.members)
+    assert key in a._drp_escalated
+    assert a._drp_cooldown[key] > a.t
+    assert key not in a._drp_rung
+
+
+def test_success_clears_replicated_rung_for_a_future_incident():
+    from nrda_fleet.bus import AlertMsg
+    a = _agent("AMR_2")
+    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
+    plan.rung = 2
+    a._drp_on_plan(plan)
+    a._on_alert(AlertMsg("AMR_1", a.t, "drp_done", plan.epoch, 0., 0., 2., "resolved"))
+    key = frozenset(plan.members)
+    assert key not in a._drp_rung
+    assert key not in a._drp_detect

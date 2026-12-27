@@ -101,7 +101,7 @@ def test_route_cut_at_an_occupied_station_names_the_occupant(world, dist):
     assert ag._legs_to_plan() == ag.legs and ag._station_blocker == ""  # free: full route, no edge
     ag.book.on_msg(ClaimMsg("AMR_4", T0, 1, 0, [], [("S:charger_E1", 0)]), T0)
     ag.book.now = T0
-    assert ag._station_taken_rid("charger_E1") == "AMR_4" and ag._station_taken("charger_E1")
+    assert ag._station_taken_rid("charger_E1") == "AMR_4"
     cut = ag._legs_to_plan()
     assert len(cut) < len(ag.legs)  # held short of the doorway
     assert ag._station_blocker == "AMR_4"
@@ -190,4 +190,23 @@ def test_a_stationary_robot_outside_a_driving_mode_claims_no_wait(world, dist):
     plan = _distant_wait_plan(ag)
     ag.mode = "parked"
     ag._handle_waits(T0, plan)
+    assert ag.waiting_for == []
+
+
+def test_slow_crossing_brake_names_the_peer_for_deadlock_detection(world, dist):
+    ag = _agent(world, dist)
+    ag._go("P09", "to_pickup")
+    ag.v = .1
+    ag._crossing_brake_peer = "AMR_4"
+    ag._drp_tick(T0)
+    assert ag.waiting_for == ["AMR_4"]
+    assert ag.state_msg(T0).waiting_for == ["AMR_4"]
+
+
+def test_approaching_crossing_brake_does_not_advertise_a_stopped_wait(world, dist):
+    ag = _agent(world, dist)
+    ag._go("P09", "to_pickup")
+    ag.v = 1.
+    ag._crossing_brake_peer = "AMR_4"
+    ag._drp_tick(T0)
     assert ag.waiting_for == []

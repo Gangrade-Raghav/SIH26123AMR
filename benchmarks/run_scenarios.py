@@ -24,7 +24,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "core"))
 
 import yaml  # noqa: E402
 
-def run_one(scenario: str, spec: dict, seed: int, out_dir: str, lidar: bool) -> dict:
+def run_one(scenario: str, spec: dict, seed: int, out_dir: str, lidar: bool,
+            beams: int = 91, latency: float = 0.0) -> dict:
     from nrda_fleet.agent import AgentConfig
     from nrda_fleet.bus import CommProfile
     from nrda_fleet.lane_graph import LaneGraph
@@ -37,19 +38,39 @@ def run_one(scenario: str, spec: dict, seed: int, out_dir: str, lidar: bool) -> 
     site = Site.load()
     graph = LaneGraph.load_or_build(site)
     comm = CommProfile.lossy(spec["comm_loss"]) if spec.get("comm_loss") else CommProfile()
-    sim = Sim2D(site, graph, AgentConfig(), robots=spec.get("robots", 20), seed=seed,
-                comm=comm, lidar=lidar, beams=91)
+    cfg = AgentConfig(latency=latency)
+    sim = Sim2D(site, graph, cfg, robots=spec.get("robots", 20), seed=seed,
+                comm=comm, lidar=lidar, beams=beams, latency=latency)
     ledger = FleetLedger()
     sim.bus.observers.append(lambda m: ledger.on_message(m, sim.t))
     stations = {n: node.station for n, node in graph.stations.items()}
     tasks = generate_workload(stations, spec["tasks"], spec["rate"], seed, t0=5.0)
     sim.add_tasks(tasks)
+    deferred_blocks = []
     for i, (x, y, t_on, t_off) in enumerate(spec.get("blockages", [])):
-        sim.obstacles.append(DynObstacle(f"obs_{i + 1}", x, y, 1.1, 0.9, t_on, t_off))
+        deferred_blocks.append([f"obs_{i + 1}", x, y, 1.1, 0.9, t_on, t_off])
     for rid, t_fail in spec.get("failures", []):
         if rid in sim.robots:
             sim.fail_robot(rid, t_fail)
-    sim.run(spec["duration"])
+
+    def _activate_clear_blocks(s):
+        from nrda_fleet.geom import OrientedBox, boxes_overlap, inflate
+        for blk in list(deferred_blocks):
+            name, x, y, L, W, t_on, t_off = blk
+            if s.t < t_on:
+                continue
+            box = OrientedBox(x, y, L, W, 0.0)
+            amr = s.site.amr
+            blocked = any(
+                boxes_overlap(inflate(box, amr.stop_distance(abs(r.v)) + 0.5),
+                              r.box(amr.length, amr.width))
+                for r in s.robots.values()
+            )
+            if not blocked:
+                s.obstacles.append(DynObstacle(name, x, y, L, W, s.t, t_off))
+                deferred_blocks.remove(blk)
+
+    sim.run(spec["duration"], callback=_activate_clear_blocks if deferred_blocks else None)
     for ev in sim.events:
         ledger.add_safety(ev)
     k = ledger.kpis()
@@ -64,7 +85,9 @@ def run_one(scenario: str, spec: dict, seed: int, out_dir: str, lidar: bool) -> 
         "throughput_per_hour": k["throughput_per_hour"],
         "latency_mean_s": k["latency_mean_s"], "latency_p95_s": k["latency_p95_s"],
         "assign_wait_mean_s": k["assign_wait_mean_s"],
-        "utilisation_pct": k["utilisation_pct"],
+        "utilisation_pct": k["utilisation_pct"],  # legacy mission-engaged metric
+        "mission_engaged_pct": k["mission_engaged_pct"],
+        "mission_moving_pct": k["mission_moving_pct"],
         "collisions": sum(1 for e in sim.events if e.level == "COLLISION"),
         "collisions_robot_robot": sum(1 for e in sim.events if e.level == "COLLISION" and e.other.startswith("AMR_")),
         "near_misses": sum(1 for e in sim.events if e.level == "NEAR_MISS"),
@@ -79,7 +102,11 @@ def run_one(scenario: str, spec: dict, seed: int, out_dir: str, lidar: bool) -> 
         "replans": sum(a.stats.replans for a in agents),
         "reroutes": sum(a.stats.reroutes for a in agents),
         "bypasses": sum(a.stats.bypasses for a in agents),
-        "deadlocks_resolved": sum(a.stats.deadlocks for a in agents),
+        "deadlocks_resolved": k["deadlocks_resolved"],
+        "deadlock_recovery_attempts": sum(a.stats.deadlocks for a in agents),
+        "deadlocks_timed_out": k["deadlocks_timed_out"],
+        "deadlocks_escalated": k["deadlocks_escalated"],
+        "deadlocks_in_flight": k["deadlocks_in_flight"],
         "standoffs": sum(a.stats.standoffs for a in agents),
         "standoff_yields": sum(a.stats.standoff_yields for a in agents),
         "plan_ms_p50": round(statistics.median(plan), 2) if plan else None,
@@ -102,8 +129,13 @@ def main() -> None:
     ap.add_argument("--quick", action="store_true", help="S1 + S2, 2 seeds")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--no-lidar", action="store_true", help="skip lidar ray casting (faster, no safety stop)")
+    ap.add_argument("--beams", type=int, default=91, help="lidar beams per scanner (91 fast, 271 Gazebo-like)")
+    ap.add_argument("--latency", type=float, default=0.0, help="actuation/feedback latency in s (0.1 Gazebo-like)")
+    ap.add_argument("--realistic", action="store_true", help="Gazebo-like profile: --beams 271 --latency 0.1")
     ap.add_argument("--out", default=os.path.join(HERE, "results", "raw"))
     args = ap.parse_args()
+    beams = 271 if args.realistic else args.beams
+    latency = 0.1 if args.realistic else args.latency
     with open(os.path.join(HERE, "scenarios", "scenarios.yaml")) as f:
         scen = yaml.safe_load(f)
     names = args.scenarios or (["S1_nominal", "S2_blockages"] if args.quick else list(scen))
@@ -118,7 +150,7 @@ def main() -> None:
     print(f"{len(jobs)} runs on {args.workers} workers")
     t0 = time.time()
     with ProcessPoolExecutor(args.workers) as ex:
-        futs = {ex.submit(run_one, n, sp, s, args.out, not args.no_lidar): (n, s) for n, sp, s in jobs}
+        futs = {ex.submit(run_one, n, sp, s, args.out, not args.no_lidar, beams, latency): (n, s) for n, sp, s in jobs}
         for fut in as_completed(futs):
             n, s = futs[fut]
             try:

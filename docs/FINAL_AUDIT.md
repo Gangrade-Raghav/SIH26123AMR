@@ -65,7 +65,8 @@ The same agent code runs in the fast 2-D simulator (`core/nrda_fleet/sim2d.py`) 
 | Unmapped obstacles become fleet knowledge | 5-scan persistence test, then an obstacle alert on the peer bus | `agent._register_obstacles` | Runtime | 14.6 |
 | Last line of defence | Lidar safety supervisor: hard stop, protective field, warning field, rotation guard, arc guard | `safety.py` | Runtime | 10 |
 | Gazebo command/feedback delay | Latency compensation (pose prediction), scan/pose time alignment | `agent.tick`, `edge_agent_node._pose_at` | Runtime | 11 |
-| After a physical contact | Collision auto-recovery (lidar-checked 0.4 m move, then re-plan) | `agent._collision_recover` | Runtime | 11 |
+| After a physical contact | Collision auto-recovery (lidar-checked 0.4 m move, clears self-reported `lidar:{rid}:*` within 1.2 m, then re-plan) | `agent._collision_recover` | Runtime | 11 |
+| Proactive multi-agent resolution (Phase G) | GD-RHCR local conflict groups (`2–5` AMRs, `10 s` horizon), PIBT-TP dead-end priority inheritance, `pack_zone_cap = 2` | `gd_rhcr.py`, `claims.py`, `agent.py` | Runtime | See `MASTER_PROJECT_REPORT.md` |
 | Robot health / faults | Operational health state machine (`can_move`, `eligible_for_cbba`) + heartbeat timeout | `health.py`, `agent.py` | Runtime | 14.8 |
 | Independent collision counting | OBB **separating-axis test** + contact sensors + near-miss gap + 2 s de-duplication | `safety_monitor.py`, `visison/geometry.py` | Runtime (monitor) | 14.7 |
 | Simulated lidar (CPU) | Vectorised ray vs oriented-box **slab intersection** | `raycast.py`, `lidar_emulator_node.py` | Tooling | 14.5 |
@@ -161,7 +162,7 @@ t* = min { t ≥ t_arrive : t ∉ ⋃ F }        (sort + merge, O(n log n), exac
 
 The robot inserts a **wait at the last legal hold point** before the conflict. A legal hold point is outside every crossing core and keep-clear zone.
 
-**Rolling window.** Only the next ≈ 12 s of the route is claimed, pushed to the next legal hold point and capped at +15 s. This is the finite-reservation-window pattern: authority is granted for a bounded lookahead rather than for the whole route.
+**Rolling window.** Only the next ≈ 8 s of the route is claimed (`AgentConfig.window = 8.0`; `Scheduler` class default is `12.0`), pushed to the next legal hold point and capped at +15 s. This is the finite-reservation-window pattern: authority is granted for a bounded lookahead rather than for the whole route.
 
 **Confirmation.** A claim is usable once it is ≥ 0.3 s old, or immediately if no live peer is within 4 m (no race is possible).
 
@@ -199,7 +200,7 @@ It is evaluated per resource, in this order, identically on every robot (`claims
 
 **Problem.** A cycle of robots each waiting for the next never resolves by waiting.
 
-**Detection** (`waitgraph.py`). Every robot gossips its `waiting_for` edges. Each agent builds the **wait-for graph** G = (robots, edges i → j) and enumerates its *elementary cycles* by depth-first search, recording one on each back edge into the current stack and canonicalising it by rotating the lowest-numbered member to the front, so every replica reports the same cycle set. This is cycle enumeration, not a strongly-connected-component decomposition: a clique of five mutually waiting robots yields every elementary cycle among them rather than one component of five, and `agent._check_deadlock` depends on that per-cycle behaviour. A cycle must persist for `deadlock_persist` seconds before it counts. (Holt, *ACM Computing Surveys* 4(3), 1972; Knapp, *ibid.* 19(4), 1987.)
+**Detection** (`waitgraph.py`). Every robot gossips its `waiting_for` edges. Each agent builds the **wait-for graph** G = (robots, edges i → j) and detects cycles using bounded `cycle_witnesses` in `agent._drp_tick` (with exhaustive elementary-cycle enumeration available via `WaitForGraph.find_cycles`). A cycle must persist for `deadlock_persist` seconds before it counts. (Holt, *ACM Computing Surveys* 4(3), 1972; Knapp, *ibid.* 19(4), 1987.)
 
 **Resolution** (NRDA-FA; a fixed-distance reverse recovery was replaced).
 
@@ -375,8 +376,8 @@ Rules (`safety.py`), in the body frame, for commanded (v, ω):
 
 | Zone | Rule |
 |---|---|
-| **Hard stop** (unconditional) | Any return within 0.28 m of the bumper in a ±12° cone in the direction of travel ⇒ stop |
-| **Protective field** | Band ahead of width `b + 2·0.06`. Brake if `gap < 0.6·base + t_r·|v| + v² / (2 a_e)` (base 0.08 m, a_e = 1.0 m/s²) |
+| **Hard stop** (unconditional) | Any return within 0.28 m of the bumper in a ±12° cone in the direction of travel (`|v| > 1e-4` m/s, `not docking`) ⇒ stop |
+| **Protective field** | Band ahead of width `b + 2·0.06`. Brake if `gap < 0.6·base + t_r·|v| + v² / (2 a_e)` or (`not docking` and `gap <= base`), with `base = 0.08 m`, `a_e = 1.6 m/s²` |
 | **Warning field** | Cap the speed so the robot can stop before the nearest return: `v ≤ √(2 a_c (gap − base))`, a_c = 0.8 m/s² |
 | **Rotation guard** | Turning in place: sweep the body over `max(|ω| H, 15°)` in the turning direction, with `H = t_r + t_scan + |ω| / α_hw`. Any return inside the swept body (+0.04 m) ⇒ ω = 0 |
 | **Arc guard** | Driving while turning: sweep the body along the unicycle arc for horizon `H = t_r + t_scan + max(|v|/a_e, |ω|/α_hw)`. If a return would enter the body ⇒ drive straight (ω = 0) |
@@ -408,7 +409,7 @@ The rotation-guard minimum sweep fixes a real bug. A creeping command (0.17 rad/
 
 | Check | Result |
 |---|---|
-| Unit and integration tests (ROS-free core) | **180 passed in ~35 s (100% pass rate)** across the visison, coordination and deadlock suites. |
+| Unit and integration tests | **429 core passed**, **16 ROS 2 passed**, **10/10 JS heartbeat checks passed** (2026-12-26). |
 | Single motor-command writer (Gazebo) | 0 conflicts, 20/20 agents running NRDA-FA through `MotionArbiter`. |
 | Peak Load Stress Test (`scenario:=busy`, 240 tasks, 16/min) | **225.6 – 251.2 tasks/hr throughput**, 84.4% fleet utilization, 0 collisions, 0 escalated deadlocks (`needs_you` = 0). |
 | Corridor `VE` Narrow Bottleneck Resolution | One-way directional enforcement (`is_lane_enabled`) on `VE/A` + DRP single-file standoff reroute (`single_file_standoff`). Head-on gridlocks completely eliminated. |
@@ -453,13 +454,14 @@ half-width (Student *t*, `benchmarks/report.py`).
 | Robot-static collisions | 0 |
 | Escalated deadlocks (`drp_escalated`, operator alert) | 0 |
 | Throughput, S1 and S3 | > 120 tasks/h |
-| Fleet utilisation | > 70 % |
+| Mission-engaged time (reported alongside `mission_moving_pct`) | > 70 % |
 | Planning time p95, per robot | < 50 ms (the 4 Hz replan budget) |
 | Station pair reachability | 1,892 / 1,892 |
 
 ```bash
 ./nrda.sh bench --seeds 5     # all scenarios, then benchmarks/results/summary.md
 ./nrda.sh bench --quick       # S1 + S2, 2 seeds
+python3 benchmarks/run_scenarios.py --realistic --seeds 3   # 271 beams, 0.1 s latency
 ```
 
 ---
@@ -525,7 +527,7 @@ half-width (Student *t*, `benchmarks/report.py`).
   ```
 
 - **Stop before turning.** A turn is preceded by a stop over `v²/(2b)`. A reversal always starts and ends at rest.
-- **AMR-01 values:** v_cruise = 1.2 m/s, a = b = 0.8 m/s², emergency deceleration a_e = 1.0 m/s², v_station = 0.6 m/s, v_reverse = 0.4 m/s.
+- **AMR-01 values:** v_cruise = 1.8 m/s, a = b = 1.2 m/s², emergency deceleration a_e = 1.6 m/s², v_station = 0.9 m/s, v_reverse = 0.6 m/s.
 
 ### 14.3 Chain reverse and standoff resolution (`visison/standoff.py`)
 
@@ -633,7 +635,7 @@ Gaussian range noise σ = 0.01 m is added. Boxes further than `r_max + h_l + h_w
 
   Touching does not count as overlap.
 - **COLLISION:** a SAT overlap of true footprints (robot–robot or robot–static), *or* a Gazebo contact-sensor hit on the chassis. Floor and wheel contacts and docking contacts are filtered out.
-- **NEAR_MISS:** an edge-to-edge gap `< 0.10 m` while closing (relative speed > 0.05 m/s).
+- **NEAR_MISS:** an edge-to-edge gap `< 0.10 m` while closing (instantaneous footprint gap derivative `(gap - next_gap) / dt > 0.05` m/s).
 - **AVOIDED:** a robot's own risk brake, reported on the bus.
 - **De-duplication:** one event per pair per 2 s. Events are persisted to SQLite.
 - **Policy `stop_pair`:** pause the robots involved. They then self-recover (§11).
@@ -660,7 +662,7 @@ Gaussian range noise σ = 0.01 m is added. Boxes further than `r_max + h_l + h_w
   mean loss:              L = π_G p_G + π_B p_B
   ```
 
-  Profile for an average loss ℓ: `p_bg = 0.3`, `π_B = min(2ℓ, 0.9)`, `p_gb = 0.3 · π_B/(1 − π_B)`, `p_G = ℓ/4`, `p_B = min(0.5 + ℓ, 0.95)`, latency 30 ± 20 ms.
+  Profile for an average loss ℓ: `good = ℓ/4`, `bad = min(0.5 + ℓ, 1.0)`, `share = (ℓ - good)/(bad - good)`, `p_bg = min(0.3, (1 - share)/share)`, `p_gb = p_bg · share/(1 - share)`, latency 30 ± 20 ms.
 - **Poisson task releases** (`tasks.generate_workload`). Tasks arrive at rate λ per minute, so inter-arrival times are exponential:
 
   ```
@@ -725,7 +727,7 @@ Gaussian range noise σ = 0.01 m is added. Boxes further than `r_max + h_l + h_w
 | ORCA-DD | P = (x, y) + D(cos θ, sin θ); Ṗ = R(θ)(v, Dω); ORCA half-planes; wheel-speed limit \|v ± ωb/2\| ≤ v_w; 2-D/3-D LP |
 | Risk monitor | g, x = vt_r + v\|v\|/(2b), d_stop, m, σ = √(σ_p² + (σ_v t_stop)²), P = Φ(−m/σ) |
 | α-β tracker | ŝ ← ŝ⁻ + αr, v̂ ← v̂ + (β/Δt)r, gate 1.0 m |
-| Lidar safety supervisor | hard stop (0.28 m, ±12°); protect = 0.6·base + t_r\|v\| + v²/(2a_e); v_cap = √(2a_c(gap − base)); rotation sweep max(\|ω\|H, 15°), H = t_r + t_scan + \|ω\|/α; arc pose (v/ω)(sin ωt, 1 − cos ωt) |
+| Lidar safety supervisor | hard stop (0.28 m, ±12°, `\|v\| > 1e-4`); protect = `gap < 0.6·base + t_r\|v\| + v²/(2a_e)` or (`not docking` and `gap <= base`); v_cap = √(2a_c(gap − base)); rotation sweep max(\|ω\|H, 15°), H = t_r + t_scan + \|ω\|/α; arc pose (v/ω)(sin ωt, 1 − cos ωt) |
 | Latency compensation | θ_m = θ + ωL/2; x' = x + vL cos θ_m; y' = y + vL sin θ_m; θ' = θ + ωL; q = R(−ωL)(p − (vL, 0)) |
 | Scan/pose alignment | linear interpolation of the pose history at the scan stamp |
 | Collision recovery | wait 3 s; clear side from lidar band test; move 0.4 m at 0.25 m/s |
@@ -763,7 +765,7 @@ Source: `core/nrda_fleet/deadlock.py`, `agent._drp_*`, `claims._wins`. Tests: `c
 | 8. Execute | Members move themselves: back-off, hold, re-route or pass | Deepest chain robot first; reversing at 0.3 m/s |
 | 9. Close | The coordinator sends `drp_done` when the priority robot got through | Priority robot moved > 1.5 m since the plan |
 | 10. Anti-relapse | The priority robot wins every contested cell of the old zone | Token (robot, t + 15 s), checked first in `claims._wins` |
-| 11. Escalate | No progress in 20 s → next rung | Rung 1: rule of the type → rung 2: D6 rule → rung 3: re-route the lowest-precedence movable robot → rung 4: **operator alert** (`drp_escalated`, dashboard alarm), 60 s cool-down |
+| 11. Escalate | No progress in 20 s → next rung | Rung 1: rule of the type → rung 2: D6 rule → rung 3: re-route the lowest-precedence movable robot → rung 4: **operator alert** (`drp_escalated`, dashboard alarm), `20 s` cool-down, plus autonomous backoff/reroute recovery (`_drp_timeout`) |
 
 ### 16.2 Deadlock types and their rules
 

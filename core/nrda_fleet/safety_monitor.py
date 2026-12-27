@@ -61,7 +61,14 @@ class SafetyTruth:
                 else:
                     gap = box_gap(ba, bb)
                     self.min_gap = min(self.min_gap, gap)
-                    if gap < self.near_gap and rel > 0.05:
+                    # Approximate the instantaneous footprint gap derivative,
+                    # rather than the magnitude of relative velocity.
+                    if gap >= self.near_gap or rel <= 0.05:
+                        continue
+                    dt = 0.01
+                    aa = OrientedBox(a.x + dt*a.v*math.cos(a.th), a.y + dt*a.v*math.sin(a.th), self.length, self.width, a.th)
+                    ab = OrientedBox(b.x + dt*b.v*math.cos(b.th), b.y + dt*b.v*math.sin(b.th), self.length, self.width, b.th)
+                    if gap < self.near_gap and (gap - box_gap(aa, ab))/dt > 0.05:
                         new += self._emit(t, (a.rid, b.rid), "NEAR_MISS", [a.rid, b.rid], b.rid, (a.x + b.x) / 2,
                                           (a.y + b.y) / 2, rel, "gap", f"gap {gap:.2f} m")
             for nb in self.index.box_hits(ba, -0.01):

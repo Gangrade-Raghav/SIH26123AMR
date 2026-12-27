@@ -1,0 +1,73 @@
+{
+ "scenario": "S6_density_10",
+ "seed": 2,
+ "robots": 10,
+ "duration": 600,
+ "wall_s": 289.4,
+ "tasks_released": 60,
+ "tasks_completed": 28,
+ "throughput_per_hour": 168.0,
+ "latency_mean_s": 154.4,
+ "latency_p95_s": 279.5,
+ "assign_wait_mean_s": 62.3,
+ "utilisation_pct": 82.5,
+ "mission_engaged_pct": 82.5,
+ "mission_moving_pct": 52.0,
+ "collisions": 2,
+ "collisions_robot_robot": 0,
+ "near_misses": 0,
+ "avoided": 3,
+ "min_gap_m": 0.159,
+ "safety_brakes": 1089,
+ "risk_brakes": 41,
+ "waits": 129,
+ "wait_time_s": 515.1,
+ "distance_m": 3732.5,
+ "energy": 0.0,
+ "replans": 14735,
+ "reroutes": 32,
+ "bypasses": 2,
+ "deadlocks_resolved": 3,
+ "deadlock_recovery_attempts": 3,
+ "deadlocks_timed_out": 0,
+ "deadlocks_escalated": 0,
+ "deadlocks_in_flight": 0,
+ "standoffs": 0,
+ "standoff_yields": 0,
+ "plan_ms_p50": 3.57,
+ "plan_ms_p95": 10.67,
+ "tick_ms_p95": 6.1,
+ "messages_sent": 570933,
+ "messages_dropped": 0,
+ "bytes_per_robot_s": 80889.2,
+ "safety_events": [
+  {
+   "event_id": "E00004",
+   "stamp": 477.7,
+   "level": "COLLISION",
+   "robots": [
+    "AMR_10"
+   ],
+   "other": "ops_glass_290",
+   "x": -30.66,
+   "y": -19.0,
+   "rel_speed": 0.0,
+   "source": "overlap",
+   "detail": ""
+  },
+  {
+   "event_id": "E00005",
+   "stamp": 490.45,
+   "level": "COLLISION",
+   "robots": [
+    "AMR_4"
+   ],
+   "other": "pack_station_1_tote_port_214",
+   "x": 26.75,
+   "y": -15.51,
+   "rel_speed": 0.0,
+   "source": "overlap",
+   "detail": ""
+  }
+ ]
+}

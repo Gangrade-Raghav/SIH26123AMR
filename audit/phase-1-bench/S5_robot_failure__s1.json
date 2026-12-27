@@ -1,0 +1,105 @@
+{
+ "scenario": "S5_robot_failure",
+ "seed": 1,
+ "robots": 20,
+ "duration": 600,
+ "wall_s": 340.7,
+ "tasks_released": 60,
+ "tasks_completed": 23,
+ "throughput_per_hour": 138.0,
+ "latency_mean_s": 114.7,
+ "latency_p95_s": 154.1,
+ "assign_wait_mean_s": 10.8,
+ "utilisation_pct": 70.1,
+ "mission_engaged_pct": 70.1,
+ "mission_moving_pct": 21.5,
+ "collisions": 0,
+ "collisions_robot_robot": 0,
+ "near_misses": 4,
+ "avoided": 23,
+ "min_gap_m": 0.028,
+ "safety_brakes": 78,
+ "risk_brakes": 254,
+ "waits": 508,
+ "wait_time_s": 5366.5,
+ "distance_m": 2807.8,
+ "energy": 0.0,
+ "replans": 26483,
+ "reroutes": 361,
+ "bypasses": 11,
+ "deadlocks_resolved": 11,
+ "deadlock_recovery_attempts": 31,
+ "deadlocks_timed_out": 18,
+ "deadlocks_escalated": 3,
+ "deadlocks_in_flight": 2,
+ "standoffs": 0,
+ "standoff_yields": 0,
+ "plan_ms_p50": 3.62,
+ "plan_ms_p95": 13.12,
+ "tick_ms_p95": 4.78,
+ "messages_sent": 2080431,
+ "messages_dropped": 0,
+ "bytes_per_robot_s": 143129.1,
+ "safety_events": [
+  {
+   "event_id": "E00013",
+   "stamp": 565.45,
+   "level": "NEAR_MISS",
+   "robots": [
+    "AMR_1",
+    "AMR_11"
+   ],
+   "other": "AMR_11",
+   "x": -28.74,
+   "y": 9.11,
+   "rel_speed": 0.12,
+   "source": "gap",
+   "detail": "gap 0.10 m"
+  },
+  {
+   "event_id": "E00015",
+   "stamp": 570.4,
+   "level": "NEAR_MISS",
+   "robots": [
+    "AMR_1",
+    "AMR_11"
+   ],
+   "other": "AMR_11",
+   "x": -28.74,
+   "y": 9.09,
+   "rel_speed": 0.06,
+   "source": "gap",
+   "detail": "gap 0.07 m"
+  },
+  {
+   "event_id": "E00016",
+   "stamp": 574.2,
+   "level": "NEAR_MISS",
+   "robots": [
+    "AMR_1",
+    "AMR_11"
+   ],
+   "other": "AMR_11",
+   "x": -28.74,
+   "y": 9.09,
+   "rel_speed": 0.06,
+   "source": "gap",
+   "detail": "gap 0.06 m"
+  },
+  {
+   "event_id": "E00021",
+   "stamp": 586.65,
+   "level": "NEAR_MISS",
+   "robots": [
+    "AMR_1",
+    "AMR_11"
+   ],
+   "other": "AMR_11",
+   "x": -28.74,
+   "y": 9.08,
+   "rel_speed": 0.06,
+   "source": "gap",
+   "detail": "gap 0.04 m"
+  }
+ ]
+}

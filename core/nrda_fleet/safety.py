@@ -33,6 +33,36 @@ from visison.motion_models import Command
 from .amr import AMR01Spec
 
 
+def crossing_conflict_time(ego_pose, ego_v, peer_pose, peer_v, length, width, clearance=0.15):
+    """Earliest straight-motion footprint conflict, in the ego's frame.
+
+    The peer rectangle is conservatively enclosed by an axis-aligned box.
+    Slab intersection checks both longitudinal and lateral arrival intervals;
+    unlike a current-lane-band check this sees approaching crossing traffic.
+    Heading changes and unreported acceleration are outside this prediction.
+    """
+    x, y, th = ego_pose
+    px, py, pth = peer_pose
+    c, s = math.cos(th), math.sin(th)
+    dx, dy = px-x, py-y
+    rel = pth-th
+    position = (c*dx+s*dy, -s*dx+c*dy)
+    velocity = (peer_v*math.cos(rel)-ego_v, peer_v*math.sin(rel))
+    half = ((length + abs(length*math.cos(rel)) + abs(width*math.sin(rel)))/2 + clearance,
+            (width + abs(length*math.sin(rel)) + abs(width*math.cos(rel)))/2 + clearance)
+    enter, leave = 0.0, math.inf
+    for distance, speed, radius in zip(position, velocity, half):
+        if abs(speed) < 1e-9:
+            if abs(distance) > radius:
+                return math.inf
+            continue
+        a, b = (-radius-distance)/speed, (radius-distance)/speed
+        enter, leave = max(enter, min(a,b)), min(leave, max(a,b))
+        if enter > leave:
+            return math.inf
+    return enter if leave >= 0 else math.inf
+
+
 @dataclass
 class SafetyOutput:
     cmd: Command
@@ -93,7 +123,7 @@ class SafetySupervisor:
         L, W = self.amr.length / 2, self.amr.width / 2 + self.side
         v, w = cmd.v, cmd.w
         out = SafetyOutput(cmd)
-        if abs(v) > 0.02:
+        if abs(v) > 1e-4:
             d = 1.0 if v > 0 else -1.0
             # hard-stop zone: cone from the bumper centre in the direction of travel
             fx = pts_body[:, 0] * d - L
@@ -105,7 +135,7 @@ class SafetySupervisor:
             if gap is not None:
                 out.gap = gap
                 protect = base * 0.6 + self.reaction * abs(v) + v * v / (2 * self.amr.e_decel)
-                if gap < protect:
+                if gap < protect or (not docking and gap <= base):
                     out.cmd, out.brake, out.reason = Command(0.0, 0.0), True, f"protective field ({gap:.2f} m)"
                     return out
                 v_cap = math.sqrt(max(2 * self.decel_cap * (gap - base), 0.0))

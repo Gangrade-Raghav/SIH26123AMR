@@ -111,7 +111,7 @@ def test_a_genuine_pallet_in_a_lane_is_still_reported():
     a.publish = published.append
     tr = TrackedObject(-8.95, -2.0, 0.0, 0.0, 1.1, 0.9, "T4")  # a pallet in a lane, no peers at all
     a.tracks = [tr]
-    for _ in range(8):
+    for _ in range(16):  # past the 15-scan fleet-broadcast threshold (Phase G1)
         a._register_obstacles(a.t, np.array([[tr.s, tr.y]]))
     assert a.known_obstacles, "a real pallet was not reported"
     assert [m for m in published if m.kind == "obstacle"]

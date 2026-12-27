@@ -43,9 +43,9 @@ MANOEUVRE = (Action.SQUEEZE, Action.BYPASS_NOW, Action.WAIT_THEN_BYPASS, Action.
 # aisle, holding no claims - for the rest of the run. These deadlines bound every phase instead.
 SETTLING = (ControllerState.REJOINED, ControllerState.CRUISING)
 SETTLE_MAX = 90.0  # s to finish rejoining once the controller's schedule says the pass is over
-HOLD_MAX = 30.0  # s held with nothing possible before L3 is given the re-route (unchanged)
+HOLD_MAX = 8.0  # s held with nothing possible before L3 is given the re-route
 MANOEUVRE_MAX = 60.0  # s for the whole swing-out / pass / swing-in, whatever phase it is in
-STALL_MAX = 12.0  # s inside a manoeuvre without moving STALL_EPS before the session is given up
+STALL_MAX = 8.0  # s inside a manoeuvre without moving STALL_EPS before the session is given up
 STALL_EPS = 0.10  # m, net movement below this counts as not moving
 
 
@@ -214,11 +214,16 @@ class BypassSession:
             standoff.request(a, self, t)
         why = self.expired(t)
         if why:
-            # blocked for good: give L3 the reroute (FINAL_ALGORITHM: REROUTE is costed on the lane graph)
+            # blocked for good: give L3 the reroute and cool down L2 so it does not immediately
+            # re-enter the same failing holding/stall loop on the next tick.
             for c in list(a.book.extra):
                 a.book.extra.pop(c, None)
             self.gave_up = why
             self.ctl.state = ControllerState.REROUTING
+            a._l2_retry = t + 15.0
+            plan = getattr(a, "plan", None)
+            if plan and plan.waits and "/" in plan.waits[0].res[0]:
+                a._forbid_resource(plan.waits[0].res[0], plan.waits[0].res[1])
             a._reroute(f"L2 {self.obstacle_id}: {why}")
         if not self.active():
             a._log(f"L2 {self.obstacle_id}: {self.ctl.state.value}")

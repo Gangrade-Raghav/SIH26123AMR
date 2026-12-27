@@ -86,7 +86,7 @@ class Sim2D:
     def __init__(self, site: Site, graph: LaneGraph, cfg: AgentConfig | None = None, robots: int | None = None,
                  seed: int = 0, comm: CommProfile | None = None, dt: float = 0.05, lidar: bool = True,
                  beams: int = 120, lidar_rate: float = 10.0,
-                 floor_boxes: bool = False, latency: float = 0.0):
+                 floor_boxes: bool = False, latency: float = 0.0, task_admission: bool = False):
         self.site, self.g = site, graph
         self.cfg = cfg or AgentConfig()
         self.dt = dt
@@ -124,7 +124,8 @@ class Sim2D:
             x, y, th = site.spawn_pose(rid)
             r = SimRobot(rid, x, y, th)
             r.agent = EdgeAgent(rid, graph, self.dist, self._publisher(rid), self.cfg,
-                                site.robots[rid], site.battery.get(rid, 1.0), self.static_map)
+                                site.robots[rid], site.battery.get(rid, 1.0), self.static_map,
+                                ownership_members=ids if task_admission else None)
             self.bus.subscribe(rid, r.agent.on_message)
             self.robots[rid] = r
         self._L, self._W = L, W

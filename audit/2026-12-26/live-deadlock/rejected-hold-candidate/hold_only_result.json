@@ -1,0 +1,959 @@
+{
+  "kpi": {
+    "sim_time": 600.0,
+    "robots": 20,
+    "tasks_total": 70,
+    "tasks_completed": 19,
+    "tasks_in_progress": 20,
+    "tasks_queued": 31,
+    "completion_rate_pct": 27.1,
+    "throughput_per_hour": 114.0,
+    "makespan_s": 520.9,
+    "latency_mean_s": 244.8,
+    "latency_p50_s": 233.9,
+    "latency_p95_s": 334.6,
+    "assign_wait_mean_s": 53.1,
+    "deadline_compliance_pct": 94.7,
+    "utilisation_pct": 86.0,
+    "mission_engaged_pct": 86.0,
+    "mission_moving_pct": 38.1,
+    "charging_pct": 0.0,
+    "collisions": 0,
+    "collisions_robot_robot": 0,
+    "collisions_robot_static": 0,
+    "collisions_obstacle": 0,
+    "near_misses": 0,
+    "deadlocks": 35,
+    "deadlock_episodes": 16,
+    "deadlocks_resolved": 14,
+    "deadlocks_escalated": 6,
+    "deadlocks_timed_out": 21,
+    "deadlocks_in_flight": 0,
+    "deadlocks_unaccounted": 0,
+    "standoffs": 0,
+    "standoff_plans": 0,
+    "standoff_movers": 0,
+    "dead_chains": 35,
+    "incidents_open": 2,
+    "incidents_solved": 14,
+    "avoided": 10,
+    "compute_ms_p95": 71.17,
+    "messages": {
+      "ClaimMsg": 30927,
+      "BidMsg": 23320,
+      "RobotStateMsg": 73660,
+      "TaskMsg": 70,
+      "TaskEventMsg": 81,
+      "AlertMsg": 127
+    },
+    "modes": {
+      "to_drop": 4,
+      "to_pickup": 16
+    }
+  },
+  "wall_s": 650.6332629420003,
+  "events": [
+    {
+      "event_id": "E00001",
+      "stamp": 197.4,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_14"
+      ],
+      "other": "AMR_2",
+      "x": 31.56,
+      "y": -2.0,
+      "rel_speed": 0.01,
+      "source": "risk",
+      "detail": "P=1.00 gap=0.13 m"
+    },
+    {
+      "event_id": "E00002",
+      "stamp": 216.9,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_2"
+      ],
+      "other": "AMR_8",
+      "x": 31.56,
+      "y": -0.86,
+      "rel_speed": 1.41,
+      "source": "risk",
+      "detail": "P=0.56 gap=1.22 m"
+    },
+    {
+      "event_id": "E00003",
+      "stamp": 275.5,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_4"
+      ],
+      "other": "AMR_6",
+      "x": 20.15,
+      "y": 14.0,
+      "rel_speed": 1.14,
+      "source": "risk",
+      "detail": "P=0.32 gap=1.16 m"
+    },
+    {
+      "event_id": "E00004",
+      "stamp": 292.2,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_11"
+      ],
+      "other": "AMR_15",
+      "x": 24.52,
+      "y": -0.85,
+      "rel_speed": 1.18,
+      "source": "risk",
+      "detail": "P=0.57 gap=1.10 m"
+    },
+    {
+      "event_id": "E00005",
+      "stamp": 377.5,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_8"
+      ],
+      "other": "AMR_13",
+      "x": 2.93,
+      "y": 8.87,
+      "rel_speed": 1.58,
+      "source": "risk",
+      "detail": "P=0.33 gap=1.46 m"
+    },
+    {
+      "event_id": "E00006",
+      "stamp": 379.2,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_2"
+      ],
+      "other": "AMR_15",
+      "x": 30.08,
+      "y": -2.0,
+      "rel_speed": 0.8,
+      "source": "risk",
+      "detail": "P=0.39 gap=0.53 m"
+    },
+    {
+      "event_id": "E00007",
+      "stamp": 382.5,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_14"
+      ],
+      "other": "AMR_16",
+      "x": 13.2,
+      "y": -7.58,
+      "rel_speed": 0.23,
+      "source": "risk",
+      "detail": "P=0.25 gap=0.22 m"
+    },
+    {
+      "event_id": "E00008",
+      "stamp": 432.6,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_16"
+      ],
+      "other": "AMR_9",
+      "x": 13.25,
+      "y": -8.8,
+      "rel_speed": 0.87,
+      "source": "risk",
+      "detail": "P=0.25 gap=0.81 m"
+    },
+    {
+      "event_id": "E00009",
+      "stamp": 509.4,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_8"
+      ],
+      "other": "AMR_15",
+      "x": 2.93,
+      "y": 8.87,
+      "rel_speed": 1.58,
+      "source": "risk",
+      "detail": "P=0.25 gap=1.56 m"
+    },
+    {
+      "event_id": "E00010",
+      "stamp": 528.35,
+      "level": "AVOIDED",
+      "robots": [
+        "AMR_8"
+      ],
+      "other": "AMR_2",
+      "x": 2.93,
+      "y": 8.87,
+      "rel_speed": 1.58,
+      "source": "risk",
+      "detail": "P=0.47 gap=1.48 m"
+    }
+  ],
+  "alerts": [
+    {
+      "sender": "AMR_19",
+      "stamp": 89.64999999999705,
+      "kind": "drp_plan",
+      "target": "AMR_19",
+      "x": -29.084999993734954,
+      "y": -0.19075284410552737,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_19:896\",\"coordinator\":\"AMR_19\",\"kind\":\"D3\",\"priority\":\"AMR_19\",\"moves\":[{\"rid\":\"AMR_15\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_19\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-29.084999993734954,-0.19075284410552737,1.4,0.98,-1.5707963123864843],[-29.084999996867477,-0.4953764220527638,1.8092471558944727,0.98,-1.570796337078157],[-29.085,-1.4,2.3999999999999995,0.98,-1.5707963267948966],[-29.085,-2.26,1.7199999999999995,0.98,-1.5707963267948966],[-29.085,-2.655376422052764,1.470752844105528,0.98,-1.5707963267948966]],\"members\":[\"AMR_19\",\"AMR_15\"],\"rung\":1,\"t_plan\":89.64999999999705,\"expires\":109.64999999999705,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_15 would have to back off more than 3.0 m): AMR_15 re-routes\"}"
+    },
+    {
+      "sender": "AMR_15",
+      "stamp": 109.69999999999591,
+      "kind": "drp_plan",
+      "target": "AMR_19",
+      "x": -29.085,
+      "y": -0.191,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_15:1096\",\"coordinator\":\"AMR_15\",\"kind\":\"D3\",\"priority\":\"AMR_19\",\"moves\":[{\"rid\":\"AMR_15\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_19\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-29.085,-0.191,1.4,0.98,-1.5708],[-29.0875,-0.4955,1.8090205251056815,0.98,-1.5790063229516005],[-29.09,-1.4,2.4,0.98,-1.5707963267948966],[-29.09,-2.26,1.72,0.98,-1.5707963267948966],[-29.09,-2.6554897374471595,1.4709794748943186,0.98,-1.5707963267948966]],\"members\":[\"AMR_19\",\"AMR_15\"],\"rung\":1,\"t_plan\":109.69999999999591,\"expires\":129.6999999999959,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_15 would have to back off more than 3.0 m): AMR_15 re-routes\"}"
+    },
+    {
+      "sender": "AMR_19",
+      "stamp": 109.9499999999959,
+      "kind": "drp_done",
+      "target": "AMR_19:896",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 113.19999999999571,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.839,
+      "y": 14.005,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_7:1131\",\"coordinator\":\"AMR_7\",\"kind\":\"D3\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.839,14.005,1.4,0.98,0.0599],[24.839,14.005,1.6312232530251876,1.6312232530251876,0.0],[24.6995,14.002500000000001,1.4790447992706546,0.98,-3.123673424830132],[24.56,14.0,1.6312232530251876,1.6312232530251876,0.0],[24.56,14.6,2.3999999999999995,0.98,1.5707963267948966],[24.56,15.6,2.000000000000001,0.98,1.5707963267948966],[24.56,16.160477600364672,1.5209552007293452,0.98,1.5707963267948966]],\"members\":[\"AMR_7\",\"AMR_12\"],\"rung\":1,\"t_plan\":113.19999999999571,\"expires\":133.19999999999573,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 116.34999999999553,
+      "kind": "drp_done",
+      "target": "AMR_7:1131",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_12 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_15",
+      "stamp": 129.9999999999953,
+      "kind": "drp_done",
+      "target": "AMR_15:1096",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_1",
+      "stamp": 135.79999999999663,
+      "kind": "drp_plan",
+      "target": "AMR_1",
+      "x": -30.93,
+      "y": -2.5,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_1:1357\",\"coordinator\":\"AMR_1\",\"kind\":\"D4\",\"priority\":\"AMR_1\",\"moves\":[{\"rid\":\"AMR_15\",\"action\":\"backoff\",\"dist\":1.6,\"order\":0},{\"rid\":\"AMR_19\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_1\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[-30.93,-2.5,1.4,0.98,-0.006554806887572699],[-30.0075,-2.51,3.0451083978997,0.98,-0.010839683831378379],[-29.085,-2.5199999999999996,1.6312232530251876,1.6312232530251876,0.0],[-29.085,-2.89744580105015,1.9548916021003004,0.98,-1.5707963267948966],[-29.082138699800463,-2.231066026487841,1.3,0.88,-1.5451],[-29.087277399600925,-2.031132052975682,1.3,0.88,-1.5451],[-29.092416099401387,-1.8311980794635225,1.3,0.88,-1.5451],[-29.09755479920185,-1.6312641059513635,1.3,0.88,-1.5451],[-29.10269349900231,-1.4313301324392045,1.3,0.88,-1.5451],[-29.10783219880277,-1.2313961589270452,1.3,0.88,-1.5451],[-29.112970898603233,-1.0314621854148862,1.3,0.88,-1.5451],[-29.118109598403695,-0.8315282119027274,1.3,0.88,-1.5451]],\"members\":[\"AMR_1\",\"AMR_15\",\"AMR_19\"],\"rung\":1,\"t_plan\":135.79999999999663,\"expires\":155.79999999999663,\"reason\":\"a member is in a station or its doorway: the occupant exits first\"}"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 138.04999999999714,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562,
+      "y": 24.166,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_7:1380\",\"coordinator\":\"AMR_7\",\"kind\":\"D3\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.562,24.166,1.4,0.98,1.5711],[24.562,24.166,1.6312232530251876,1.6312232530251876,0.0],[24.561,23.983,1.5660054644400814,0.98,-1.576260753279391],[24.56,23.8,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.8,2.169999999999999,0.98,3.141592653589793],[22.95800273222004,23.8,2.4639945355599195,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_7\"],\"rung\":1,\"t_plan\":138.04999999999714,\"expires\":158.04999999999714,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line; single-file line cannot pass: AMR_7 re-routes\"}"
+    },
+    {
+      "sender": "AMR_19",
+      "stamp": 155.80000000000118,
+      "kind": "drp_plan",
+      "target": "AMR_19",
+      "x": -29.084999993734954,
+      "y": -0.19075284410552737,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_19:1558\",\"coordinator\":\"AMR_19\",\"kind\":\"D3\",\"priority\":\"AMR_19\",\"moves\":[{\"rid\":\"AMR_15\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_1\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_19\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[-29.084999993734954,-0.19075284410552737,1.4,0.98,-1.5707963123864843],[-29.084999996867477,-0.4953764220527638,1.8092471558944727,0.98,-1.570796337078157],[-29.085,-1.4,2.3999999999999995,0.98,-1.5707963267948966],[-29.085,-2.26,1.7199999999999995,0.98,-1.5707963267948966],[-29.085,-2.655376422052764,1.470752844105528,0.98,-1.5707963267948966]],\"members\":[\"AMR_1\",\"AMR_19\",\"AMR_15\"],\"rung\":1,\"t_plan\":155.80000000000118,\"expires\":175.80000000000118,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line; chain reverse infeasible (AMR_15 would have to back off more than 3.0 m): AMR_15 re-routes\"}"
+    },
+    {
+      "sender": "AMR_1",
+      "stamp": 156.10000000000124,
+      "kind": "drp_done",
+      "target": "AMR_1:1357",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 158.35000000000176,
+      "kind": "drp_done",
+      "target": "AMR_7:1380",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 158.70000000000184,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562,
+      "y": 24.166,
+      "value": 2.0,
+      "detail": "{\"epoch\":\"AMR_7:1587\",\"coordinator\":\"AMR_7\",\"kind\":\"D6\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.562,24.166,1.4,0.98,1.5711],[24.562,24.166,1.6312232530251876,1.6312232530251876,0.0],[24.561,23.983,1.5660054644400814,0.98,-1.576260753279391],[24.56,23.8,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.8,2.169999999999999,0.98,3.141592653589793],[22.95800273222004,23.8,2.4639945355599195,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_7\"],\"rung\":2,\"t_plan\":158.70000000000184,\"expires\":178.70000000000184,\"reason\":\"rung 2: the rule of the type did not resolve it; general cycle rule; single-file line cannot pass: AMR_7 re-routes\"}"
+    },
+    {
+      "sender": "AMR_19",
+      "stamp": 176.1000000000058,
+      "kind": "drp_done",
+      "target": "AMR_19:1558",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_19 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 179.00000000000645,
+      "kind": "drp_done",
+      "target": "AMR_7:1587",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 2.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_12",
+      "stamp": 179.00000000000645,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562404049035095,
+      "y": 24.16553979391546,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_12:1790\",\"coordinator\":\"AMR_12\",\"kind\":\"D3\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.562404049035095,24.16553979391546,1.4,0.98,1.571098873753055],[24.562404049035095,24.16553979391546,1.6312232530251876,1.6312232530251876,0.0],[24.562452024517547,23.982769896957734,1.565539806508596,0.98,-1.5705338356399023],[24.5625,23.800000000000004,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.800000000000004,2.1750000000000016,0.98,3.141592653589793],[22.9577699032543,23.800000000000004,2.4594601934914024,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_7\"],\"rung\":1,\"t_plan\":179.00000000000645,\"expires\":199.00000000000645,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line; single-file line cannot pass: AMR_7 re-routes\"}"
+    },
+    {
+      "sender": "AMR_8",
+      "stamp": 188.80000000000868,
+      "kind": "drp_plan",
+      "target": "AMR_8",
+      "x": 21.399456241897276,
+      "y": -8.403955354044864,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_8:1888\",\"coordinator\":\"AMR_8\",\"kind\":\"D3\",\"priority\":\"AMR_8\",\"moves\":[{\"rid\":\"AMR_13\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_8\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[21.399456241897276,-8.403955354044864,1.4,0.98,1.5714400860677695],[21.399566624542363,-7.103955358731144,3.8,0.98,1.5707114170678056]],\"members\":[\"AMR_8\",\"AMR_13\"],\"rung\":1,\"t_plan\":188.80000000000868,\"expires\":208.80000000000868,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_8",
+      "stamp": 191.9500000000094,
+      "kind": "drp_done",
+      "target": "AMR_8:1888",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_8 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 199.30000000001107,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562,
+      "y": 24.166,
+      "value": 3.0,
+      "detail": "{\"epoch\":\"AMR_7:1993\",\"coordinator\":\"AMR_7\",\"kind\":\"D3\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.562,24.166,1.4,0.98,1.5711],[24.562,24.166,1.6312232530251876,1.6312232530251876,0.0],[24.561,23.983,1.5660054644400814,0.98,-1.576260753279391],[24.56,23.8,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.8,2.169999999999999,0.98,3.141592653589793],[22.95800273222004,23.8,2.4639945355599195,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_7\"],\"rung\":3,\"t_plan\":199.30000000001107,\"expires\":219.30000000001107,\"reason\":\"rung 3: AMR_7 re-routes with the contested stretch forbidden\"}"
+    },
+    {
+      "sender": "AMR_12",
+      "stamp": 199.30000000001107,
+      "kind": "drp_done",
+      "target": "AMR_12:1790",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 219.60000000001568,
+      "kind": "drp_done",
+      "target": "AMR_7:1993",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 3.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 219.60000000001568,
+      "kind": "drp_escalated",
+      "target": "AMR_12",
+      "x": 24.562,
+      "y": 24.166,
+      "value": 4.0,
+      "detail": "D3 AMR_12, AMR_7"
+    },
+    {
+      "sender": "AMR_12",
+      "stamp": 219.60000000001568,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562404049035095,
+      "y": 24.16553979391546,
+      "value": 2.0,
+      "detail": "{\"epoch\":\"AMR_12:2196\",\"coordinator\":\"AMR_12\",\"kind\":\"D6\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.562404049035095,24.16553979391546,1.4,0.98,1.571098873753055],[24.562404049035095,24.16553979391546,1.6312232530251876,1.6312232530251876,0.0],[24.562452024517547,23.982769896957734,1.565539806508596,0.98,-1.5705338356399023],[24.5625,23.800000000000004,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.800000000000004,2.1750000000000016,0.98,3.141592653589793],[22.9577699032543,23.800000000000004,2.4594601934914024,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_7\"],\"rung\":2,\"t_plan\":219.60000000001568,\"expires\":239.60000000001568,\"reason\":\"rung 2: the rule of the type did not resolve it; general cycle rule; single-file line cannot pass: AMR_7 re-routes\"}"
+    },
+    {
+      "sender": "AMR_12",
+      "stamp": 239.9000000000203,
+      "kind": "drp_done",
+      "target": "AMR_12:2196",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 2.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_12",
+      "stamp": 240.25000000002038,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562404049035095,
+      "y": 24.16553979391546,
+      "value": 3.0,
+      "detail": "{\"epoch\":\"AMR_12:2402\",\"coordinator\":\"AMR_12\",\"kind\":\"D3\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.562404049035095,24.16553979391546,1.4,0.98,1.571098873753055],[24.562404049035095,24.16553979391546,1.6312232530251876,1.6312232530251876,0.0],[24.562452024517547,23.982769896957734,1.565539806508596,0.98,-1.5705338356399023],[24.5625,23.800000000000004,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.800000000000004,2.1750000000000016,0.98,3.141592653589793],[22.9577699032543,23.800000000000004,2.4594601934914024,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_7\"],\"rung\":3,\"t_plan\":240.25000000002038,\"expires\":260.25000000002035,\"reason\":\"rung 3: AMR_7 re-routes with the contested stretch forbidden\"}"
+    },
+    {
+      "sender": "AMR_12",
+      "stamp": 260.55000000002497,
+      "kind": "drp_done",
+      "target": "AMR_12:2402",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 3.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_12",
+      "stamp": 260.55000000002497,
+      "kind": "drp_escalated",
+      "target": "AMR_12",
+      "x": 24.562404049035095,
+      "y": 24.16553979391546,
+      "value": 4.0,
+      "detail": "D3 AMR_12, AMR_7"
+    },
+    {
+      "sender": "AMR_4",
+      "stamp": 276.6500000000286,
+      "kind": "drp_plan",
+      "target": "AMR_4",
+      "x": 20.15396438279921,
+      "y": 13.999997377253127,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_4:2766\",\"coordinator\":\"AMR_4\",\"kind\":\"D3\",\"priority\":\"AMR_4\",\"moves\":[{\"rid\":\"AMR_8\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_4\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[20.15396438279921,13.999997377253127,1.4,0.98,-1.3428508650380815],[20.15396438279921,13.999997377253127,1.6312232530251876,1.6312232530251876,0.0],[20.162765111335563,12.700027167141668,3.8,0.98,-1.5640264839020155]],\"members\":[\"AMR_4\",\"AMR_8\"],\"rung\":1,\"t_plan\":276.6500000000286,\"expires\":296.6500000000286,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 283.30000000003014,
+      "kind": "drp_plan",
+      "target": "AMR_17",
+      "x": 26.7,
+      "y": -9.349,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_9:2833\",\"coordinator\":\"AMR_9\",\"kind\":\"D3\",\"priority\":\"AMR_17\",\"moves\":[{\"rid\":\"AMR_9\",\"action\":\"backoff\",\"dist\":0.4,\"order\":0},{\"rid\":\"AMR_17\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[26.7,-9.349,1.4,0.98,1.5708],[26.7,-9.0745,1.7489999999999994,0.98,1.5707963267948966],[26.7,-8.8,1.6312232530251876,1.6312232530251876,0.0],[26.1,-8.8,2.3999999999999995,0.98,3.141592653589793],[25.0745,-8.8,2.051000000000001,0.98,3.141592653589793],[28.26274840389887,-8.795506420738155,1.3,0.88,-3.138721083132257],[28.462747579307745,-8.794932107435939,1.3,0.88,-3.138721083132257]],\"members\":[\"AMR_9\",\"AMR_17\"],\"rung\":1,\"t_plan\":283.30000000003014,\"expires\":303.30000000003014,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_4",
+      "stamp": 285.7500000000307,
+      "kind": "drp_done",
+      "target": "AMR_4:2766",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_4 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 286.45000000003085,
+      "kind": "drp_done",
+      "target": "AMR_9:2833",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_17 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_2",
+      "stamp": 286.80000000003093,
+      "kind": "drp_plan",
+      "target": "AMR_2",
+      "x": 2.7005047690278654,
+      "y": -7.578136306998937,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_2:2868\",\"coordinator\":\"AMR_2\",\"kind\":\"D3\",\"priority\":\"AMR_2\",\"moves\":[{\"rid\":\"AMR_5\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_18\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_2\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[2.7005047690278654,-7.578136306998937,1.4,0.98,-1.5712094407966093],[2.7002523845139326,-8.189068153499468,2.421863797264641,0.98,-1.571209440796108],[2.6999999999999997,-9.4,2.3999999999999995,0.98,-1.5707963267948966],[2.6999999999999997,-10.0,1.6312232530251876,1.6312232530251876,0.0],[2.7890681013676795,-10.0,1.3781362027353594,0.98,0.0]],\"members\":[\"AMR_18\",\"AMR_5\",\"AMR_2\"],\"rung\":1,\"t_plan\":286.80000000003093,\"expires\":306.80000000003093,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line; single-file line cannot pass: AMR_5 re-routes\"}"
+    },
+    {
+      "sender": "AMR_4",
+      "stamp": 298.0000000000335,
+      "kind": "drp_plan",
+      "target": "AMR_4",
+      "x": 20.19348010721313,
+      "y": 6.037410366155542,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_4:2980\",\"coordinator\":\"AMR_4\",\"kind\":\"D3\",\"priority\":\"AMR_4\",\"moves\":[{\"rid\":\"AMR_8\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_4\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[20.19348010721313,6.037410366155542,1.4,0.98,-1.452630632278094],[20.19348010721313,6.037410366155542,1.6312232530251876,1.6312232530251876,0.0],[20.796740053606563,6.0187051830777705,2.4070997420206535,0.98,-0.030996906239278678],[22.096450128989673,6.0,2.5929002579793465,0.98,0.0]],\"members\":[\"AMR_4\",\"AMR_8\"],\"rung\":1,\"t_plan\":298.0000000000335,\"expires\":318.0000000000335,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 300.45000000003404,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.885,
+      "y": 5.396,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_3:3004\",\"coordinator\":\"AMR_3\",\"kind\":\"D3\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"backoff\",\"dist\":2.0,\"order\":0},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-27.885,5.396,1.4,0.98,1.5708],[-27.8825,5.698,1.804020695009699,0.98,1.5625183701858378],[-27.88,6.6,2.4000000000000004,0.98,1.5707963267948966],[-27.88,7.2,1.6312232530251876,1.6312232530251876,0.0],[-28.27798965249515,7.2,1.9959793049903005,0.98,3.141592653589793],[-28.960406271652698,7.391025494812306,1.3,0.88,-1.9738916108797016],[-28.881952788107256,7.574995739470471,1.3,0.88,-1.9738916108797016],[-28.803499304561818,7.758965984128636,1.3,0.88,-1.9738916108797016],[-28.725045821016376,7.942936228786802,1.3,0.88,-1.9738916108797016],[-28.646592337470935,8.126906473444967,1.3,0.88,-1.9738916108797016],[-28.568138853925493,8.310876718103133,1.3,0.88,-1.9738916108797016],[-28.48968537038005,8.494846962761297,1.3,0.88,-1.9738916108797016],[-28.41123188683461,8.678817207419463,1.3,0.88,-1.9738916108797016],[-28.33277840328917,8.86278745207763,1.3,0.88,-1.9738916108797016],[-28.25432491974373,9.046757696735794,1.3,0.88,-1.9738916108797016]],\"members\":[\"AMR_3\",\"AMR_10\"],\"rung\":1,\"t_plan\":300.45000000003404,\"expires\":320.45000000003404,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_2",
+      "stamp": 303.95000000003483,
+      "kind": "drp_done",
+      "target": "AMR_2:2868",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_2 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 303.95000000003483,
+      "kind": "drp_plan",
+      "target": "AMR_13",
+      "x": 26.7,
+      "y": -11.282,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_9:3039\",\"coordinator\":\"AMR_9\",\"kind\":\"D6\",\"priority\":\"AMR_13\",\"moves\":[{\"rid\":\"AMR_9\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_13\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[26.7,-11.282,1.4,0.98,1.5708],[26.7,-10.641,2.482,0.98,1.5707963267948966],[26.7,-9.4,2.3999999999999995,0.98,1.5707963267948966],[26.7,-8.8,1.6312232530251876,1.6312232530251876,0.0],[26.641,-8.8,1.3180000000000007,0.98,3.141592653589793]],\"members\":[\"AMR_9\",\"AMR_13\"],\"rung\":1,\"t_plan\":303.95000000003483,\"expires\":323.95000000003483,\"reason\":\"general wait-for cycle: the movable lowest-priority robot and the robots behind it back off\"}"
+    },
+    {
+      "sender": "AMR_4",
+      "stamp": 304.650000000035,
+      "kind": "drp_done",
+      "target": "AMR_4:2980",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_4 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 307.10000000003555,
+      "kind": "drp_done",
+      "target": "AMR_9:3039",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D6\", \"reason\": \"circular wait broken with physical yielding, AMR_13 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 308.85000000003595,
+      "kind": "drp_done",
+      "target": "AMR_3:3004",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_10 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_2",
+      "stamp": 310.25000000003627,
+      "kind": "drp_plan",
+      "target": "AMR_2",
+      "x": 2.700000522272867,
+      "y": -10.028136987053301,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_2:3102\",\"coordinator\":\"AMR_2\",\"kind\":\"D3\",\"priority\":\"AMR_2\",\"moves\":[{\"rid\":\"AMR_18\",\"action\":\"backoff\",\"dist\":0.2,\"order\":0},{\"rid\":\"AMR_2\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[2.700000522272867,-10.028136987053301,1.4,0.98,-1.570796289190117],[2.700000522272867,-10.028136987053301,1.6312232530251876,1.6312232530251876,0.0],[3.3000002611364336,-10.01406849352665,2.400329303393794,0.98,0.023443203803377027],[4.4750000000000005,-10.0,2.3500000000000005,0.98,0.0],[4.34652556791838,-8.83276763403233,1.3,0.88,3.0727]],\"members\":[\"AMR_2\",\"AMR_18\"],\"rung\":1,\"t_plan\":310.25000000003627,\"expires\":330.25000000003627,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_2",
+      "stamp": 316.2000000000376,
+      "kind": "drp_done",
+      "target": "AMR_2:3102",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_2 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 323.90000000003937,
+      "kind": "drp_plan",
+      "target": "AMR_13",
+      "x": 24.407,
+      "y": -8.792,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_9:3239\",\"coordinator\":\"AMR_9\",\"kind\":\"D3\",\"priority\":\"AMR_13\",\"moves\":[{\"rid\":\"AMR_9\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_16\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_13\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[24.407,-8.792,1.4,0.98,3.0147],[24.407,-8.792,1.6312232530251876,1.6312232530251876,0.0],[24.4835,-8.796,1.3532090075680918,0.98,-0.052240008451163604],[24.56,-8.8,1.6312232530251876,1.6312232530251876,0.0],[24.56,-7.576604503784047,3.6467909924319084,0.98,1.5707963267948966]],\"members\":[\"AMR_9\",\"AMR_13\",\"AMR_16\"],\"rung\":1,\"t_plan\":323.90000000003937,\"expires\":343.90000000003937,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 323.9500000000394,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.06343635579879,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_10:3239\",\"coordinator\":\"AMR_10\",\"kind\":\"D3\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-27.884999999999163,7.06343635579879,1.4,0.98,1.5707963268008465],[-27.88499999999958,7.131718177899394,1.3365636442012094,0.98,1.5707963268010101],[-27.884999999999998,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.199999999999999,2.400000000000003,0.98,3.141592653589793],[-29.085,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-29.084999999999997,6.774999999999999,2.0500000000000016,0.98,-1.5707963267948923]],\"members\":[\"AMR_3\",\"AMR_10\"],\"rung\":1,\"t_plan\":323.9500000000394,\"expires\":343.9500000000394,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 332.65000000004136,
+      "kind": "drp_done",
+      "target": "AMR_9:3239",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_13 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 334.0500000000417,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562,
+      "y": 24.166,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_7:3340\",\"coordinator\":\"AMR_7\",\"kind\":\"D3\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_6\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[24.562,24.166,1.4,0.98,1.5711],[24.562,24.166,1.6312232530251876,1.6312232530251876,0.0],[24.561,23.983,1.5660054644400814,0.98,-1.576260753279391],[24.56,23.8,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.8,2.169999999999999,0.98,3.141592653589793],[22.95800273222004,23.8,2.4639945355599195,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_6\",\"AMR_7\"],\"rung\":1,\"t_plan\":334.0500000000417,\"expires\":354.0500000000417,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line; single-file line cannot pass: AMR_7 re-routes\"}"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 344.200000000044,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.885,
+      "y": 7.064,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_3:3442\",\"coordinator\":\"AMR_3\",\"kind\":\"D3\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-27.885,7.064,1.4,0.98,1.5708],[-27.8825,7.132,1.336091880727691,0.98,1.5340481717518821],[-27.88,7.2,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.2,2.410000000000001,0.98,3.141592653589793],[-29.09,7.2,1.6312232530251876,1.6312232530251876,0.0],[-29.085,6.775,2.0500588214941367,0.98,-1.559032163645136]],\"members\":[\"AMR_3\",\"AMR_10\"],\"rung\":1,\"t_plan\":344.200000000044,\"expires\":364.200000000044,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 344.250000000044,
+      "kind": "drp_done",
+      "target": "AMR_10:3239",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 354.3500000000463,
+      "kind": "drp_done",
+      "target": "AMR_7:3340",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 354.7000000000464,
+      "kind": "drp_plan",
+      "target": "AMR_6",
+      "x": 24.56,
+      "y": 20.019,
+      "value": 2.0,
+      "detail": "{\"epoch\":\"AMR_7:3547\",\"coordinator\":\"AMR_7\",\"kind\":\"D6\",\"priority\":\"AMR_6\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_12\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_6\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[24.56,20.019,1.4,0.98,1.57],[24.56,20.0895,1.3410000000000017,0.98,1.5707963267948966],[24.56,20.165,1.2100000000000015,0.98,1.5707963267948966],[24.56,21.385,3.63,0.98,1.5707963267948966],[24.56,22.6095,1.218999999999997,0.98,1.5707963267948966]],\"members\":[\"AMR_12\",\"AMR_6\",\"AMR_7\"],\"rung\":2,\"t_plan\":354.7000000000464,\"expires\":374.7000000000464,\"reason\":\"rung 2: the rule of the type did not resolve it; general cycle rule; single-file line cannot pass: AMR_7 re-routes\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 364.20000000004853,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.063537917745083,
+      "value": 2.0,
+      "detail": "{\"epoch\":\"AMR_10:3642\",\"coordinator\":\"AMR_10\",\"kind\":\"D6\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-27.884999999999163,7.063537917745083,1.4,0.98,1.570796326800847],[-27.884999999999582,7.1317689588725415,1.3364620822549165,0.98,1.5707963268010148],[-27.884999999999998,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.199999999999999,2.400000000000003,0.98,3.141592653589793],[-29.085,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-29.084999999999997,6.774999999999999,2.0500000000000016,0.98,-1.5707963267948923]],\"members\":[\"AMR_3\",\"AMR_10\"],\"rung\":2,\"t_plan\":364.20000000004853,\"expires\":384.20000000004853,\"reason\":\"rung 2: the rule of the type did not resolve it; general cycle rule\"}"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 364.5000000000486,
+      "kind": "drp_done",
+      "target": "AMR_3:3442",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 375.000000000051,
+      "kind": "drp_done",
+      "target": "AMR_7:3547",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 2.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 375.35000000005107,
+      "kind": "drp_plan",
+      "target": "AMR_12",
+      "x": 24.562,
+      "y": 24.166,
+      "value": 3.0,
+      "detail": "{\"epoch\":\"AMR_7:3753\",\"coordinator\":\"AMR_7\",\"kind\":\"D3\",\"priority\":\"AMR_12\",\"moves\":[{\"rid\":\"AMR_7\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_6\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_12\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[24.562,24.166,1.4,0.98,1.5711],[24.562,24.166,1.6312232530251876,1.6312232530251876,0.0],[24.561,23.983,1.5660054644400814,0.98,-1.576260753279391],[24.56,23.8,1.6312232530251876,1.6312232530251876,0.0],[24.075,23.8,2.169999999999999,0.98,3.141592653589793],[22.95800273222004,23.8,2.4639945355599195,0.98,3.141592653589793]],\"members\":[\"AMR_12\",\"AMR_6\",\"AMR_7\"],\"rung\":3,\"t_plan\":375.35000000005107,\"expires\":395.35000000005107,\"reason\":\"rung 3: AMR_7 re-routes with the contested stretch forbidden\"}"
+    },
+    {
+      "sender": "AMR_11",
+      "stamp": 377.45000000005155,
+      "kind": "drp_plan",
+      "target": "AMR_11",
+      "x": 23.640470949318765,
+      "y": -9.999772664897291,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_11:3774\",\"coordinator\":\"AMR_11\",\"kind\":\"D3\",\"priority\":\"AMR_11\",\"moves\":[{\"rid\":\"AMR_19\",\"action\":\"backoff\",\"dist\":2.6,\"order\":0},{\"rid\":\"AMR_11\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[23.640470949318765,-9.999772664897291,1.4,0.98,-0.0026957042913121933],[24.101485474659384,-9.999886332448646,2.1220290787070595,0.98,-0.0002465595828398646],[25.03125,-10.0,2.1375,0.98,0.0],[25.87023546064647,-10.0,1.9404709212929403,0.98,0.0],[26.72072448928463,-9.04438089285771,1.3,0.88,1.6495],[26.736448978569264,-9.243761785715419,1.3,0.88,1.6495],[26.752173467853897,-9.44314267857313,1.3,0.88,1.6495],[26.76789795713853,-9.64252357143084,1.3,0.88,1.6495],[26.783622446423163,-9.841904464288548,1.3,0.88,1.6495],[26.799346935707796,-10.041285357146258,1.3,0.88,1.6495],[26.81507142499243,-10.240666250003969,1.3,0.88,1.6495],[26.83079591427706,-10.440047142861678,1.3,0.88,1.6495],[26.846520403561694,-10.639428035719387,1.3,0.88,1.6495],[26.862244892846327,-10.838808928577096,1.3,0.88,1.6495],[26.87796938213096,-11.038189821434806,1.3,0.88,1.6495],[26.893693871415593,-11.237570714292517,1.3,0.88,1.6495],[26.909418360700226,-11.436951607150226,1.3,0.88,1.6495]],\"members\":[\"AMR_11\",\"AMR_19\"],\"rung\":1,\"t_plan\":377.45000000005155,\"expires\":397.45000000005155,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 384.45000000005314,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.885,
+      "y": 7.064,
+      "value": 2.0,
+      "detail": "{\"epoch\":\"AMR_3:3844\",\"coordinator\":\"AMR_3\",\"kind\":\"D6\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-27.885,7.064,1.4,0.98,1.5708],[-27.8825,7.132,1.336091880727691,0.98,1.5340481717518821],[-27.88,7.2,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.2,2.410000000000001,0.98,3.141592653589793],[-29.09,7.2,1.6312232530251876,1.6312232530251876,0.0],[-29.085,6.775,2.0500588214941367,0.98,-1.559032163645136]],\"members\":[\"AMR_3\",\"AMR_10\"],\"rung\":2,\"t_plan\":384.45000000005314,\"expires\":404.45000000005314,\"reason\":\"rung 2: the rule of the type did not resolve it; general cycle rule\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 384.50000000005315,
+      "kind": "drp_done",
+      "target": "AMR_10:3642",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 2.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_11",
+      "stamp": 388.300000000054,
+      "kind": "drp_done",
+      "target": "AMR_11:3774",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_11 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 395.6500000000557,
+      "kind": "drp_done",
+      "target": "AMR_7:3753",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 3.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_7",
+      "stamp": 395.6500000000557,
+      "kind": "drp_escalated",
+      "target": "AMR_12",
+      "x": 24.562,
+      "y": 24.166,
+      "value": 4.0,
+      "detail": "D3 AMR_12, AMR_6, AMR_7"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 404.4500000000577,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.063537917745083,
+      "value": 3.0,
+      "detail": "{\"epoch\":\"AMR_10:4044\",\"coordinator\":\"AMR_10\",\"kind\":\"D3\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-27.884999999999163,7.063537917745083,1.4,0.98,1.570796326800847],[-27.884999999999582,7.1317689588725415,1.3364620822549165,0.98,1.5707963268010148],[-27.884999999999998,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.199999999999999,2.400000000000003,0.98,3.141592653589793],[-29.085,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-29.084999999999997,6.774999999999999,2.0500000000000016,0.98,-1.5707963267948923]],\"members\":[\"AMR_3\",\"AMR_10\"],\"rung\":3,\"t_plan\":404.4500000000577,\"expires\":424.4500000000577,\"reason\":\"rung 3: AMR_3 re-routes with the contested stretch forbidden\"}"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 404.75000000005775,
+      "kind": "drp_done",
+      "target": "AMR_3:3844",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 2.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 424.7000000000623,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.885,
+      "y": 7.064,
+      "value": 3.0,
+      "detail": "{\"epoch\":\"AMR_3:4247\",\"coordinator\":\"AMR_3\",\"kind\":\"D3\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[-27.885,7.064,1.4,0.98,1.5708],[-27.8825,7.132,1.336091880727691,0.98,1.5340481717518821],[-27.88,7.2,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.2,2.410000000000001,0.98,3.141592653589793],[-29.09,7.2,1.6312232530251876,1.6312232530251876,0.0],[-29.085,6.775,2.0500588214941367,0.98,-1.559032163645136]],\"members\":[\"AMR_3\",\"AMR_10\"],\"rung\":3,\"t_plan\":424.7000000000623,\"expires\":444.7000000000623,\"reason\":\"rung 3: AMR_3 re-routes with the contested stretch forbidden\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 424.7500000000623,
+      "kind": "drp_done",
+      "target": "AMR_10:4044",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 3.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 424.7500000000623,
+      "kind": "drp_escalated",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.063537917745083,
+      "value": 4.0,
+      "detail": "D3 AMR_3, AMR_10"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 445.0000000000669,
+      "kind": "drp_done",
+      "target": "AMR_3:4247",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 3.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_3",
+      "stamp": 445.0000000000669,
+      "kind": "drp_escalated",
+      "target": "AMR_10",
+      "x": -27.885,
+      "y": 7.064,
+      "value": 4.0,
+      "detail": "D3 AMR_3, AMR_10"
+    },
+    {
+      "sender": "AMR_5",
+      "stamp": 449.55000000006794,
+      "kind": "drp_plan",
+      "target": "AMR_9",
+      "x": 24.66,
+      "y": -10.0,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_5:4495\",\"coordinator\":\"AMR_5\",\"kind\":\"D3\",\"priority\":\"AMR_9\",\"moves\":[{\"rid\":\"AMR_5\",\"action\":\"backoff\",\"dist\":0.4,\"order\":0},{\"rid\":\"AMR_9\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[24.66,-10.0,1.4,0.98,-0.0],[25.08,-10.0,2.04,0.98,0.0],[25.5,-10.0,1.6312232530251876,1.6312232530251876,0.0],[25.5,-10.88,2.96,0.98,-1.5707963267948966],[26.906499981263337,-8.792110933202178,1.3,0.88,-3.0762552414447013],[27.106073235367216,-8.779052746253411,1.3,0.88,-3.0762552414447013]],\"members\":[\"AMR_5\",\"AMR_9\"],\"rung\":1,\"t_plan\":449.55000000006794,\"expires\":469.55000000006794,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_5",
+      "stamp": 460.7500000000705,
+      "kind": "drp_done",
+      "target": "AMR_5:4495",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_9 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 463.9000000000712,
+      "kind": "drp_plan",
+      "target": "AMR_9",
+      "x": 25.31172516402726,
+      "y": -10.000000000000218,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_9:4639\",\"coordinator\":\"AMR_9\",\"kind\":\"D3\",\"priority\":\"AMR_9\",\"moves\":[{\"rid\":\"AMR_5\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_9\",\"action\":\"pass\",\"dist\":0.0,\"order\":1}],\"zone\":[[25.31172516402726,-10.000000000000218,1.4,0.98,9.605564567495849e-13],[25.40586258201363,-10.00000000000011,1.3882748359727415,0.98,1.1604943917086408e-12],[25.5,-10.0,1.6312232530251876,1.6312232530251876,0.0],[25.5,-11.20586258201363,3.6117251640272583,0.98,-1.5707963267948966]],\"members\":[\"AMR_5\",\"AMR_9\"],\"rung\":1,\"t_plan\":463.9000000000712,\"expires\":483.9000000000712,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 466.75000000007185,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.063537917745083,
+      "value": 1.0,
+      "detail": "{\"epoch\":\"AMR_10:4667\",\"coordinator\":\"AMR_10\",\"kind\":\"D3\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_20\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[-27.884999999999163,7.063537917745083,1.4,0.98,1.570796326800847],[-27.884999999999582,7.1317689588725415,1.3364620822549165,0.98,1.5707963268010148],[-27.884999999999998,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.199999999999999,2.400000000000003,0.98,3.141592653589793],[-29.085,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-29.084999999999997,6.774999999999999,2.0500000000000016,0.98,-1.5707963267948923]],\"members\":[\"AMR_3\",\"AMR_10\",\"AMR_20\"],\"rung\":1,\"t_plan\":466.75000000007185,\"expires\":486.75000000007185,\"reason\":\"a member is inside a crossing: it has right of way, the others back off to the stop line\"}"
+    },
+    {
+      "sender": "AMR_9",
+      "stamp": 475.8000000000739,
+      "kind": "drp_done",
+      "target": "AMR_9:4639",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "{\"kind\": \"D3\", \"reason\": \"circular wait broken with physical yielding, AMR_9 still queued outside the group\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 487.05000000007647,
+      "kind": "drp_done",
+      "target": "AMR_10:4667",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 1.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 487.40000000007655,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.063537917745083,
+      "value": 2.0,
+      "detail": "{\"epoch\":\"AMR_10:4874\",\"coordinator\":\"AMR_10\",\"kind\":\"D6\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"hold\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_20\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[-27.884999999999163,7.063537917745083,1.4,0.98,1.570796326800847],[-27.884999999999582,7.1317689588725415,1.3364620822549165,0.98,1.5707963268010148],[-27.884999999999998,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.199999999999999,2.400000000000003,0.98,3.141592653589793],[-29.085,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-29.084999999999997,6.774999999999999,2.0500000000000016,0.98,-1.5707963267948923]],\"members\":[\"AMR_3\",\"AMR_10\",\"AMR_20\"],\"rung\":2,\"t_plan\":487.40000000007655,\"expires\":507.40000000007655,\"reason\":\"rung 2: the rule of the type did not resolve it; general cycle rule\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 507.70000000008116,
+      "kind": "drp_done",
+      "target": "AMR_10:4874",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 2.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 508.05000000008124,
+      "kind": "drp_plan",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.063537917745083,
+      "value": 3.0,
+      "detail": "{\"epoch\":\"AMR_10:5080\",\"coordinator\":\"AMR_10\",\"kind\":\"D3\",\"priority\":\"AMR_10\",\"moves\":[{\"rid\":\"AMR_3\",\"action\":\"reroute\",\"dist\":0.0,\"order\":0},{\"rid\":\"AMR_20\",\"action\":\"hold\",\"dist\":0.0,\"order\":1},{\"rid\":\"AMR_10\",\"action\":\"pass\",\"dist\":0.0,\"order\":2}],\"zone\":[[-27.884999999999163,7.063537917745083,1.4,0.98,1.570796326800847],[-27.884999999999582,7.1317689588725415,1.3364620822549165,0.98,1.5707963268010148],[-27.884999999999998,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-28.485,7.199999999999999,2.400000000000003,0.98,3.141592653589793],[-29.085,7.199999999999999,1.6312232530251876,1.6312232530251876,0.0],[-29.084999999999997,6.774999999999999,2.0500000000000016,0.98,-1.5707963267948923]],\"members\":[\"AMR_3\",\"AMR_20\",\"AMR_10\"],\"rung\":3,\"t_plan\":508.05000000008124,\"expires\":528.0500000000812,\"reason\":\"rung 3: AMR_3 re-routes with the contested stretch forbidden\"}"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 528.3500000000672,
+      "kind": "drp_done",
+      "target": "AMR_10:5080",
+      "x": 0.0,
+      "y": 0.0,
+      "value": 3.0,
+      "detail": "timeout"
+    },
+    {
+      "sender": "AMR_10",
+      "stamp": 528.3500000000672,
+      "kind": "drp_escalated",
+      "target": "AMR_10",
+      "x": -27.884999999999163,
+      "y": 7.063537917745083,
+      "value": 4.0,
+      "detail": "D3 AMR_3, AMR_20, AMR_10"
+    }
+  ]
+}

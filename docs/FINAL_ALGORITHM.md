@@ -47,7 +47,7 @@ HAL                  RobotInterface: Gazebo (ROS topics) | 2-D simulator | real 
   - a lane position whose body is clear of every crossing core (lane centre ± (half width + 5 cm) of the crossing lanes);
   - outside single-file corridors (`_is_legal_hold(..., is_peer=bool(auth_blockers))` forbids yielding robots from holding inside narrow bottlenecks);
   - reachable with the robot's real braking capability.
-- **Claiming.** It claims its **rolling window**: 12 s, extended to the next legal hold point so authority never ends inside a crossing. It publishes its whole claim set as an owner-authoritative snapshot, on change plus a 1 s keep-alive. A replica is the union of the latest snapshots.
+- **Claiming.** It claims its **rolling window**: 8.0 s (`AgentConfig.window`; `Scheduler` class default is 12.0 s), extended to the next legal hold point so authority never ends inside a crossing. In-place rotations use the physical 0.02 m margin (`Scheduler._cover_at`) rather than the 0.1 m forward lane-hold pad to avoid phantom adjacent-lane conflicts. For short crossing delays (`<= 4.0 s`) with `>= 1.5 m` approach distance, **green-wave speed scaling** (`Scheduler.green_wave = True`) caps approach speed instead of inserting a full stop. Live peer density/stopped-queue costs (`AgentConfig.live_congestion = True`) guide `A*` around congested aisles. **Phase G additions:** `pack_zone_cap = 2` admission control across `packing_induct_1/2/3`, **assigned home parking bays** (`self.home_station = start_station` in `_go_park()`, falling back to nearest free bay only if occupied/targeted by a live peer, preventing `REST_E1..E5` strip pileups), **PIBT-TP** (`ClaimBook.pibt_priority`, `+10` dead-end exit priority + bounded depth-4 cycle-safe inheritance), **GD-RHCR** (`core/nrda_fleet/gd_rhcr.py`, transitive `2–5` AMR groups over `10.0 s` horizon, deterministic leader election, proactive `pass`/`yield`/`reroute` hints via `AlertMsg("gd_rhcr")`), and L2 bypass anti-loop (`HOLD_MAX = 8.0 s`, `STALL_MAX = 8.0 s`, `_l2_retry = t + 15.0` + cell forbid on expiry). When a robot cannot rotate under `rotation guard` (DRP reroute or no-progress stall), it attempts `_back_off(t, 0.8)` to clear the corner first; `_legs_to_plan()` resets `_queue_key` whenever doorway gates clear. Unbypassable `until=inf` unmapped obstacles trigger backoff (`1.0 m`, `15 s` cooldown) plus cell forbid/reroute after `3.0 s` grace for L2. `_collision_recover` drops nearby self-reported `lidar:{rid}:*` obstacles (`<= 1.2 m`) and broadcasts `obstacle_cleared`; lidar detections are local-first (`5` scans), fleet-broadcast after `15` scans (`1.5 s`), peer-masked at `1.2 m`, and expire locally after `60 s` unseen. Default lane-blocking test props in `config/floor_boxes.yaml` are disabled (`boxes: {}`). DRP rung 4 emits `drp_escalated`, sets a `20 s` cooldown, and autonomously attempts backoff/reroute instead of freezing for an operator. It publishes its whole claim set as an owner-authoritative snapshot, on change plus a 1 s keep-alive. A replica is the union of the latest snapshots.
 - **Precedence.** Physical occupancy wins first, then the older claim stamp, then the higher task priority, then the lower AMR number. Every replica computes the same winner without messages.
 - **Movement authority.** Authority is the prefix of claims that are *usable*. A claim is usable once it is 0.3 s old (so a racing peer claim would have arrived), or immediately if no live peer is within 4 m (nobody can race us). The executed trajectory brakes to a stop at the authority limit unless the next replan (4 Hz while moving, 1 Hz while parked) extends it.
 - **Forced stops.** If a conflict can no longer be avoided by stopping before it, the robot brakes as early as possible anyway, and the blocker is handed to L2.
@@ -128,13 +128,13 @@ Tests covering these rules (`core/tests/test_nrda_fleet.py`, `core/tests/test_de
 | Parameter | Value | Source |
 |---|---|---|
 | footprint | 1.20 x 0.78 m | `models/amr_01/model.sdf`, `nrda_fleet/amr.py` |
-| v_hw, v_cruise, accel, decel, e_decel | 2.2, 1.8, 1.2, 1.2, 1.5 m/s, m/s^2 | `nrda_fleet/amr.py`; SDF DiffDrive limits |
+| v_hw, v_cruise, accel, decel, e_decel | 2.2, 1.8, 1.2, 1.2, 1.6 m/s, m/s^2 | `nrda_fleet/amr.py`; SDF DiffDrive limits |
 | a_hw, ω_max, α_max | 1.6 m/s^2, 1.5 rad/s, 2.0 rad/s^2 | SDF |
 | wheel separation, wheel radius | 0.62 m, 0.075 m | SDF |
 | w_turn, α_turn (rotation in place) | 1.0 rad/s, 1.2 rad/s^2 | `nrda_fleet/amr.py` |
 | lane width, cell | 1.2 m, 0.5 m | 2.4 m aisles |
 | τ (claim time margin) | 1.0 s | `AgentConfig.tau` = `Scheduler.tau`; `bypass.py` sets the same total for L2 |
-| claim window, confirm, replan | 12 s, 0.3 s, 4 Hz | `AgentConfig.window`, `claims.confirmed` |
+| claim window, confirm, replan | 8.0 s, 0.3 s, 3–4 Hz | `AgentConfig.window`, `claims.confirmed` |
 | bypass trigger | 4 s blocked | `AgentConfig.bypass_trigger` |
 | peer timeout | 3 s | `AgentConfig.peer_timeout` |
 
@@ -143,9 +143,10 @@ Tests covering these rules (`core/tests/test_nrda_fleet.py`, `core/tests/test_de
 ## 4. Verification
 
 ```bash
-cd core && python3 -m pytest     # 180 unit and integration tests, ROS-free
+cd core && python3 -m pytest     # 424 unit and integration tests, ROS-free
+# plus 16 ROS 2 tests (sourced) and 10 JS console heartbeat checks
 ./nrda.sh build                  # colcon: core, warehouse, messages, fleet runtime
-./nrda.sh bench --quick          # scenario benchmark in the 2-D simulator
+./nrda.sh bench --quick          # scenario benchmark in the 2-D simulator (--realistic for 271 beams, 0.1 s latency)
 ```
 
 The evidence table, including the peak-load stress results, is

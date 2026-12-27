@@ -23,12 +23,14 @@ def _agents(context):
     loss = float(LaunchConfiguration('comm_loss').perform(context))
     per = max(1, int(LaunchConfiguration('agents_per_process').perform(context)))
     ids = [f'AMR_{i}' for i in range(1, count + 1)]
+    admission = LaunchConfiguration('task_admission').perform(context).lower() == 'true'
+    ownership = {'task_admission': admission, 'ownership_members': ','.join(ids)}
     groups = []
     for k in range(0, len(ids), per):
         chunk = ids[k:k + per]
         if per == 1:
             node = Node(package='nrda_fleet_ros', executable='edge_agent', name='edge_agent', namespace=chunk[0],
-                        output='log', parameters=[{'robot_id': chunk[0], 'comm_loss': loss,
+                        output='log', parameters=[{**ownership, 'robot_id': chunk[0], 'comm_loss': loss,
                                                    'use_sim_time': True}])
         else:  # several robots' agents per process (each still its own /AMR_i/edge_agent node)
             # No `name=`: launch_ros turns that into `-r __node:=...`, which renames *every* node the
@@ -36,7 +38,7 @@ def _agents(context):
             # graph showed /AMR_1/edge_agents_1 instead of the /AMR_1/edge_agent that the docs, this
             # file's own header and the runbook all refer to. Each node names itself instead.
             node = Node(package='nrda_fleet_ros', executable='edge_agents',
-                        output='log', parameters=[{'robot_ids': ','.join(chunk),
+                        output='log', parameters=[{**ownership, 'robot_ids': ','.join(chunk),
                                                    'comm_loss': loss, 'use_sim_time': True}])
         groups.append(node)
     # the robots finish spawning ~6 s after launch; start their brains after that
@@ -96,6 +98,8 @@ def generate_launch_description():
         DeclareLaunchArgument('open_browser', default_value='true'),
         DeclareLaunchArgument('on_collision', default_value='stop_pair', description='stop_pair | stop_fleet | log_only'),
         DeclareLaunchArgument('comm_loss', default_value='0.0', description='Emulated peer message loss 0..1'),
+        DeclareLaunchArgument('task_admission', default_value='false',
+                              description='Experimental fixed-roster exclusive admission; no restarts within a run'),
         DeclareLaunchArgument('agents_per_process', default_value='4',
                               description='Edge agents hosted per process (1 = one process per robot, like real robots)'),
         world, *nodes, OpaqueFunction(function=_agents), browser,

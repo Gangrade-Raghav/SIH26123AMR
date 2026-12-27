@@ -20,6 +20,7 @@ filters the arbiter's output and can only lower it.
 from __future__ import annotations
 
 import math
+import json
 import time
 from collections import deque
 from dataclasses import dataclass, field
@@ -33,13 +34,14 @@ from visison.orca import OrcaAgent, OrcaConfig, OrcaMode
 from visison.tracking import UnicycleTracker
 
 from .allocation import Allocator, StationDistances
+from .ownership import TaskAuthority
 from .bus import AlertMsg, BidMsg, ClaimMsg, ControlMsg, RobotStateMsg, TaskEventMsg, TaskMsg
 from .claims import ClaimBook, precedence_key
-from .geom import OrientedBox, segment_hits_box, wrap
+from .geom import OrientedBox, boxes_overlap, segment_hits_box, wrap
 from .health import FaultState
-from .lane_graph import LaneGraph, heading_name
+from .lane_graph import HEADINGS, LaneGraph, heading_name
 from .perception import StaticMap, clusters, drop_self, to_body
-from .safety import SafetySupervisor
+from .safety import SafetySupervisor, crossing_conflict_time
 from .ids import id_key
 from .deadlock import DRPPlan, Member, ProgressWatch, RUNG_S, TOKEN_S, deadlock_group, make_plan, zone_boxes
 from . import standoff as l2b
@@ -90,14 +92,19 @@ class AgentConfig:
     bypass: bool = True
     wfg: bool = True
     congestion_learning: bool = True
+    live_congestion: bool = True  # Phase F1: live peer occupancy/stopped-queue cost in A*
     arrive_tol: float = 0.15  # 0.20 left too much of the body in the lane at a narrow REST bay
     deadlock_persist: float = 4.0
-    # s a robot keeps honouring a wait chain that ends at a parked, idle or silent robot before it gives
+    # s a robot keeps honouring a wait chain that ends at a parked, idle, silent or demonstrably stalled robot before it gives
     # up and re-routes (_check_dead_chain). Well above deadlock_persist so a real cycle is resolved by the
     # DRP first, and above the time a station occupant normally needs to finish and pull out.
     chain_timeout: float = 20.0
     station_wip: int = 4  # robots allowed to work towards one station at a time (one served + three queued);
     # a robot that won a task for a busier station waits in its bay, off the lanes, until a slot frees up
+    pack_zone_cap: int = 2  # Phase G1: combined admission cap across packing_induct_1/2/3 dead-end corner
+    obstacle_broadcast_scans: int = 15  # Phase G1: local-first (5 scans), fleet broadcast after 15 scans (1.5 s)
+    pibt_tp: bool = True  # Phase G2: decentralized PIBT-TP temporary dead-end priority + priority inheritance
+    gd_rhcr: bool = True  # Phase G3: group decentralized rolling-horizon collision resolution
 
 
 @dataclass
@@ -123,11 +130,14 @@ class AgentStats:
 
 class EdgeAgent:
     def __init__(self, robot_id: str, graph: LaneGraph, dist: StationDistances, publish, cfg: AgentConfig,
-                 start_station: str, battery: float = 1.0, static_map: StaticMap | None = None):
+                 start_station: str, battery: float = 1.0, static_map: StaticMap | None = None, ownership_members=None):
         self.rid, self.g, self.cfg = robot_id, graph, cfg
+        self.home_station = start_station
         self.site, self.amr = graph.site, graph.site.amr
         self._publish = publish
-        self.book = ClaimBook(robot_id, priority=self._priority, peer_timeout=cfg.peer_timeout)
+        self.book = ClaimBook(robot_id, priority=self._priority,
+                              pibt_priority=(self._effective_priority if cfg.pibt_tp else None),
+                              peer_timeout=cfg.peer_timeout)
         self.book.waiting_on_me = lambda rid: rid in self.peers and self.rid in self.peers[rid].waiting_for
         self.book.my_blockers = lambda: self.waiting_for
         self.book.follow_ok = self._follow_ok
@@ -137,6 +147,11 @@ class EdgeAgent:
                                              and self.t - self.peer_heard.get(rid, -1e9) <= 1.0)
         self.sched = Scheduler(graph, self.book, window=cfg.window, tau=cfg.tau)
         self.alloc = Allocator(robot_id, dist)
+        self.ownership = TaskAuthority(robot_id, ownership_members) if ownership_members is not None else None
+        self._ownership_nonce = 0
+        self._ownership_pending = {}
+        self._ownership_granted = set()
+        self._ownership_releases = {}
         self.dist = dist
         model = self.amr.motion_model()
         self.arbiter = MotionArbiter(
@@ -170,6 +185,7 @@ class EdgeAgent:
         self._impatient_until = 0.0
         self._backed_off = False
         self._collision_pause: float | None = None
+        self._fault_resume_mode: str | None = None
         # Deadlock Resolution Protocol (deadlock.py)
         self._drp_watch = ProgressWatch()
         self._chain_since: float | None = None  # since when my wait chain has looked unsatisfiable
@@ -182,11 +198,13 @@ class EdgeAgent:
         self._drp_escalated: dict[frozenset, tuple] = {}  # group -> its pose signature when we gave up
         self._drp_hold_until = 0.0
         self._drp_prio_start: tuple[float, float] | None = None
+        self._drp_member_starts: dict[str, tuple[float, float]] = {}
         self._drp_prio_rid = ""
         self._station_blocker = ""  # rid of the robot whose station cut our route short ("" if none)
         self.plan: Plan | None = None
         self.peers: dict[str, RobotStateMsg] = {}
         self.peer_heard: dict[str, float] = {}
+        self._peer_progress: dict[str, tuple[float, float, float, float]] = {}
         self.estop = False
         self.paused = False
         self.forbid: dict[tuple[str, str], float] = {}  # lane edges avoided after a block -> expiry time
@@ -194,6 +212,8 @@ class EdgeAgent:
         self.points_body: np.ndarray | None = None
         self.tracks: list[TrackedObject] = []
         self.risk_active = False
+        self._crossing_brake_peer = None
+        self._last_safety_reason = ""
         self.waiting_for: list[str] = []
         self._wait_since: float | None = None
         self._cycle_since: dict[tuple, float] = {}
@@ -224,6 +244,12 @@ class EdgeAgent:
         t = self.t
         if isinstance(msg, RobotStateMsg):
             if msg.robot_id != self.rid:
+                previous = self.peers.get(msg.robot_id)
+                if previous is None or msg.stamp > previous.stamp:
+                    anchor = self._peer_progress.get(msg.robot_id)
+                    if (anchor is None or math.hypot(msg.x-anchor[0], msg.y-anchor[1]) >= 0.3
+                            or abs(wrap(msg.th-anchor[2])) >= 0.2):
+                        self._peer_progress[msg.robot_id] = (msg.x, msg.y, msg.th, t)
                 self.peers[msg.robot_id] = msg
                 self.peer_heard[msg.robot_id] = t
         elif isinstance(msg, ClaimMsg):
@@ -234,6 +260,7 @@ class EdgeAgent:
         elif isinstance(msg, TaskMsg):
             if msg.cancelled:
                 self.alloc.cancel(msg.task_id)
+                self._release_ownership(msg.task_id, terminal=True)
                 if self.job and self.job["task_id"] == msg.task_id and self.mode == "to_pickup":
                     self._log(f"task {msg.task_id} cancelled by operator")
                     self.job = None
@@ -242,8 +269,13 @@ class EdgeAgent:
                 self.alloc.add_task(msg.task_id, msg.pickup, msg.dropoff, msg.priority, msg.deadline, msg.assign_to)
                 self._task_stations[msg.task_id] = (msg.pickup, msg.dropoff)
         elif isinstance(msg, TaskEventMsg):
-            if msg.robot_id != self.rid and msg.status in ("in_progress", "picked", "completed"):
-                self.alloc.finish(msg.task_id)
+            if msg.robot_id != self.rid:
+                if msg.status in ("in_progress", "picked"):
+                    self.alloc.observe_active(msg.task_id, msg.robot_id, msg.status == "picked")
+                elif msg.status == "completed":
+                    self.alloc.finish(msg.task_id)
+                elif msg.status == "released":
+                    self.alloc.release_active(msg.task_id, msg.robot_id)
             if msg.status in ("completed", "cancelled", "failed"):
                 self._task_stations.pop(msg.task_id, None)  # the station cap no longer needs it
         elif isinstance(msg, ControlMsg):
@@ -264,7 +296,8 @@ class EdgeAgent:
             self._log("E-STOP")
         elif c == "release_estop":
             self.estop = False
-            self.arbiter.release(Source.OPERATOR, self.t)
+            if not self.paused:
+                self.arbiter.release(Source.OPERATOR, self.t)
             self._log("e-stop released")
         elif c == "pause":
             self.paused = True
@@ -285,6 +318,19 @@ class EdgeAgent:
             self._go_charge()
         elif c == "fault":
             self.health = FaultState.from_str(msg.value or "MOTION_FAILURE")
+            if not self.health.can_move and self.job and self.mode in ("loading", "to_drop", "unloading"):
+                self._fault_resume_mode = self.mode
+            # Explicitly acknowledged local failure can relinquish cargo-free work.
+            # A silent peer cannot safely be distinguished from a partition.
+            if not self.health.can_move and self.job and self.mode == "to_pickup":
+                tid = self.job["task_id"]
+                self.alloc.observe_active(tid, self.rid)
+                self.alloc.release_active(tid, self.rid)
+                self._release_ownership(tid)
+                self.publish(TaskEventMsg(tid, self.rid, self.t, "released", "fault before pickup"))
+                self.job = None
+                self.legs = []
+                self.goal = None
             self._log(f"fault injected: {self.health.value}")
         elif c == "clear_fault":
             self.health = FaultState.HEALTHY
@@ -297,6 +343,9 @@ class EdgeAgent:
                 self.zone_rules[zone] = rule
 
     def _on_alert(self, msg: AlertMsg) -> None:
+        if msg.kind.startswith("task_ownership_"):
+            self._on_ownership(msg)
+            return
         if msg.kind == "obstacle":
             L, _, W = msg.detail.partition("x")
             self.known_obstacles[msg.target] = (msg.x, msg.y, float(L or 1.0), float(W or 1.0))
@@ -308,16 +357,23 @@ class EdgeAgent:
         if msg.kind == "drp_plan":
             self._drp_on_plan(DRPPlan.from_json(msg.detail))
             return
+        if msg.kind == "gd_rhcr":
+            if self.cfg.gd_rhcr:
+                from .gd_rhcr import RHCRPlan
+                self._gd_rhcr_on_plan(RHCRPlan.from_json(msg.detail))
+            return
         if msg.kind == "drp_done":
-            self._drp_on_done(msg.target)
+            plan = self._drp_plans.get(msg.target)
+            if msg.detail == "timeout" and plan is not None:
+                self._drp_timeout(plan, self.t)
+            else:
+                self._drp_on_done(msg.target)
             return
         if msg.kind == "standoff_reverse":
             l2b.on_plan(self, l2b.StandoffPlan.from_json(msg.detail), self.t)
             return
         if msg.target and msg.target != self.rid:
             return
-        if msg.kind == "wfg_yield" and msg.target == self.rid:
-            self._reroute("deadlock yield requested")
 
     # ============================================================ control tick (20 Hz)
 
@@ -339,6 +395,13 @@ class EdgeAgent:
         self._battery(dt)
         if points_world is not None:
             self._perceive(t, points_world)
+        crossing = self._crossing_risk(t) if self.cfg.safety else None
+        if crossing is not None:
+            if crossing[0] != self._crossing_brake_peer:
+                self.stats.risk_brakes += 1
+                self._log(f"predictive crossing brake: {crossing[0]} TTC={crossing[1]:.2f} s")
+            self.arbiter.request(MotionIntent(Source.EMERGENCY, Kind.BRAKE, None, stamp=t, ttl=0.3), t)
+        self._crossing_brake_peer = crossing[0] if crossing else None
         if self.paused and self._collision_pause is not None and t - self._collision_pause >= 3.0:
             self._collision_recover(t)
         if t >= self._next["plan"]:
@@ -349,6 +412,8 @@ class EdgeAgent:
             self._l3(t)
             if self.cfg.wfg:
                 self._drp_tick(t)
+            if self.cfg.gd_rhcr:
+                self._gd_rhcr_tick(t)
         if t >= self._next["bid"]:
             self._next["bid"] = t + self.cfg.bid_period
             self._l4(t)
@@ -364,7 +429,7 @@ class EdgeAgent:
             cmd = self.arbiter.step(t + lat, pose_c, Command(v, w), odom_age)
         else:
             cmd = self.arbiter.step(t, pose, Command(v, w), odom_age)
-        if self.health.can_move is False:
+        if self.estop or self.paused or not self.health.can_move:
             cmd = self.arbiter.model.brake_command(Command(v, w), self.cfg.control_dt)
         docking = False
         active = self.arbiter.trajectory(t)
@@ -378,6 +443,7 @@ class EdgeAgent:
             q = pts_b - np.array([v * lat, 0.0])
             pts_b = np.column_stack((c_ * q[:, 0] - s_ * q[:, 1], s_ * q[:, 0] + c_ * q[:, 1]))
         out = self.safety.filter(cmd, pts_b, docking)
+        self._last_safety_reason = out.reason
         if out.brake:
             self.stats.safety_brakes += 1
             self.arbiter.request(MotionIntent(Source.EMERGENCY, Kind.BRAKE, None, stamp=t, ttl=0.3), t)
@@ -404,7 +470,14 @@ class EdgeAgent:
             self.mode = "fault"
             return
         if self.mode == "fault" and self.health.can_move:
-            self.mode = "idle"
+            resume = self._fault_resume_mode
+            self._fault_resume_mode = None
+            if self.job and resume == "to_drop":
+                self._go(self.job["dropoff_station"], "to_drop")
+            elif self.job and resume in ("loading", "unloading"):
+                self.mode = resume
+            else:
+                self.mode = "idle"
         if self.estop or self.paused:
             return
         m = self.mode
@@ -501,7 +574,8 @@ class EdgeAgent:
         task = self.alloc.task(task_id)
         if cap <= 0 or task is None:
             return True
-        n_pick = n_drop = 0
+        n_pick = n_drop = n_pack = 0
+        is_pack_drop = task["dropoff_station"].startswith("packing_induct_")
         for rid, p in self.peers.items():
             if not p.task_id or self.t - self.peer_heard.get(rid, -1e9) > self.cfg.peer_timeout:
                 continue
@@ -512,15 +586,77 @@ class EdgeAgent:
                 n_pick += 1
             if p.mode in ("to_pickup", "loading", "to_drop", "unloading") and other[1] == task["dropoff_station"]:
                 n_drop += 1
-        ok = n_pick < cap and n_drop < cap
+            if (is_pack_drop and p.mode in ("to_pickup", "loading", "to_drop", "unloading")
+                    and other[1].startswith("packing_induct_")):
+                n_pack += 1
+        pack_cap = self.cfg.pack_zone_cap
+        pack_ok = (not is_pack_drop) or pack_cap <= 0 or n_pack < pack_cap
+        ok = n_pick < cap and n_drop < cap and pack_ok
         if not ok and self.t - self.__dict__.get("_wip_logged", -1e9) > 30.0:
             self._wip_logged = self.t
-            self._log(f"task {task_id} waits in the bay: {task['dropoff_station'] if n_drop >= cap else task['pickup_station']} "
-                      f"already has {max(n_pick, n_drop)} robots on the way")
+            why = f"pack zone already has {n_pack}/{pack_cap} robots" if not pack_ok else (
+                f"{task['dropoff_station'] if n_drop >= cap else task['pickup_station']} "
+                f"already has {max(n_pick, n_drop)} robots on the way")
+            self._log(f"task {task_id} waits in the bay: {why}")
         return ok
+
+    def _send_ownership(self, kind, target, task_id, nonce):
+        msg = AlertMsg(self.rid, self.t, "task_ownership_" + kind, target, value=float(nonce), detail=task_id)
+        if target == self.rid:
+            self._on_ownership(msg)
+        else:
+            self.publish(msg)
+
+    def _on_ownership(self, msg):
+        if self.ownership is None or msg.target != self.rid:
+            return
+        if (msg.sender not in self.ownership.members or not math.isfinite(msg.value)
+                or not 1 <= msg.value <= 2**53 - 1 or msg.value != int(msg.value)):
+            return
+        task, nonce = msg.detail, int(msg.value)
+        kind = msg.kind.removeprefix("task_ownership_")
+        if kind == "request":
+            if task not in self.alloc.done and self.ownership.request(task, msg.sender, nonce):
+                self._send_ownership("grant", msg.sender, task, nonce)
+            elif (task, msg.sender, nonce) in self.ownership.retired:
+                self._send_ownership("retired", msg.sender, task, nonce)
+        elif kind == "grant":
+            if msg.sender == self.ownership.authority(task) and self._ownership_pending.get(task) == nonce:
+                self._ownership_granted.add(task)
+        elif kind in ("release", "complete"):
+            if self.ownership.release(task, msg.sender, nonce, kind == "complete"):
+                self._send_ownership("retired", msg.sender, task, nonce)
+            elif (task, msg.sender, nonce) in self.ownership.retired:
+                self._send_ownership("retired", msg.sender, task, nonce)
+        elif kind == "retired":
+            if msg.sender == self.ownership.authority(task):
+                self._ownership_releases.pop((task, nonce), None)
+
+    def _release_ownership(self, task, terminal=False):
+        if self.ownership is None:
+            return
+        nonce = self._ownership_pending.pop(task, None)
+        self._ownership_granted.discard(task)
+        if nonce is not None:
+            kind = "complete" if terminal else "release"
+            self._ownership_releases[(task, nonce)] = kind
+            self._send_ownership(kind, self.ownership.authority(task), task, nonce)
 
     def _start_task(self, t: float, task_id: str) -> None:
         task = self.alloc.task(task_id)
+        if task is None:
+            return
+        if self.ownership is not None and any(tid == task_id for tid, _ in self._ownership_releases):
+            return
+        if self.ownership is not None and task_id not in self._ownership_granted:
+            if task_id not in self._ownership_pending:
+                if self._ownership_nonce >= 2**53 - 1:
+                    return  # float64 wire format cannot represent a fresh nonce exactly
+                self._ownership_nonce += 1
+                self._ownership_pending[task_id] = self._ownership_nonce
+            self._send_ownership("request", self.ownership.authority(task_id), task_id, self._ownership_pending[task_id])
+            if task_id not in self._ownership_granted:
+                return
         self.alloc.lock(task_id)
         self.job = dict(task)
         self.job["t_start"] = t
@@ -550,8 +686,6 @@ class EdgeAgent:
         self._log(f"arrived at {self.goal}")
         if mode in ("loading", "unloading"):
             self.dwell_until = t + st.dwell
-        if mode == "loading" and self.job:
-            pass
         self.mode = mode
         self.goal = None
 
@@ -565,6 +699,7 @@ class EdgeAgent:
             self.publish(TaskEventMsg(tid, self.rid, t, "completed", self.station or ""))
             self.task_log.append((t, tid, "completed"))
             self.alloc.finish(tid)
+            self._release_ownership(tid, terminal=True)
             self.stats.tasks_done += 1
             self._log(f"task {tid} completed")
             self.job = None
@@ -604,6 +739,16 @@ class EdgeAgent:
             self._go_park()
 
     def _go_park(self) -> None:
+        home = getattr(self, "home_station", "")
+        if home and home in self.site.stations:
+            taken = any(
+                (p.station == home or p.goal == home)
+                and self.t - self.peer_heard.get(rid, -1e9) <= self.cfg.peer_timeout
+                for rid, p in self.peers.items()
+            )
+            if not taken:
+                self._go(home, "to_park")
+                return
         name = self._free_station("parking") or self._free_station("charger")
         if name:
             self._go(name, "to_park")
@@ -622,12 +767,64 @@ class EdgeAgent:
 
     # ============================================================ routing
 
+    def _live_lane_pressure(self) -> dict[tuple[str, str], list[tuple[float, float]]]:
+        """Map (line, lane) -> [(along_m, penalty_s), ...] from live gossiped peers (0 extra bandwidth)."""
+        pressure: dict[tuple[str, str], list[tuple[float, float]]] = {}
+        t = self.t
+        for rid, p in self.peers.items():
+            if t - self.peer_heard.get(rid, -1e9) > self.cfg.peer_timeout:
+                continue
+            where = self.g.line_of(p.x, p.y, p.th)
+            if where is None:
+                continue
+            ln, lane = where
+            along = ln.along(p.x, p.y)
+            if abs(p.v) < 0.05 and p.mode in MOVING:
+                pen = 6.0 if p.waiting_for else 3.0
+            elif p.mode in MOVING:
+                pen = 1.0
+            else:
+                continue
+            pressure.setdefault((ln.name, lane), []).append((along, pen))
+        return pressure
+
     def _cost_fn(self):
         extra = self.edge_extra if self.cfg.congestion_learning else {}
+        pressure = self._live_lane_pressure() if self.cfg.live_congestion else {}
         zones = self.zone_rules
+        obstacles = tuple(OrientedBox(x, y, length, width, 0.0)
+                          for x, y, length, width in self.known_obstacles.values())
+        turns = {}
 
         def fn(e):
+            if obstacles and e.kind == "rotate":
+                key = (e.src, e.dst)
+                if key not in turns:
+                    p = self.g.points[e.src[0]]
+                    near = [b for b in obstacles if math.hypot(b.cx-p.x, b.cy-p.y)
+                            <= self.amr.rotation_radius + .08 + math.hypot(b.length, b.width)/2]
+                    start = HEADINGS[e.src[1]]
+                    angle = wrap(HEADINGS[e.dst[1]] - start)
+                    steps = max(1, math.ceil(abs(angle)/.1))
+                    # The 8 cm growth also bounds corner motion between these
+                    # angular samples. Straight blocked lanes remain available
+                    # to L2; an unsafe in-place turn has no such bypass option.
+                    turns[key] = any(boxes_overlap(
+                        OrientedBox(p.x, p.y, self.amr.length+.16, self.amr.width+.16,
+                                    start + angle*k/steps), b)
+                        for b in near for k in range(steps+1))
+                if turns[key]:
+                    return math.inf
             c = extra.get((e.src[0], e.dst[0]), 0.0)
+            if pressure and e.kind == "move":
+                peers_on = pressure.get((e.line, e.lane))
+                if peers_on:
+                    ln = self.g.lines.get(e.line)
+                    if ln is not None:
+                        p0, p1 = self.g.points[e.src[0]], self.g.points[e.dst[0]]
+                        lo, hi = sorted((ln.along(p0.x, p0.y), ln.along(p1.x, p1.y)))
+                        live = sum(pen for along, pen in peers_on if lo - 1.0 <= along <= hi + 1.0)
+                        c += min(live, 8.0)
             if zones and e.kind == "move":
                 for zone, rule in zones.items():
                     b = self.site.zones.get(zone)
@@ -714,7 +911,9 @@ class EdgeAgent:
         """After a local manoeuvre: drop route legs whose targets the robot has already driven past."""
         x, y, th = self.pose
         c, s = math.cos(th), math.sin(th)
-        while self.legs and self.legs[0].kind == "move" and (self.legs[0].x1 - x) * c + (self.legs[0].y1 - y) * s < 0.1:
+        while (self.legs and self.legs[0].kind == "move" and not self.legs[0].reverse
+               and self.legs[0].tag not in ("drp_backoff", "backoff")
+               and (self.legs[0].x1 - x) * c + (self.legs[0].y1 - y) * s < 0.1):
             lg = self.legs.pop(0)
             while self.legs and self.legs[0].kind == "rotate" and abs(wrap(self.legs[0].th1 - th)) < math.radians(10):
                 self.legs.pop(0)
@@ -742,9 +941,13 @@ class EdgeAgent:
         return (p.x - self.pose[0]) * math.cos(h) + (p.y - self.pose[1]) * math.sin(h) > 0.5 * self.amr.length
 
     def _sync_static_blocks(self) -> None:
-        for ep in [ep for ep, p in self._drp_plans.items() if p.expires <= self.t]:
+        # Retain expired metadata briefly so a timeout arriving just after
+        # expiry can still advance the shared rung. Its frozen zone expires
+        # on time; retaining the record does not extend motion authority.
+        for ep in [ep for ep, p in self._drp_plans.items() if p.expires + self.cfg.peer_timeout <= self.t]:
             self._drp_plans.pop(ep, None)
-        frozen = tuple(sorted(ep for ep, p in self._drp_plans.items() if self.rid not in p.members))
+        frozen = tuple(sorted(ep for ep, p in self._drp_plans.items()
+                              if p.expires > self.t and self.rid not in p.members))
         sig = (tuple(sorted(self.known_obstacles.items())), frozen)
         if sig == getattr(self, "_blocks_sig", None):
             return
@@ -926,13 +1129,15 @@ class EdgeAgent:
         # apart, so robots undocking side by side each held for the other, with nothing in the wait list
         # (the west bays froze half-way out, 2026-09-30). Their lane claims order them as usual.
         leaving = self._in_station(self.rid) or any(lg.tag == "undock" for lg in self.legs[:3])
-        for name, other in (() if leaving else self.g.stations.items()):
+        drp_pass = any(p.expires > self.t and p.priority == self.rid for p in self._drp_plans.values())
+        skip_exit_gates = leaving or drp_pass or self.book.impatient
+        for name, other in (() if skip_exit_gates else self.g.stations.items()):
             if name == self.goal or other.maneuver is None or name == self.station:
                 continue
             if abs(other.station.x - x) > 9.0 or abs(other.station.y - y) > 9.0:
                 continue
             busy = self._station_active_rid(name)
-            if not busy:
+            if not busy or self.book.waiting_on_me(busy):
                 continue
             need = self._exit_need(name)
             if here & need:
@@ -942,6 +1147,7 @@ class EdgeAgent:
                 gates.append((k, name, busy))
         if not gates:
             self._station_blocker = ""
+            self._queue_key = None
             return self.legs
         key = (tuple(gates), len(self.legs), self._leg_start)
         if self.__dict__.get("_queue_key") != key:
@@ -950,10 +1156,6 @@ class EdgeAgent:
         # the route stops short of a doorway: the scheduler reports no wait for it, so name the occupant here
         self._station_blocker = self._queue_rid if len(self._queue_cut) < len(self.legs) else ""
         return self._queue_cut
-
-    def _station_active(self, name: str) -> bool:
-        """A robot is in the station and will come out soon (being served, idle after service, or leaving)."""
-        return bool(self._station_active_rid(name))
 
     def _station_active_rid(self, name: str) -> str:
         """Rid of that robot, "" if none: a cut route must be able to name who it is waiting for."""
@@ -1049,9 +1251,6 @@ class EdgeAgent:
                 s -= 0.1
         return []  # no legal spot between here and the doorway: hold where the robot is
 
-    def _station_taken(self, name: str) -> bool:
-        return bool(self._station_taken_rid(name))
-
     def _station_taken_rid(self, name: str) -> str:
         """Rid of the robot booked into station ``name``, "" if it is free."""
         res = (f"S:{name}", 0)
@@ -1134,6 +1333,23 @@ class EdgeAgent:
         # this the robot stands still with an empty wait list and is invisible to the fleet's wait-for graph.
         if not self.waiting_for and abs(self.v) < 0.05 and self.mode in MOVING and self._station_blocker:
             self.waiting_for = [self._station_blocker]
+        # Phase F1: moving-approach reroute before stopping nose-to-tail behind a stalled queue
+        if (self.cfg.live_congestion and not stopped and self.mode in MOVING and self.bypass is None
+                and self.goal is not None and not self._in_station(self.rid)
+                and plan.waits and 0.0 < plan.waits[0].u <= 8.0
+                and t - self.__dict__.get("_moving_reroute_t", -1e9) >= 4.0):
+            w0 = plan.waits[0]
+            queued = any(
+                b in self.peers and t - self.peer_heard.get(b, -1e9) <= self.cfg.peer_timeout
+                and abs(self.peers[b].v) < 0.05 and self.peers[b].mode in MOVING
+                and bool(self.peers[b].waiting_for)
+                for b in w0.blockers
+            )
+            if queued and "/" in w0.res[0]:
+                self._moving_reroute_t = t
+                self._forbid_resource(w0.res[0], w0.res[1])
+                self._reroute(f"moving reroute around stalled queue at {w0.res[0]}[{w0.res[1]}]")
+                return
         if not self.waiting_for:
             self._wait_since = None
             return
@@ -1167,17 +1383,34 @@ class EdgeAgent:
                 return
             self._l2_retry = t + 2.0
         if obstacle and waited < 20.0:
+            if (waited >= 3.0 and self.bypass is None and plan.waits
+                    and not math.isfinite(plan.waits[0].until)
+                    and "/" in plan.waits[0].res[0]):
+                key, idx = plan.waits[0].res
+                if t - self.__dict__.get("_obs_backoff_t", -1e9) >= 15.0 and self._back_off(t, 1.0):
+                    self._obs_backoff_t = t
+                    self._forbid_resource(key, idx)
+                    self._log(f"unmapped obstacle {obstacle} blocks {key}[{idx}] with no bypass: backing off to reroute")
+                    return
+                self._forbid_resource(key, idx)
+                self._reroute(f"unmapped obstacle {obstacle} blocks {key}[{idx}] with no bypass")
+                return
             return  # L2 owns unmapped obstacles; re-route only if it keeps declining
         # stuck behind a failed / long-stopped robot -> reroute around its lane stretch
         stale = [b for b in blockers if not b.startswith("drp:") and t - self.peer_heard.get(b, -1e9) > self.cfg.peer_timeout
                  or (self.peers.get(b) and self.peers[b].health not in ("HEALTHY", "DEGRADED"))]
         long_wait = (plan.waits[0].until - t > self.cfg.reroute_wait) if plan.waits else False
-        if (stale or long_wait) and waited > 3.0 and plan.waits:
+        stopped_queue = any(
+            b in self.peers and abs(self.peers[b].v) < 0.05
+            and self.peers[b].mode in MOVING and bool(self.peers[b].waiting_for)
+            for b in blockers
+        )
+        if (stale or long_wait or (stopped_queue and waited >= 6.0)) and waited > 3.0 and plan.waits:
             w = plan.waits[0]
             key, idx = w.res
             if "/" in key:
                 self._forbid_resource(key, idx)
-                self._reroute(f"waiting {w.until - t:.0f} s for {key}[{idx}] held by {','.join(w.blockers)}")
+                self._reroute(f"waiting {waited:.0f} s for {key}[{idx}] held by {','.join(w.blockers)}")
 
 
     def _forbid_resource(self, lane_key: str, idx: int) -> None:
@@ -1218,43 +1451,6 @@ class EdgeAgent:
                         if (pa and pa.xing == xg.name) or (pb and pb.xing == xg.name):
                             self.forbid[(a[0], b[0])] = self.t + 60.0
 
-    def _check_deadlock(self, t: float) -> None:
-        """Cross-aisle deadlocks: wait-for graph from the gossiped waiting_for edges (:mod:`.waitgraph`)."""
-        wfg = WaitForGraph()
-        for b in self.waiting_for:
-            wfg.add_wait(self.rid, b, (0, 0), 0, t)
-        for rid, p in self.peers.items():
-            for b in p.waiting_for:
-                wfg.add_wait(rid, b, (0, 0), 0, t)
-        for cyc in wfg.find_cycles():
-            if self.rid not in cyc:
-                continue
-            key = tuple(cyc)
-            since = self._cycle_since.setdefault(key, t)
-            if t - since < self.cfg.deadlock_persist:
-                continue
-            # deadlock-scope rule: an in-aisle standoff is L2's, not ours
-            if self.bypass is not None:
-                continue
-            # the lowest-precedence member yields (lowest priority, then highest AMR number)
-            # the member that yields must be able to move out of the way: never one boxed in a station
-            loser = max(cyc, key=lambda r: (not self._in_station(r), precedence_key(0.0, self._peer_priority(r), r)))
-            if loser == self.rid:
-                self.stats.deadlocks += 1
-                self._log(f"deadlock {' -> '.join(cyc)}: yielding")
-                self._cycle_since.pop(key, None)
-                if self._back_off(t):
-                    return
-                for w in (self.plan.waits if self.plan else []):
-                    key_, idx = w.res
-                    if "/" in key_:
-                        self._forbid_resource(key_, idx)
-                # give up precedence too: the new claims start fresh (newest stamp), so the robots we were
-                # blocking now win every contested cell instead of meeting the same old claims again
-                self.book.own.clear()
-                self._reroute("wait-for cycle")
-                self._cycle_since.pop(key, None)
-
     # ------------------------------------------------------------ Deadlock Resolution Protocol
 
     def _drp_member(self, rid: str) -> Member | None:
@@ -1293,6 +1489,9 @@ class EdgeAgent:
             if not nxt:
                 if p.mode not in MOVING:
                     return rid, f"{p.mode}"  # parked / idle / charging: it is never going to move on
+                progress = self._peer_progress.get(rid)
+                if progress is not None and self.t-progress[3] >= self.cfg.chain_timeout:
+                    return rid, "stalled"  # an active task is not evidence of physical progress
                 return rid, "driving"  # genuinely working its way forward: a queue, so keep waiting
             rid = nxt
         return "", "none"
@@ -1302,7 +1501,7 @@ class EdgeAgent:
 
         The DRP only acts on *cycles*. A chain that never closes is left alone, which is right for a
         queue: the robot in front is moving and we will follow it. But when the chain ends at a robot
-        that is parked, idle or silent, nobody in it is going anywhere, and every robot behind waits
+        that is parked, idle, silent or has stopped making physical progress, every robot behind waits
         for ever. Observed in Gazebo: ``AMR_1 -> AMR_3 -> AMR_19 -> AMR_17``, where AMR_17 sat parked
         56 m away; three robots held station for 264 s and the console watched it at p=0.999.
 
@@ -1340,6 +1539,11 @@ class EdgeAgent:
         # member pulled it into deadlock resolutions it was not part of (3 -> 26 incidents per 480 s)
         driving = self.mode in MOVING and not (self.paused or self.estop) and bool(self.legs) \
             and self.mode not in ("loading", "unloading")
+        if driving and self._crossing_brake_peer and abs(self.v) < 0.15:
+            # Safety can stop an otherwise fully-authorized route. Advertise
+            # that physical dependency too, or the wait graph sees only half
+            # of a mutual crossing brake and never opens a recovery incident.
+            self.waiting_for = sorted(set(self.waiting_for) | {self._crossing_brake_peer}, key=id_key)
         stalled_me = self._drp_watch.update(t, self.pose[0], self.pose[1], driving)
         if self._drp_mine is not None:
             self._drp_supervise(t)
@@ -1358,7 +1562,7 @@ class EdgeAgent:
             for b in p.waiting_for:
                 wfg.add_wait(rid, b, (0, 0), 0, t)
         cycles = []
-        for cyc in wfg.find_cycles():
+        for cyc in wfg.cycle_witnesses(through=self.rid):
             if self.rid in cyc:
                 since = self._cycle_since.setdefault(tuple(cyc), t)
                 if t - since >= self.cfg.deadlock_persist:
@@ -1370,6 +1574,9 @@ class EdgeAgent:
             if stalled_me and not self.waiting_for and self.goal and self.bypass is None \
                     and t - self.__dict__.get("_unstick_t", -1e9) > 20.0:
                 self._unstick_t = t
+                if self._last_safety_reason == "rotation guard" and self._back_off(t, 0.8):
+                    self._log("no progress under rotation guard: backing off to clear corner")
+                    return
                 self._log("no progress and nothing to wait for: planning the route again from here")
                 self._go(self.goal, self.mode)
             elif stalled_me and self.waiting_for and self.goal and self.bypass is None:
@@ -1411,6 +1618,7 @@ class EdgeAgent:
         self._drp_mine = plan
         prio = members.get(plan.priority)
         self._drp_prio_start = (prio.x, prio.y) if prio else None
+        self._drp_member_starts = {rid: (members[rid].x, members[rid].y) for rid in plan.members if rid in members}
         self.stats.deadlocks += 1
         self._log(f"DRP {plan.kind} rung {plan.rung} for {', '.join(sorted(group, key=id_key))}: {plan.reason}; "
                   f"priority {plan.priority}; moves {[(m.rid, m.action, m.dist) for m in plan.moves]}")
@@ -1444,7 +1652,7 @@ class EdgeAgent:
             for b in waits:
                 if b in members:
                     wfg.add_wait(rid, b, (0, 0), 0, self.t)
-        return not any(set(c) <= members for c in wfg.find_cycles())
+        return not any(set(c) <= members for c in wfg.cycle_witnesses())
 
     def _group_signature(self, group) -> tuple:
         """Where this group's robots are, to 0.5 m. Used to tell a changed situation from a replay."""
@@ -1465,19 +1673,27 @@ class EdgeAgent:
         prio = self._drp_member(plan.priority)
         moved = prio is not None and self._drp_prio_start is not None and \
             math.hypot(prio.x - self._drp_prio_start[0], prio.y - self._drp_prio_start[1]) > 1.5
-        # The point of a rung is to break the circular wait, and the priority robot travelling 1.5 m was
-        # the only thing that counted as success. When it is held up by something *outside* the group -
-        # a queue ahead of it, a station still busy - a rung that worked perfectly still read as a
-        # timeout, so the group was re-planned at a higher rung and the yielding was thrown away. Live
-        # run: 15 plans, 3 resolved, 11 timed out. Treat a broken cycle as the success it is.
+        # Hold/reroute directives can remove wait edges without moving a single
+        # body. Require physical progress AND a broken cycle before reporting
+        # success; otherwise retain the incident and escalate the next rung.
+        yielded = any(m is not None and math.hypot(m.x-start[0], m.y-start[1]) >= 0.3
+                      for rid, start in self._drp_member_starts.items()
+                      for m in [self._drp_member(rid)])
+        backoffs_done = all(m is not None and start is not None
+                            and math.hypot(m.x-start[0],m.y-start[1]) >= mv.dist-0.1
+                            for mv in plan.moves if mv.action == "backoff"
+                            for m in [self._drp_member(mv.rid)]
+                            for start in [self._drp_member_starts.get(mv.rid)])
         why = ""
-        if moved:
-            why = f"{plan.priority} got through"
-        elif self._cycle_broken(plan):
-            why = f"circular wait broken, {plan.priority} still queued behind something outside the group"
+        if backoffs_done and self._cycle_broken(plan):
+            if moved:
+                why = f"{plan.priority} got through"
+            elif yielded:
+                why = f"circular wait broken with physical yielding, {plan.priority} still queued outside the group"
         if why:
             self._log(f"DRP {plan.epoch}: resolved ({why})")
-            self.publish(AlertMsg(self.rid, t, "drp_done", plan.epoch, 0.0, 0.0, float(plan.rung), plan.kind))
+            self.publish(AlertMsg(self.rid, t, "drp_done", plan.epoch, 0.0, 0.0, float(plan.rung),
+                                  json.dumps({"kind": plan.kind, "reason": why})))
             self._drp_on_done(plan.epoch)
             key = frozenset(plan.members)
             self._drp_rung.pop(key, None)
@@ -1486,27 +1702,43 @@ class EdgeAgent:
             return
         if t - plan.t_plan < RUNG_S:
             return
+        self.publish(AlertMsg(self.rid, t, "drp_done", plan.epoch, 0.0, 0.0, float(plan.rung), "timeout"))
+        self._drp_timeout(plan, t, announce=True)
+
+    def _drp_timeout(self, plan: DRPPlan, t: float, announce: bool = False) -> None:
+        """Apply the same failed-rung transition at the coordinator and its peers."""
         key = frozenset(plan.members)
         rung = plan.rung + 1
-        self.publish(AlertMsg(self.rid, t, "drp_done", plan.epoch, 0.0, 0.0, float(plan.rung), "timeout"))
         self._drp_on_done(plan.epoch, token=False)
-        self._drp_mine = None
+        if self._drp_mine is not None and self._drp_mine.epoch == plan.epoch:
+            self._drp_mine = None
         if rung > 3:
-            # rung 4: hand it to the operator (console alert), try again later
-            self._log(f"DRP {plan.epoch}: escalated to the operator after {rung - 1} rungs")
-            x, y = (prio.x, prio.y) if prio else self.pose[:2]
-            self.publish(AlertMsg(self.rid, t, "drp_escalated", plan.priority, x, y, 4.0,
-                                  f"{plan.kind} {', '.join(plan.members)}"))
-            self._drp_cooldown[key] = t + 60.0
+            # rung 4: report escalation for telemetry, then attempt autonomous self-recovery
+            # instead of freezing forever waiting for an operator.
+            if announce:
+                self._log(f"DRP {plan.epoch}: escalated after {rung - 1} rungs; attempting autonomous recovery")
+                prio = self._drp_member(plan.priority)
+                x, y = (prio.x, prio.y) if prio else self.pose[:2]
+                self.publish(AlertMsg(self.rid, t, "drp_escalated", plan.priority, x, y, 4.0,
+                                      f"{plan.kind} {', '.join(plan.members)}"))
+            self._drp_cooldown[key] = t + 20.0
             self._drp_rung.pop(key, None)
-            # Escalation used to leave no trace, so after the 60 s cooldown the rung read back as 1 and the
-            # identical four-rung sequence replayed for ever - a ~120 s lap that inflated `escalated` while
-            # resolving nothing. Remember the situation we gave up on: it is only worth trying again once
-            # something has actually changed (a member moved, joined or left).
+            # Remember the situation we escalated on so we do not immediately replay identical rungs
+            # unless a member moved, joined, or left.
             self._drp_escalated[key] = self._group_signature(plan.members)
+            if self.rid in plan.members and self.mode in MOVING:
+                self.book.own.clear()
+                self.bypass = None
+                self.book.extra.clear()
+                if not self._back_off(t, 0.8):
+                    for w in (self.plan.waits if self.plan else []):
+                        k_, i_ = w.res
+                        if "/" in k_:
+                            self._forbid_resource(k_, i_)
+                    self._reroute(f"DRP {plan.epoch}: autonomous recovery after escalation")
             return
-        self._drp_rung[key] = rung
-        self._drp_detect[key] = t - 1e3  # re-plan at once at the next rung
+        self._drp_rung[key] = max(self._drp_rung.get(key, 1), rung)
+        self._drp_detect[key] = t
 
     def _drp_on_plan(self, plan: DRPPlan) -> None:
         if plan.expires <= self.t:
@@ -1515,11 +1747,19 @@ class EdgeAgent:
             if set(old.members) & set(plan.members):  # a newer rung replaces the older plan of the same group
                 self._drp_plans.pop(ep, None)
         self._drp_plans[plan.epoch] = plan
+        # Give the coordinator one scheduling/gossip opportunity after expiry
+        # before a higher-ranked peer takes over. Reusing the old detection
+        # time let a peer restart rung 1 on the exact expiry tick.
+        key = frozenset(plan.members)
+        self._drp_detect[key] = plan.expires
+        self._drp_rung[key] = max(self._drp_rung.get(key, 1), plan.rung)
         mv = plan.move_of(self.rid)
         if mv is None:
             return
         if mv.action == "backoff" and mv.dist > 0 and self.mode in MOVING:
             x, y, th = self.pose
+            self.bypass = None
+            self.book.extra.clear()
             self.book.own.clear()
             self.legs = [Leg("move", x - mv.dist * math.cos(th), y - mv.dist * math.sin(th), reverse=True,
                              v_max=0.3, tag="drp_backoff")]
@@ -1536,6 +1776,9 @@ class EdgeAgent:
             self._drp_prio_rid = plan.priority  # advertise the edge: the wait-for graph is built from these
             self._log(f"DRP {plan.epoch}: holding for {plan.priority}")
         elif mv.action == "reroute":
+            if self._last_safety_reason == "rotation guard" and self._back_off(self.t, 0.8):
+                self._log(f"DRP {plan.epoch}: backing off to clear rotation guard")
+                return
             forbid_done = False
             for w in (self.plan.waits if self.plan else []):
                 k_, i_ = w.res
@@ -1562,6 +1805,9 @@ class EdgeAgent:
             self._drp_hold_until = 0.0
             self._drp_prio_rid = ""
         if token:
+            key = frozenset(plan.members)
+            self._drp_rung.pop(key, None)
+            self._drp_detect.pop(key, None)
             # anti-relapse: the priority robot keeps precedence on the zone for a while
             until = self.t + TOKEN_S
             for b in zone_boxes(plan):
@@ -1620,6 +1866,15 @@ class EdgeAgent:
             self.legs = [Leg("move", bx, by, reverse=sign < 0, v_max=0.25, tag="backoff")]
             self._leg_start = (x, y)
             self._backed_off = True
+        # Drop self-reported phantom obstacles close to this robot (e.g. a rack corner seen during contact)
+        # so the scheduler does not keep freezing on lidar:{rid}:* with until=inf after recovery.
+        prefix = f"lidar:{self.rid}:"
+        for name, (ox, oy, _L, _W) in list(self.known_obstacles.items()):
+            if name.startswith(prefix) and math.hypot(ox - x, oy - y) <= 1.2:
+                self.known_obstacles.pop(name, None)
+                self._obstacle_seen.pop(name, None)
+                self._log(f"collision recovery: cleared nearby phantom obstacle {name}")
+                self.publish(AlertMsg(self.rid, t, "obstacle_cleared", name, ox, oy))
         self._log(f"collision recovery: {'reversing' if sign < 0 else 'moving forward'} {dist:.1f} m, resuming")
 
     def _peer_priority(self, rid: str) -> int:
@@ -1632,6 +1887,113 @@ class EdgeAgent:
         if self.job:
             return int(self.job.get("priority", 2)) + (1 if self.mode == "to_drop" else 0)
         return 1 if self.mode in ("to_park", "to_charger") else 2
+
+    def _effective_priority(self, rid: str) -> int:
+        """Phase G2 (PIBT-TP): dead-end/station exit temporary priority + bounded priority inheritance."""
+        def base(r: str) -> int:
+            if r == self.rid:
+                p = self._priority()
+                leaving = self._in_station(r) and self.mode in MOVING
+            else:
+                pc = self.book.peers.get(r)
+                p = pc.priority if pc else 2
+                st = self.peers.get(r)
+                leaving = bool(st is not None and self._in_station(r) and st.mode in MOVING)
+            return p + (10 if leaving else 0)
+
+        # Bounded, cycle-safe BFS from `rid` over reverse waiting edges (who is waiting on me?).
+        best = base(rid)
+        seen = {rid}
+        frontier = [(rid, 0)]
+        while frontier:
+            cur, depth = frontier.pop(0)
+            if depth >= 4:
+                continue
+            for other, st in self.peers.items():
+                if other in seen or self.t - self.peer_heard.get(other, -1e9) > self.cfg.peer_timeout:
+                    continue
+                if cur in st.waiting_for:
+                    seen.add(other)
+                    best = max(best, base(other))
+                    frontier.append((other, depth + 1))
+            if rid != self.rid and self.rid not in seen and cur in self.waiting_for:
+                seen.add(self.rid)
+                best = max(best, base(self.rid))
+                frontier.append((self.rid, depth + 1))
+        return best
+
+    # ============================================================ Phase G3: GD-RHCR
+
+    def _gd_rhcr_tick(self, t: float) -> None:
+        """Proactive group-decentralized rolling-horizon collision resolution (1 Hz)."""
+        if (self.mode not in MOVING or self.paused or self.estop or self.bypass is not None
+                or self._drp_mine is not None or self._drp_plans
+                or t - self.__dict__.get("_rhcr_tick_t", -1e9) < 1.0):
+            return
+        self._rhcr_tick_t = t
+        from .gd_rhcr import MemberState, elect_leader, find_conflict_group, solve_group
+
+        def _claims_of(by_res) -> tuple[tuple[str, int, float, float], ...]:
+            out = []
+            for (k, i), lst in by_res.items():
+                for c in lst:
+                    if c.end > t:
+                        out.append((k, i, c.start, c.end))
+            return tuple(out)
+
+        my_claims = _claims_of(self.book.own)
+        if not my_claims:
+            return
+        states: dict[str, MemberState] = {
+            self.rid: MemberState(
+                self.rid,
+                self._priority(),
+                self._in_station(self.rid),
+                self.mode == "to_drop",
+                (t - self._wait_since) if self._wait_since is not None else 0.0,
+                my_claims,
+            )
+        }
+        for rid, pc in self.book.peers.items():
+            if not self.book.alive(rid, t):
+                continue
+            pcl = _claims_of(pc.by_res)
+            if not pcl:
+                continue
+            st = self.peers.get(rid)
+            states[rid] = MemberState(
+                rid,
+                pc.priority,
+                bool(st is not None and self._in_station(rid) and st.mode in MOVING),
+                bool(st is not None and st.mode == "to_drop"),
+                0.0,
+                pcl,
+            )
+        group = find_conflict_group(self.rid, states, t)
+        if not group or elect_leader(group) != self.rid:
+            return
+        plan = solve_group([states[r] for r in group], t)
+        # Only broadcast when at least one member needs to yield or proactively reroute
+        if all(d.action == "pass" for d in plan.directives):
+            return
+        self.publish(AlertMsg(self.rid, t, "gd_rhcr", plan.epoch, 0.0, 0.0, float(len(group)), plan.to_json()))
+        self._gd_rhcr_on_plan(plan)
+
+    def _gd_rhcr_on_plan(self, plan) -> None:
+        if plan.expires <= self.t or self.mode not in MOVING or self.paused or self.estop or self.bypass is not None:
+            return
+        d = plan.directive_of(self.rid)
+        if d is None:
+            return
+        if d.action == "reroute" and d.avoid_res is not None and "/" in d.avoid_res[0]:
+            if self.t - self.__dict__.get("_rhcr_reroute_t", -1e9) < 6.0:
+                return
+            if self._in_station(self.rid):
+                return
+            self._rhcr_reroute_t = self.t
+            k, i = d.avoid_res
+            self._forbid_resource(k, i)
+            self._reroute(f"GD-RHCR {plan.epoch}: proactive reroute around {k}[{i}] (delay {d.delay_s:.1f} s)")
 
     # ============================================================ L4 allocation
 
@@ -1648,6 +2010,14 @@ class EdgeAgent:
         if anchor:
             self.alloc.set_anchor(anchor)
         self.publish(self.alloc.step(t))
+        if self.ownership is not None:
+            for (tid, nonce), kind in list(self._ownership_releases.items()):
+                self._send_ownership(kind, self.ownership.authority(tid), tid, nonce)
+            for tid in list(self._ownership_pending):
+                if self.job and self.job["task_id"] == tid:
+                    continue
+                if not self.alloc.eligible or self.alloc.task(tid) is None or self.alloc.agent.state.winning_robots.get(tid) != self.rid:
+                    self._release_ownership(tid)
 
     # ============================================================ L1 perception, risk, ORCA
 
@@ -1676,15 +2046,22 @@ class EdgeAgent:
             if not self.g.lines_near(OrientedBox(tr.s, tr.y, 0.2, 0.2, 0.0)):
                 continue
             if any(math.hypot(tr.s - ox, tr.y - oy) < 1.0 for ox, oy, _L, _W in self.known_obstacles.values()):
-                for name, (ox, oy, _L, _W) in self.known_obstacles.items():
+                bcast = self.__dict__.setdefault("_obs_broadcast", set())
+                key = f"{round(tr.s)}:{round(tr.y)}"
+                for name, (ox, oy, L, W) in self.known_obstacles.items():
                     if math.hypot(tr.s - ox, tr.y - oy) < 1.0:
                         self._obstacle_seen[name] = t
+                        if name.startswith(f"lidar:{self.rid}:") and name not in bcast:
+                            self._obs_candidates[key] = self._obs_candidates.get(key, 5) + 1
+                            if self._obs_candidates[key] >= self.cfg.obstacle_broadcast_scans:
+                                bcast.add(name)
+                                self.publish(AlertMsg(self.rid, t, "obstacle", name, ox, oy, 0.0, f"{L:.2f}x{W:.2f}"))
                 continue
             if self._near_any_peer(tr):
                 continue  # a robot, even one whose exact identity we are not sure of, is never a pallet
             key = f"{round(tr.s)}:{round(tr.y)}"
             self._obs_candidates[key] = self._obs_candidates.get(key, 0) + 1
-            if self._obs_candidates[key] < 5:  # seen in 5 scans (0.5 s) before it is believed
+            if self._obs_candidates[key] < 5:  # seen in 5 scans (0.5 s) before believed locally
                 continue
             # the lidar sees the near faces only: assume a pallet-sized body behind them
             bx = math.atan2(tr.y - y, tr.s - x)
@@ -1694,13 +2071,23 @@ class EdgeAgent:
             self.known_obstacles[name] = (cx, cy, L, W)
             self._obstacle_seen[name] = t
             self._log(f"lidar: unmapped obstacle {name} at ({cx:.1f}, {cy:.1f})")
-            self.publish(AlertMsg(self.rid, t, "obstacle", name, cx, cy, 0.0, f"{L:.2f}x{W:.2f}"))
-        # forget obstacles that should be visible (close, in view) but have not been seen for 3 s
+            if self._obs_candidates[key] >= self.cfg.obstacle_broadcast_scans:
+                self.publish(AlertMsg(self.rid, t, "obstacle", name, cx, cy, 0.0, f"{L:.2f}x{W:.2f}"))
+        # forget obstacles that should be visible (close, in view) but have not been seen for 3 s,
+        # and expire stale lidar:* observations locally after 60 s so a missed clear or occluded queue
+        # never freezes an aisle permanently.
         for name, (ox, oy, _L, _W) in list(self.known_obstacles.items()):
-            if math.hypot(ox - x, oy - y) < 6.0 and t - self._obstacle_seen.get(name, t) > 3.0:
+            age = t - self._obstacle_seen.get(name, t)
+            if name.startswith("lidar:") and age > 60.0:
+                self.known_obstacles.pop(name, None)
+                self._obstacle_seen.pop(name, None)
+                self._log(f"obstacle {name} expired locally after {age:.0f} s unseen")
+                continue
+            if math.hypot(ox - x, oy - y) < 6.0 and age > 3.0:
                 near = dyn[np.hypot(dyn[:, 0] - ox, dyn[:, 1] - oy) < 0.9] if len(dyn) else dyn
                 if len(near) == 0 and self._can_see(ox, oy):
                     self.known_obstacles.pop(name, None)
+                    self._obstacle_seen.pop(name, None)
                     self._log(f"obstacle {name} cleared")
                     self.publish(AlertMsg(self.rid, t, "obstacle_cleared", name, ox, oy))
 
@@ -1733,7 +2120,7 @@ class EdgeAgent:
                 return False  # another robot is standing between us and the spot
         return True
 
-    def _near_any_peer(self, tr: TrackedObject, pad: float = 1.0) -> bool:
+    def _near_any_peer(self, tr: TrackedObject, pad: float = 1.2) -> bool:
         """Is this track plausibly *any* robot, on a generous reading of the gossip?
 
         ``_identify`` has to be reasonably tight because the risk layer uses its answer to swap in the
@@ -1745,6 +2132,13 @@ class EdgeAgent:
             if self.t - self.peer_heard.get(rid, -1e9) > self.cfg.peer_timeout:
                 continue
             if math.hypot(tr.s - p.x, tr.y - p.y) <= self.amr.rotation_radius + pad:
+                return True
+        return False
+
+    def _near_floor_box(self, px: float, py: float, pad: float = 0.30) -> bool:
+        """Phase G1: skip lidar tracks sitting on already-mapped static site floor boxes."""
+        for bx, by, _byaw, L, W in getattr(self.site, "floor_boxes", {}).values():
+            if abs(px - bx) <= L * 0.5 + pad and abs(py - by) <= W * 0.5 + pad:
                 return True
         return False
 
@@ -1827,6 +2221,32 @@ class EdgeAgent:
         else:
             self.risk_active = False
 
+    def _crossing_risk(self, t: float):
+        """Brake before a fresh crossing peer enters the lidar lane band.
+
+        This supplements perception, including when the peer is occluded. It
+        predicts straight translation only; it is not a general safety proof.
+        """
+        for rid, p in self.peers.items():
+            age = t - p.stamp
+            if age < 0 or age > 1.0 or t - self.peer_heard.get(rid, -1e9) > 1.0:
+                continue
+            if abs(math.sin(p.th - self.pose[2])) <= 0.5:
+                continue
+            if abs(self.v) + abs(p.v) < 0.03:
+                continue
+            px = p.x + age*p.v*math.cos(p.th)
+            py = p.y + age*p.v*math.sin(p.th)
+            # Include actuation, message age and cooperative braking delay.
+            horizon = (self.monitor.cfg.t_react_other + self.cfg.latency + age
+                       + max(abs(self.v), abs(p.v))/self.amr.e_decel)
+            ttc = crossing_conflict_time(self.pose, self.v, (px, py, p.th), p.v,
+                                         self.amr.length, self.amr.width,
+                                         self.monitor.cfg.min_gap)
+            if ttc <= horizon:
+                return rid, ttc
+        return None
+
     def _orca_inputs(self, rid: str, t: float, intent: MotionIntent):
         model = self.arbiter.model
         x, y, th = self.pose
@@ -1844,12 +2264,24 @@ class EdgeAgent:
             if dx * dx + dy * dy > 36.0:
                 continue
             lat = -s * dx + c * dy
-            if abs(lat) > 0.6:  # only the robot's own lane band: other lanes are separated by reservations
+            # Parallel lanes are geometrically separated, but crossing traffic
+            # can enter our lane during the ORCA prediction horizon.
+            crossing = False
+            if abs(math.sin(p.th - th)) > 0.5 and abs(p.v) > 0.1:
+                # Admit only moving peers on an actual converging trajectory,
+                # not stationary perpendicular neighbours at docking bays.
+                rvx = p.v * math.cos(p.th) - self.v * c
+                rvy = p.v * math.sin(p.th) - self.v * s
+                rv2 = rvx * rvx + rvy * rvy
+                if rv2 > 1e-6:
+                    tca = -(dx * rvx + dy * rvy) / rv2
+                    crossing = 0.0 < tca <= 2.0 and math.hypot(dx + tca * rvx, dy + tca * rvy) < 1.5
+            if abs(lat) > 0.6 and not crossing:
                 continue
             # a peer behind us (relative to the way we drive) is the follower: keeping the gap is its job (its
             # own ORCA, lidar fields and bookings). Counting it here froze the leader whenever a queue closed
             # up behind it: the overlapping discs made ORCA infeasible and it braked to zero.
-            if (c * dx + s * dy) * travel < -0.2:
+            if (c * dx + s * dy) * travel < -0.2 and not crossing:
                 continue
             nbs.append(OrcaAgent(pid, (p.x + D * math.cos(p.th), p.y + D * math.sin(p.th)),
                                  (p.v * math.cos(p.th), p.v * math.sin(p.th)), r, True))

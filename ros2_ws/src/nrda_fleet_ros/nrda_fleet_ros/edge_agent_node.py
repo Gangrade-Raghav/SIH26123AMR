@@ -124,8 +124,16 @@ class EdgeAgentNode(Node):
         latency = float(self.declare_parameter("actuation_latency", 0.1).value)
         cfg = AgentConfig(control_dt=1.0 / rate, latency=latency)
         self.spawn = self.site.spawn_pose(self.rid)
+        admission = self.declare_parameter("task_admission", False).value
+        roster = self.declare_parameter("ownership_members", "").value
+        members = tuple(r.strip() for r in roster.split(",") if r.strip())
+        if admission and not members:
+            raise ValueError("experimental task admission requires the same fixed ownership_members on every agent")
         self.agent = EdgeAgent(self.rid, self.graph, StationDistances(self.graph), self._publish, cfg,
-                               self.site.robots[self.rid], self.site.battery.get(self.rid, 1.0), static)
+                               self.site.robots[self.rid], self.site.battery.get(self.rid, 1.0), static,
+                               ownership_members=members if admission else None)
+        if admission:
+            self.get_logger().warning("Experimental task admission: no individual agent restarts or roster changes within a run")
         self.get_logger().info(f"{self.rid}: edge agent ready in {time.time() - t0:.1f} s "
                                f"(spawn {self.site.robots[self.rid]} at {self.spawn[0]:.2f}, {self.spawn[1]:.2f})")
         # peer bus (shared by the agents of this process)
@@ -229,6 +237,7 @@ class EdgeAgentNode(Node):
             self._pose_lost = False
             self.get_logger().info(f"{self.rid}: pose feed back, rejoining the fleet")
         cmd = self.agent.tick(t, self.pose, self.v, self.w, self._points(), odom_age)
+        self._last_command = (float(cmd.v), float(cmd.w))
         tw = Twist()
         tw.linear.x, tw.angular.z = float(cmd.v), float(cmd.w)
         self.cmd_pub.publish(tw)
@@ -245,7 +254,20 @@ class EdgeAgentNode(Node):
             ("plan_ms_p95", round(pm[int(0.95 * (len(pm) - 1))], 2) if pm else 0),
             ("tick_ms_p95", round(tm[int(0.95 * (len(tm) - 1))], 2) if tm else 0),
             ("safety_brakes", a.stats.safety_brakes), ("risk_brakes", a.stats.risk_brakes),
-            ("tasks_done", a.stats.tasks_done))]
+            ("tasks_done", a.stats.tasks_done),
+            ("command", getattr(self, "_last_command", (0.0, 0.0))),
+            ("measured_speed", (a.v, a.w)),
+            ("motion_owner", a.arbiter.holder(a.t)),
+            ("waiting_for", ",".join(a.waiting_for)),
+            ("crossing_brake_peer", a._crossing_brake_peer or ""),
+            ("safety_reason", a._last_safety_reason),
+            ("odom_age", max(sim_now(self)-self.odom_t, 0.0)),
+            ("pose_age", pose_feed_age(sim_now(self), self.odom_t, self.localized, self.localized_t)),
+            ("arbiter_gates", a.arbiter.last.gated if a.arbiter.last else []),
+            ("plan_authority", a.plan.u_authority if a.plan else ""),
+            ("first_wait", a.plan.waits[0] if a.plan and a.plan.waits else ""),
+            ("first_leg", a.legs[0] if a.legs else ""),
+            ("last_event", a.events[-1] if a.events else ""))]
         arr = DiagnosticArray()
         arr.header.stamp = self.get_clock().now().to_msg()
         arr.status = [st]

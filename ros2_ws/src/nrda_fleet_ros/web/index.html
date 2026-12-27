@@ -5,41 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NRDA Fleet Console</title>
 <meta name="description" content="Live operations console for the NRDA decentralised AMR fleet: floor map, hazards, task allocation, robot heartbeat and performance analysis.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F4FA0'/%3E%3Crect x='6' y='10' width='20' height='12' rx='2' fill='%23F5C400'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Crect x='7' y='11' width='18' height='10' rx='3' fill='%23F5B700'/%3E%3Ccircle cx='21' cy='16' r='2' fill='%230B0F14'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" class="mark-bg"/><rect x="6" y="10" width="20" height="12" rx="2" class="mark-amr"/></svg>
-    <div>
-      <h1>NRDA Fleet Console</h1>
-      <p class="site-line">NRDS smart warehouse · <span id="robot-count">20</span> AMR-01 robots · <span id="algo">NRDA-FA</span></p>
+    <div class="mark-wrap" aria-hidden="true">
+      <svg class="mark" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="8" class="mark-bg"/>
+        <rect x="6" y="10" width="20" height="12" rx="3" class="mark-amr"/>
+        <circle cx="21.5" cy="16" r="2.2" class="mark-eye"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-row">
+        <h1>NRDA Fleet OS</h1>
+        <span class="algo-badge" id="algo">NRDA-FA</span>
+      </div>
+      <p class="site-line">NRDS smart warehouse · <span id="robot-count">20</span> AMR-01 units</p>
     </div>
   </div>
 
-  <p class="runline">
-    <span id="sim-time">00:00</span> on shift
-    <b id="v-done">0</b> delivered
-    <b id="v-busy">0</b> on the move
-  </p>
+  <div class="runline" aria-label="Live shift summary">
+    <span class="run-pill">
+      <span class="run-k">Shift</span>
+      <span id="sim-time">00:00</span>
+    </span>
+    <span class="run-sep" aria-hidden="true"></span>
+    <span class="run-pill">
+      <b id="v-done">0</b>
+      <span class="run-k">delivered</span>
+    </span>
+    <span class="run-sep" aria-hidden="true"></span>
+    <span class="run-pill">
+      <b id="v-busy">0</b>
+      <span class="run-k">active</span>
+    </span>
+  </div>
 
   <div class="top-actions">
     <span class="link" id="link-state" role="status">Connecting</span>
-    <button class="btn" id="btn-pause-all" type="button">Pause fleet</button>
-    <button class="btn" id="btn-resume-all" type="button">Resume fleet</button>
-    <button class="btn estop" id="btn-estop" type="button" aria-pressed="false">Emergency stop</button>
-    <button class="btn ghost" id="btn-theme" type="button" aria-label="Switch between light and dark theme">
+    <div class="btn-group">
+      <button class="btn" id="btn-pause-all" type="button">
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="1"/><rect x="9.5" y="3" width="3" height="10" rx="1"/></svg>
+        Pause
+      </button>
+      <button class="btn" id="btn-resume-all" type="button">
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2a.8.8 0 0 1 1.2-.7l7 4.8a.8.8 0 0 1 0 1.4l-7 4.8a.8.8 0 0 1-1.2-.7Z"/></svg>
+        Resume
+      </button>
+    </div>
+    <button class="btn estop" id="btn-estop" type="button" aria-pressed="false">
+      <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 2h5.6L14 5.2v5.6L10.8 14H5.2L2 10.8V5.2Z"/></svg>
+      Emergency stop
+    </button>
+    <button class="btn ghost icon-only" id="btn-theme" type="button" aria-label="Switch between light and dark theme" title="Toggle theme">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z"/></svg>
     </button>
   </div>
 </header>
 
-<!-- The one loud element: the fleet's highest live risk, written as a sentence and
-     drawn as hazard tape. The striped length is the chance it goes wrong. -->
+<!-- Single high-signal status & risk telemetry strip -->
 <section class="band" id="band" aria-label="Highest risk right now">
   <button class="band-say" id="band-say" type="button">
     <span class="band-dot" aria-hidden="true"></span>
@@ -66,17 +96,55 @@
     <div class="map-wrap">
       <svg id="map" role="img" aria-label="Live map of the warehouse floor and the robots"></svg>
       <div class="map-tools" role="toolbar" aria-label="Map tools">
-        <button class="btn small" id="btn-fit" type="button">Fit floor</button>
-        <button class="btn small" id="btn-paths" type="button" aria-pressed="true">Routes</button>
-        <button class="btn small" id="btn-labels" type="button" aria-pressed="true">Numbers</button>
-        <button class="btn small" id="btn-pallet" type="button" aria-pressed="false">Drop a pallet</button>
-        <button class="btn small" id="btn-legend" type="button" aria-pressed="false" aria-controls="legend">Key</button>
+        <button class="btn small tool" id="btn-fit" type="button" title="Fit entire floor">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Fit floor
+        </button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button class="btn small tool tool-icon" id="btn-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <button class="btn small tool tool-icon" id="btn-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <button class="btn small tool" id="btn-follow" type="button" aria-pressed="false" title="Keep map centered on selected robot">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="1.7"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Follow
+        </button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button class="btn small tool" id="btn-paths" type="button" aria-pressed="true">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 12c0-4 10-4 10-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3" cy="12" r="1.5"/><circle cx="13" cy="4" r="1.5"/></svg>
+          Routes
+        </button>
+        <button class="btn small tool" id="btn-labels" type="button" aria-pressed="true">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6h10M3 10h10M6.5 2.5l-1 11M10.5 2.5l-1 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Numbers
+        </button>
+        <button class="btn small tool" id="btn-pallet" type="button" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 13.5 5v6L8 13.8 2.5 11V5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 5 8 7.8 13.5 5M8 7.8v6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          Drop pallet
+        </button>
+        <button class="btn small tool" id="btn-legend" type="button" aria-pressed="false" aria-controls="legend">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4.5" r="1.5"/><path d="M7.5 4.5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="8.5" r="1.5"/><path d="M7.5 8.5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="4" cy="12.5" r="1.5"/><path d="M7.5 12.5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Key
+        </button>
+        <span class="tool-sep tool-sep-rail" aria-hidden="true"></span>
+        <button class="btn small tool tool-rail" id="btn-rail-toggle" type="button" aria-pressed="false" aria-controls="rail" title="Collapse side rail for full-bleed map view">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.5v11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          Map focus
+        </button>
+      </div>
+      <div class="focus-pill" id="map-focus-pill" hidden>
+        <span id="map-focus-label">Focused</span>
+        <button type="button" class="btn small ghost" id="btn-focus-clear" aria-label="Clear map focus">Clear</button>
       </div>
       <div class="legend" id="legend" aria-label="Robot colours" hidden></div>
-      <p class="map-hint" id="map-hint">Scroll to zoom, drag to pan, click a robot for details.</p>
+      <p class="map-hint" id="map-hint">Scroll to zoom · Drag to pan · Click robot for details</p>
       <div class="map-empty" id="map-empty" hidden>
-        <h2 id="empty-title">Waiting for the robots</h2>
-        <p id="empty-text">Gazebo is starting. Each AMR appears here as soon as its on-board agent reports its position.</p>
+        <div class="map-empty-card">
+          <h2 id="empty-title">Waiting for the robots</h2>
+          <p id="empty-text">Gazebo is starting. Each AMR appears here as soon as its on-board agent reports its position.</p>
+        </div>
       </div>
     </div>
     <div class="ticker">
@@ -85,8 +153,8 @@
     </div>
   </section>
 
-  <aside class="rail">
-    <!-- Always on screen: the only things that need a decision now. -->
+  <aside class="rail" id="rail">
+    <!-- Always visible decision surface -->
     <section class="needs" id="needs" aria-live="polite" aria-labelledby="needs-h">
       <div class="needs-top">
         <h2 id="needs-h">Needs you</h2>
@@ -96,10 +164,19 @@
       <ol class="incidents" id="open-list"></ol>
     </section>
 
-    <button class="release" id="btn-random" type="button">
-      <span class="release-title">Release 10 random tasks</span>
-      <span class="release-sub">Random pick-ups, drop-offs and priorities. The robots auction them among themselves.</span>
-    </button>
+    <div class="release-bar" role="group" aria-label="Quick release random tasks">
+      <button class="release" id="btn-random" type="button">
+        <span class="release-main">
+          <svg class="release-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="release-title" id="release-title">Release 10 random tasks</span>
+        </span>
+      </button>
+      <div class="release-counts" role="radiogroup" aria-label="Task count">
+        <button type="button" class="rc-btn" data-count="5" aria-pressed="false">5</button>
+        <button type="button" class="rc-btn" data-count="10" aria-pressed="true">10</button>
+        <button type="button" class="rc-btn" data-count="25" aria-pressed="false">25</button>
+      </div>
+    </div>
 
     <nav class="tabs" role="tablist" aria-label="Console sections">
       <button role="tab" type="button" aria-selected="true" data-tab="fleet">Robots <span class="count" id="t-fleet"></span></button>
@@ -110,17 +187,27 @@
 
     <!-- ------------------------------------------------------------ robots -->
     <div class="panel" id="tab-fleet" role="tabpanel">
-      <section class="hb" aria-labelledby="hb-h">
-        <div class="sub-row">
-          <h2 id="hb-h">Heartbeat</h2>
-          <button class="btn small" id="btn-hb-sort" type="button" data-sort="id">Sort by age</button>
+      <details class="hb card-section hb-collapsible" id="hb-details" aria-labelledby="hb-h">
+        <summary class="hb-toggle">
+          <span class="hb-toggle-left">
+            <h2 id="hb-h">Heartbeat</h2>
+            <span class="hb-pill" id="hb-pill">–</span>
+          </span>
+          <span class="hb-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="hb-body">
+          <div class="sub-row">
+            <p class="note" id="hb-summary">Waiting for the first reports.</p>
+            <button class="btn small" id="btn-hb-sort" type="button" data-sort="id">Sort by age</button>
+          </div>
+          <div class="hb-grid" id="hb-grid"></div>
+          <p class="hb-key">Each strip shows the last 40 snapshots: a bar means reported, a gap means quiet. <b>Late</b> after 1.5 s, <b>silent</b> after 3 s.</p>
         </div>
-        <p class="note" id="hb-summary">Waiting for the first reports.</p>
-        <div class="hb-grid" id="hb-grid"></div>
-        <p class="hb-key">Each strip is the last 40 snapshots: a bar means that robot reported, a gap means it went quiet. A robot is <b>late</b> after 1.5 s and <b>silent</b> after 3 s, when the fleet stops giving it work.</p>
-      </section>
+      </details>
 
-      <h2>Robots</h2>
+      <div class="section-head">
+        <h2>Robots</h2>
+      </div>
       <p class="health-summary" id="health-summary">Waiting for the robots to report in.</p>
       <div class="detail" id="robot-detail" hidden></div>
       <ul class="tags" id="robot-tags" aria-label="Robot health"></ul>
@@ -128,7 +215,7 @@
 
     <!-- ------------------------------------------------------------- tasks -->
     <div class="panel" id="tab-tasks" role="tabpanel" hidden>
-      <form class="task-form" id="task-form">
+      <form class="task-form card-section" id="task-form">
         <h2>New task</h2>
         <div class="row">
           <label>Pick up at<select name="pickup" id="f-pickup"></select></label>
@@ -141,11 +228,11 @@
           <label>How many<input name="count" type="number" min="1" max="50" value="1"></label>
         </div>
         <fieldset class="alloc">
-          <legend>Who takes it</legend>
-          <label class="radio"><input type="radio" name="mode" value="auto" checked> The fleet decides by auction (CBBA)</label>
-          <label class="radio"><input type="radio" name="mode" value="direct"> Give it to one robot</label>
+          <legend>Allocation</legend>
+          <label class="radio"><input type="radio" name="mode" value="auto" checked> Fleet decides by auction (CBBA)</label>
+          <label class="radio"><input type="radio" name="mode" value="direct"> Assign to a specific robot</label>
           <select name="assign_to" id="f-robot" disabled aria-label="Robot to give the task to"></select>
-          <p class="note">Robots that are paused, faulted, low on battery or were in a collision cannot be chosen.</p>
+          <p class="note">Paused, faulted, low-battery or collided robots cannot be selected.</p>
         </fieldset>
         <div class="form-end">
           <span class="form-msg" id="form-msg" role="status"></span>
@@ -158,7 +245,7 @@
     <!-- ------------------------------------------------------------ safety -->
     <div class="panel" id="tab-safety" role="tabpanel" hidden>
       <h2>Incidents</h2>
-      <p class="note">Every deadlock and collision, with how it ended. A tick means the fleet solved it on its own.</p>
+      <p class="note">Every deadlock and collision, with how it ended. A tick means the fleet resolved it autonomously.</p>
       <div class="filters" role="radiogroup" aria-label="Show incidents">
         <label class="chip-radio"><input type="radio" name="inc" value="" checked><span>All</span></label>
         <label class="chip-radio"><input type="radio" name="inc" value="open"><span>Not solved</span></label>
@@ -173,17 +260,21 @@
         <label class="chip-radio"><input type="radio" name="lvl" value="NEAR_MISS"><span>Near misses</span></label>
         <label class="chip-radio"><input type="radio" name="lvl" value="AVOIDED"><span>Avoided</span></label>
       </div>
-      <table class="grid" id="event-table">
-        <thead><tr><th scope="col">Time</th><th scope="col">What</th><th scope="col">Who</th><th scope="col">Where</th><th scope="col"><span class="sr">Review</span></th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="grid" id="event-table">
+          <thead><tr><th scope="col">Time</th><th scope="col">What</th><th scope="col">Who</th><th scope="col">Where</th><th scope="col"><span class="sr">Review</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
 
       <h2>Picker zones</h2>
-      <p class="note">Keep robots out of a zone, or make them slow down in it. Every robot's route planner applies the rule.</p>
-      <table class="grid" id="zone-table">
-        <thead><tr><th scope="col">Zone</th><th scope="col">Events</th><th scope="col">Rule</th><th scope="col"><span class="sr">Change rule</span></th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <p class="note">Keep robots out of a zone, or slow them down in it. Every robot's planner applies the rule immediately.</p>
+      <div class="table-wrap">
+        <table class="grid" id="zone-table">
+          <thead><tr><th scope="col">Zone</th><th scope="col">Events</th><th scope="col">Rule</th><th scope="col"><span class="sr">Change rule</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
 
     <!-- ---------------------------------------------------------- analysis -->
@@ -193,7 +284,7 @@
       <figure class="chart" id="fig-delivered">
         <figcaption>
           <h2>Tasks delivered</h2>
-          <p class="note">Running total since the shift started. Red rules mark collisions, amber ticks mark near misses, so you can see what a hazard cost in throughput.</p>
+          <p class="note">Running total since shift start. Red rules mark collisions, amber ticks mark near misses.</p>
         </figcaption>
         <svg id="ch-delivered" role="img" aria-label="Tasks delivered over time, with collisions and near misses marked"></svg>
         <div class="ch-legend">
@@ -207,7 +298,7 @@
       <figure class="chart" id="fig-busy">
         <figcaption>
           <h2>Robots on a task</h2>
-          <p class="note">How much of the fleet is carrying work. The dashed line is every robot you have; the gap between them is idle capacity.</p>
+          <p class="note">Fleet utilisation over time. Dashed line is total fleet size.</p>
         </figcaption>
         <svg id="ch-busy" role="img" aria-label="Number of robots on a task over time, against fleet size"></svg>
         <details class="ch-data"><summary>Show the numbers</summary><div id="tb-busy"></div></details>
@@ -216,7 +307,7 @@
       <figure class="chart" id="fig-latency">
         <figcaption>
           <h2>Delivery time</h2>
-          <p class="note">Release to drop-off, for every task delivered so far. A long tail on the right means a few tasks waited much longer than the rest.</p>
+          <p class="note">Release to drop-off across delivered tasks.</p>
         </figcaption>
         <svg id="ch-latency" role="img" aria-label="Distribution of delivery times"></svg>
         <details class="ch-data"><summary>Show the numbers</summary><div id="tb-latency"></div></details>
@@ -225,7 +316,7 @@
       <figure class="chart" id="fig-robots">
         <figcaption>
           <h2>Delivered per robot</h2>
-          <p class="note">Who is pulling their weight. A short bar with a healthy heartbeat usually means that robot keeps losing the auction.</p>
+          <p class="note">Task balance across the fleet.</p>
         </figcaption>
         <svg id="ch-robots" role="img" aria-label="Tasks delivered by each robot"></svg>
         <details class="ch-data"><summary>Show the numbers</summary><div id="tb-robots"></div></details>
@@ -234,7 +325,7 @@
       <figure class="chart" id="fig-modes">
         <figcaption>
           <h2>What the robots are doing</h2>
-          <p class="note">Right now, not averaged over the shift.</p>
+          <p class="note">Live snapshot breakdown.</p>
         </figcaption>
         <svg id="ch-modes" role="img" aria-label="Count of robots in each mode right now"></svg>
       </figure>

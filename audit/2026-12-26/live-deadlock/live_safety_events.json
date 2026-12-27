@@ -1,0 +1,107 @@
+[
+  {
+    "event_id": "E00001",
+    "stamp": 134.452,
+    "level": "AVOIDED",
+    "robots": [
+      "AMR_9"
+    ],
+    "other": "AMR_13",
+    "x": 20.2,
+    "y": -0.81,
+    "rel_speed": 0.0,
+    "source": "risk",
+    "detail": "P=0.31 gap=0.20 m",
+    "acked": false
+  },
+  {
+    "event_id": "E00002",
+    "stamp": 183.352,
+    "level": "AVOIDED",
+    "robots": [
+      "AMR_11"
+    ],
+    "other": "AMR_19",
+    "x": 24.57,
+    "y": -8.81,
+    "rel_speed": 1.15,
+    "source": "risk",
+    "detail": "P=0.60 gap=0.72 m",
+    "acked": false
+  },
+  {
+    "event_id": "E00003",
+    "stamp": 275.652,
+    "level": "AVOIDED",
+    "robots": [
+      "AMR_7"
+    ],
+    "other": "AMR_18",
+    "x": 26.69,
+    "y": -8.77,
+    "rel_speed": 0.05,
+    "source": "risk",
+    "detail": "P=0.31 gap=0.22 m",
+    "acked": false
+  },
+  {
+    "event_id": "E00004",
+    "stamp": 275.752,
+    "level": "AVOIDED",
+    "robots": [
+      "AMR_20"
+    ],
+    "other": "AMR_12",
+    "x": 24.57,
+    "y": -4.53,
+    "rel_speed": 0.01,
+    "source": "risk",
+    "detail": "P=1.00 gap=0.11 m",
+    "acked": false
+  },
+  {
+    "event_id": "E00005",
+    "stamp": 281.052,
+    "level": "AVOIDED",
+    "robots": [
+      "AMR_20"
+    ],
+    "other": "AMR_12",
+    "x": 24.57,
+    "y": -4.53,
+    "rel_speed": 0.0,
+    "source": "risk",
+    "detail": "P=1.00 gap=0.08 m",
+    "acked": false
+  },
+  {
+    "event_id": "E00006",
+    "stamp": 331.352,
+    "level": "AVOIDED",
+    "robots": [
+      "AMR_5"
+    ],
+    "other": "AMR_6",
+    "x": 26.25,
+    "y": -3.23,
+    "rel_speed": 0.9,
+    "source": "risk",
+    "detail": "P=0.47 gap=1.21 m",
+    "acked": false
+  },
+  {
+    "event_id": "E00007",
+    "stamp": 434.852,
+    "level": "AVOIDED",
+    "robots": [
+      "AMR_1"
+    ],
+    "other": "AMR_5",
+    "x": -29.08,
+    "y": 6.29,
+    "rel_speed": 0.36,
+    "source": "risk",
+    "detail": "P=0.30 gap=0.40 m",
+    "acked": false
+  }
+]

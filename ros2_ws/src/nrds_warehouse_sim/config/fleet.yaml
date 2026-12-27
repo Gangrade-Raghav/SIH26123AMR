@@ -10,7 +10,7 @@ parking:
   REST_W2: {x: -30.93, y: -8.0, yaw: 0.0, approach: reverse}
   REST_W3: {x: -30.93, y: -11.0, yaw: 0.0, approach: reverse}
   REST_W4: {x: -30.93, y: -14.0, yaw: 0.0, approach: reverse}
-  REST_W5: {x: -30.93, y: -19.0, yaw: 0.0, approach: reverse}
+  REST_W5: {x: -30.25, y: -19.0, yaw: 0.0, approach: reverse}
   REST_W6: {x: -30.93, y: 0.0, yaw: 0.0, approach: reverse}
   REST_W7: {x: -30.93, y: 3.0, yaw: 0.0, approach: reverse}
   REST_W8: {x: -30.93, y: 4.8, yaw: 0.0, approach: reverse}

@@ -79,6 +79,7 @@ def precedence_key(stamp: float, priority: int, robot_id: str) -> tuple:
 class ClaimBook:
     robot_id: str
     priority: Callable[[], int] = lambda: 2
+    pibt_priority: Callable[[str], int] | None = None  # Phase G2: decentralized PIBT-TP hook
     peer_timeout: float = 3.0
     confirm: float = 0.3
     own: dict[Res, list[Claim]] = field(default_factory=lambda: defaultdict(list))
@@ -160,6 +161,11 @@ class ClaimBook:
                 return True
             if rid in self.my_blockers() and any(o in self.own or o in self.extra for o in p.occupied):
                 return False
+        if self.pibt_priority is not None:
+            my_eff = self.pibt_priority(self.robot_id)
+            their_eff = self.pibt_priority(rid)
+            if my_eff != their_eff:
+                return my_eff > their_eff
         return precedence_key(mine.stamp, self.priority(), self.robot_id) < \
             precedence_key(theirs.stamp, their_prio, rid)
 

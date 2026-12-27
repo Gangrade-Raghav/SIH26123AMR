@@ -369,6 +369,21 @@ def make_plan(group: list[Member], everyone: dict[str, Member], coordinator: str
             reason = f"{why}; single-file line cannot pass: {loser.rid} re-routes"
         else:
             bk, swept, infeasible = plan_backoffs(yielders, zone, everyone, static_hit, L, W, {prio.rid})
+            if infeasible and len(group) == 2 and kind in ("D2", "D3", "D6"):
+                # A preferred right-of-way rule is useless if its yielder is
+                # boxed in. Before rerouting from the same blocked first leg,
+                # try the opposite priority using the same swept-body checks.
+                # Keep this local alternative out of station/single-file cases.
+                candidate = next(m for m in group if m.rid != prio.rid)
+                if not candidate.in_station and not prio.in_station:
+                    alternate_zone = corridor(candidate, L, W)
+                    alternate, alternate_swept, failure = plan_backoffs(
+                        [prio], alternate_zone, everyone, static_hit, L, W, {candidate.rid})
+                    if not failure and alternate:
+                        reason = (f"{why}; preferred reverse infeasible ({infeasible}); "
+                                  f"{prio.rid} yields to {candidate.rid} using a feasible reverse")
+                        prio, zone = candidate, alternate_zone
+                        bk, swept, infeasible = alternate, alternate_swept, ""
             if infeasible:
                 # cannot make room physically: re-route the lowest-precedence cycle member instead
                 loser = _yielder(group, movable)

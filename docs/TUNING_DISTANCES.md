@@ -35,7 +35,9 @@ Robot: AMR-01, length **1.20 m**, width **0.78 m**, `v_cruise` **1.8 m/s**, `e_d
 | `side` | 0.06 m | `safety.py:49` | Lateral margin of the protective fields |
 
 Protective field = `0.6·base + reaction·v + v²/(2·e_decel)` → **1.33 m at 1.8 m/s**,
-4.8× further out than `hard_stop`. This is what actually prevents collisions at speed.
+4.8× further out than `hard_stop`. Both hard stop and protective field fire for any `|v| > 1e-4 m/s`,
+and when `not docking` any return with `gap <= base` (`0.08 m`) triggers a full brake instead of
+warning-field chatter. This is what actually prevents collisions at speed and during slow creep.
 
 ---
 

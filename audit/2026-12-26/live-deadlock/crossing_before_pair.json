@@ -1,0 +1,3145 @@
+{
+  "collisions": [],
+  "robots": {
+    "AMR_13": {
+      "displacement": 0.6503680939165264,
+      "pose": [
+        19.780368093916525,
+        -2.0,
+        0.0
+      ],
+      "mode": "to_drop",
+      "events": [
+        [
+          170.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          171.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          171.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          172.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          172.85,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          173.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          173.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          174.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          175.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          175.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          176.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          176.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          177.05,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          177.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          177.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          178.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          179.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          179.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          180.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          180.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          181.25,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          181.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          182.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          182.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          183.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          183.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          184.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          185.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          185.45,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          185.65,
+          "patience: waited 15 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          185.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          186.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          186.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          187.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          188.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          188.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          189.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          189.65,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          190.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          190.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          191.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          191.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          192.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          192.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          193.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          193.7,
+          "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          193.85,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          194.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          194.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          195.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          196.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          196.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          197.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          197.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          198.05,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          198.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          198.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          199.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          200.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          200.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          201.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          201.75,
+          "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          201.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          202.25,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          202.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          203.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          203.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          204.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          204.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          205.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          206.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          206.45,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          206.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          207.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          207.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          208.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          209.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          209.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          209.8,
+          "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          210.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          210.65,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          211.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          211.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          212.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          212.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          213.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          213.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          214.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          214.85,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          215.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          215.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          216.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          217.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          217.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          217.85,
+          "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          218.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          218.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          219.05,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          219.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          219.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          220.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          221.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          221.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          222.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          222.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          223.25,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          223.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          224.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          224.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          225.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          225.9,
+          "patience: waited 55 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          225.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          226.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          227.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          227.45,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          227.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          228.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          228.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          229.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          230.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          230.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          231.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          231.65,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          232.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          232.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          233.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          233.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          233.95,
+          "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          234.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          234.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          235.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          235.85,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          236.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          236.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          237.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          238.1,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          238.55,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          239.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          239.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          240.05,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          240.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          240.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          241.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          242.0,
+          "patience: waited 71 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          242.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          242.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          243.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          243.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          244.25,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          244.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          245.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          245.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          246.5,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          246.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          247.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          248.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          248.45,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          248.9,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          249.35,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          249.8,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          250.05,
+          "patience: waited 79 s for AMR_17; driving on bodies and lidar"
+        ],
+        [
+          250.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          251.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          251.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          251.8,
+          "no progress and nothing to wait for: planning the route again from here"
+        ],
+        [
+          252.2,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          252.65,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          253.15,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          253.6,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          253.85,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          254.3,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          254.75,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          255.25,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          255.7,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          255.95,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          256.4,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          257.0,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ],
+        [
+          257.65,
+          "predictive crossing brake: AMR_17 TTC=0.00 s"
+        ]
+      ]
+    },
+    "AMR_17": {
+      "displacement": 2.282377484384781,
+      "pose": [
+        20.199999814313347,
+        -3.6223774843847734,
+        -1.5707962909315916
+      ],
+      "mode": "to_drop",
+      "events": [
+        [
+          187.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          187.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          187.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          188.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          188.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          188.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          189.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          189.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          189.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          190.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          190.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          190.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          191.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          191.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          191.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          192.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          192.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          192.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          193.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          193.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          194.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          194.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          194.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          195.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          195.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          195.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          196.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          196.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          196.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          197.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          197.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          197.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          198.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          198.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          198.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          199.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          199.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          199.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          200.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          200.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          201.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          201.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          201.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          202.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          202.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          202.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          203.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          203.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          203.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          204.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          204.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          204.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          205.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          205.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          205.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          206.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          206.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          206.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          207.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          207.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          208.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          208.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          208.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          209.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          209.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          209.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          210.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          210.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          210.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          211.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          211.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          211.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          212.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          212.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          212.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          213.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          213.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          213.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          214.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          214.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          215.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          215.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          215.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          216.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          216.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          216.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          217.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          217.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          217.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          218.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          218.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          218.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          219.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          219.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          219.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          220.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          220.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          220.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          221.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          221.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          222.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          222.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          222.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          223.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          223.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          223.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          224.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          224.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          224.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          225.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          225.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          225.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          226.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          226.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          226.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          227.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          227.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          227.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          228.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          228.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          229.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          229.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          229.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          230.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          230.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          230.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          231.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          231.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          231.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          232.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          232.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          232.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          233.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          233.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          233.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          234.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          234.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          234.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          235.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          235.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          236.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          236.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          236.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          237.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          237.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          237.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          238.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          238.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          238.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          239.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          239.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          239.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          240.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          240.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          240.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          241.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          241.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          241.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          242.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          242.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          243.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          243.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          243.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          244.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          244.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          244.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          245.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          245.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          245.95,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          246.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          246.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          246.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          247.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          247.45,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          247.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          248.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          248.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          248.85,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          249.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          249.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          250.15,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          250.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          250.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          251.1,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          251.55,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          251.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          252.05,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          252.5,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          252.8,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          253.25,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          253.7,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          254.2,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          254.65,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          254.9,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          255.35,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          255.8,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          256.3,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          256.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          257.0,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ],
+        [
+          257.75,
+          "predictive crossing brake: AMR_13 TTC=0.00 s"
+        ]
+      ]
+    }
+  },
+  "rows": [
+    {
+      "t": 170.25,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": []
+        },
+        "AMR_17": {
+          "pose": [
+            20.2,
+            -1.34,
+            -1.571
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": []
+        }
+      }
+    },
+    {
+      "t": 175.25000000000114,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              171.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              171.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              172.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              172.85,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              173.3,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              173.75,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              174.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              175.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199993860806345,
+            -1.4382124994474996,
+            -1.5708008338463975
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              172.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              173.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              173.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              173.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              174.1,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              174.55,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              174.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              175.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 180.25000000000227,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              176.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              177.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              177.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              177.95,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              178.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              179.3,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              179.75,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              180.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199994525921312,
+            -1.545599999442334,
+            -1.5707853801372702
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              177.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              178.3,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              178.75,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              178.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              179.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              179.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              180.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              180.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 185.2500000000034,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              181.25,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              181.7,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              182.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              182.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              183.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              183.95,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              184.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              185.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199995744149362,
+            -1.6495874994351913,
+            -1.570784272629293
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              182.5,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              182.95,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              183.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              183.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              183.9,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              184.35,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              184.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              184.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 190.25000000000455,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              186.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              186.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              187.7,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              188.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              188.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              189.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              189.65,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              190.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199996997074333,
+            -1.7529749994276045,
+            -1.5707841786397556
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              187.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              188.1,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              188.55,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              188.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              189.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              189.5,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              189.95,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              190.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 195.25000000000568,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              192.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              192.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              193.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              193.7,
+              "patience: waited 23 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              193.85,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              194.3,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              194.75,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              195.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.19999835821049,
+            -1.8649624994193374,
+            -1.5707841696034788
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              192.75,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              192.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              193.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              193.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              194.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              194.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              194.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              195.1,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 200.25000000000682,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              196.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              196.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              197.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              197.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              198.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              198.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              198.95,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              199.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199999524053908,
+            -1.9674624994116003,
+            -1.570790316974868
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              197.9,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              198.35,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              198.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              198.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              199.3,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              199.75,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              199.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              200.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 205.25000000000796,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              201.75,
+              "patience: waited 31 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              201.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              202.25,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              202.7,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              203.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              203.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              204.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              204.95,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199999744986062,
+            -2.0723374994109927,
+            -1.570795905538348
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              202.55,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              202.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              203.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              203.5,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              203.95,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              204.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              204.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              204.9,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 210.2500000000091,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              206.9,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              207.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              207.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              208.7,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              209.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              209.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              209.8,
+              "patience: waited 39 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              210.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.19999976175269,
+            -2.178837499410996,
+            -1.5707962701564204
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              207.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              208.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              208.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              208.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              209.1,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              209.55,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              209.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              210.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 215.25000000001023,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              211.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              211.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              212.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              212.9,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              213.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              213.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              214.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              214.85,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.19999976635094,
+            -2.2862249994110013,
+            -1.5707962897541197
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              212.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              213.3,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              213.75,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              213.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              214.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              214.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              215.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              215.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 220.25000000001137,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              217.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              217.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              217.85,
+              "patience: waited 47 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              218.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              218.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              219.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              219.5,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              219.95,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199999770121178,
+            -2.3902124994110068,
+            -1.5707962908580668
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              217.5,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              217.95,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              218.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              218.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              218.9,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              219.35,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              219.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              219.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 225.2500000000125,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              221.3,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              221.75,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              222.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              222.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              223.25,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              223.7,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              224.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              224.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.19999977383153,
+            -2.4935999994110123,
+            -1.5707962909271156
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              222.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              223.1,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              223.55,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              223.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              224.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              224.5,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              224.95,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              225.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 230.25000000001364,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              226.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              227.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              227.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              227.9,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              228.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              228.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              229.7,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              230.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.19999977784792,
+            -2.6055874994110177,
+            -1.570796290931365
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              227.75,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              227.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              228.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              228.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              229.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              229.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              229.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              230.1,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 235.25000000001478,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              231.65,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              232.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              232.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              233.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              233.9,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              233.95,
+              "patience: waited 63 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              234.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              234.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199999781523953,
+            -2.708087499411024,
+            -1.5707962909315867
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              232.9,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              233.35,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              233.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              233.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              234.3,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              234.75,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              234.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              235.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 240.25000000001592,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              236.3,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              236.75,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              237.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              238.1,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              238.55,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              239.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              239.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              240.05,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199999785285097,
+            -2.8129624994110287,
+            -1.5707962909315993
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              237.55,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              237.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              238.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              238.5,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              238.95,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              239.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              239.45,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              239.9,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 245.25000000001705,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              242.0,
+              "patience: waited 71 s for AMR_17; driving on bodies and lidar"
+            ],
+            [
+              242.3,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              242.75,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              243.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              243.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              244.25,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              244.7,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              245.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199999789104528,
+            -2.919462499411035,
+            -1.5707962909315987
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              242.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              243.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              243.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              243.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              244.1,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              244.55,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              244.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              245.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 250.2500000000182,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.13,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [
+            "AMR_17"
+          ],
+          "events": [
+            [
+              246.95,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              247.4,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              248.0,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              248.45,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              248.9,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              249.35,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              249.8,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              250.05,
+              "patience: waited 79 s for AMR_17; driving on bodies and lidar"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.199999792955783,
+            -3.0268499994110405,
+            -1.5707962909315958
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              247.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              248.3,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              248.75,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              248.85,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              249.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              249.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              250.15,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              250.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "t": 255.25000000001933,
+      "robots": {
+        "AMR_13": {
+          "pose": [
+            19.18126250000001,
+            -2.0,
+            0.0
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              252.2,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              252.65,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              253.15,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              253.6,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              253.85,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              254.3,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              254.75,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ],
+            [
+              255.25,
+              "predictive crossing brake: AMR_17 TTC=0.00 s"
+            ]
+          ]
+        },
+        "AMR_17": {
+          "pose": [
+            20.19999979588849,
+            -3.108624999411045,
+            -1.5707962909315945
+          ],
+          "mode": "to_drop",
+          "wait": [],
+          "events": [
+            [
+              252.05,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              252.5,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              252.8,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              253.25,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              253.7,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              254.2,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              254.65,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ],
+            [
+              254.9,
+              "predictive crossing brake: AMR_13 TTC=0.00 s"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "scenario": "S2_blockages",
+ "seed": 3,
+ "robots": 20,
+ "duration": 600,
+ "wall_s": 1012.3,
+ "tasks_released": 60,
+ "tasks_completed": 15,
+ "throughput_per_hour": 90.0,
+ "latency_mean_s": 138.7,
+ "latency_p95_s": 254.4,
+ "assign_wait_mean_s": 19.9,
+ "utilisation_pct": 73.9,
+ "mission_engaged_pct": 73.9,
+ "mission_moving_pct": 19.1,
+ "collisions": 2,
+ "collisions_robot_robot": 0,
+ "near_misses": 0,
+ "avoided": 5,
+ "min_gap_m": 0.167,
+ "safety_brakes": 5,
+ "risk_brakes": 19,
+ "waits": 337,
+ "wait_time_s": 6131.4,
+ "distance_m": 2503.9,
+ "energy": 0.0,
+ "replans": 28219,
+ "reroutes": 221,
+ "bypasses": 4,
+ "deadlocks_resolved": 2,
+ "deadlock_recovery_attempts": 11,
+ "deadlocks_timed_out": 9,
+ "deadlocks_escalated": 2,
+ "deadlocks_in_flight": 0,
+ "standoffs": 0,
+ "standoff_yields": 0,
+ "plan_ms_p50": 8.16,
+ "plan_ms_p95": 62.05,
+ "tick_ms_p95": 10.09,
+ "messages_sent": 2386628,
+ "messages_dropped": 0,
+ "bytes_per_robot_s": 156328.9,
+ "safety_events": [
+  {
+   "event_id": "E00001",
+   "stamp": 60.05,
+   "level": "COLLISION",
+   "robots": [
+    "AMR_11"
+   ],
+   "other": "obs_1",
+   "x": -9.71,
+   "y": -2.0,
+   "rel_speed": 1.8,
+   "source": "overlap",
+   "detail": ""
+  },
+  {
+   "event_id": "E00002",
+   "stamp": 120.05,
+   "level": "COLLISION",
+   "robots": [
+    "AMR_13"
+   ],
+   "other": "obs_3",
+   "x": 12.84,
+   "y": -10.0,
+   "rel_speed": 1.8,
+   "source": "overlap",
+   "detail": ""
+  }
+ ]
+}

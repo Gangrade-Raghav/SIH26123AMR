@@ -1,0 +1,326 @@
+--- before/core/nrda_fleet/agent.py
++++ after/core/nrda_fleet/agent.py
+@@ -37,9 +37,9 @@
+ from .ownership import TaskAuthority
+ from .bus import AlertMsg, BidMsg, ClaimMsg, ControlMsg, RobotStateMsg, TaskEventMsg, TaskMsg
+ from .claims import ClaimBook, precedence_key
+-from .geom import OrientedBox, segment_hits_box, wrap
++from .geom import OrientedBox, boxes_overlap, segment_hits_box, wrap
+ from .health import FaultState
+-from .lane_graph import LaneGraph, heading_name
++from .lane_graph import HEADINGS, LaneGraph, heading_name
+ from .perception import StaticMap, clusters, drop_self, to_body
+ from .safety import SafetySupervisor, crossing_conflict_time
+ from .ids import id_key
+@@ -350,7 +350,11 @@
+             self._drp_on_plan(DRPPlan.from_json(msg.detail))
+             return
+         if msg.kind == "drp_done":
+-            self._drp_on_done(msg.target)
++            plan = self._drp_plans.get(msg.target)
++            if msg.detail == "timeout" and plan is not None:
++                self._drp_timeout(plan, self.t)
++            else:
++                self._drp_on_done(msg.target)
+             return
+         if msg.kind == "standoff_reverse":
+             l2b.on_plan(self, l2b.StandoffPlan.from_json(msg.detail), self.t)
+@@ -737,8 +741,29 @@
+     def _cost_fn(self):
+         extra = self.edge_extra if self.cfg.congestion_learning else {}
+         zones = self.zone_rules
++        obstacles = tuple(OrientedBox(x, y, length, width, 0.0)
++                          for x, y, length, width in self.known_obstacles.values())
++        turns = {}
+ 
+         def fn(e):
++            if obstacles and e.kind == "rotate":
++                key = (e.src, e.dst)
++                if key not in turns:
++                    p = self.g.points[e.src[0]]
++                    near = [b for b in obstacles if math.hypot(b.cx-p.x, b.cy-p.y)
++                            <= self.amr.rotation_radius + .08 + math.hypot(b.length, b.width)/2]
++                    start = HEADINGS[e.src[1]]
++                    angle = wrap(HEADINGS[e.dst[1]] - start)
++                    steps = max(1, math.ceil(abs(angle)/.1))
++                    # The 8 cm growth also bounds corner motion between these
++                    # angular samples. Straight blocked lanes remain available
++                    # to L2; an unsafe in-place turn has no such bypass option.
++                    turns[key] = any(boxes_overlap(
++                        OrientedBox(p.x, p.y, self.amr.length+.16, self.amr.width+.16,
++                                    start + angle*k/steps), b)
++                        for b in near for k in range(steps+1))
++                if turns[key]:
++                    return math.inf
+             c = extra.get((e.src[0], e.dst[0]), 0.0)
+             if zones and e.kind == "move":
+                 for zone, rule in zones.items():
+@@ -854,9 +879,13 @@
+         return (p.x - self.pose[0]) * math.cos(h) + (p.y - self.pose[1]) * math.sin(h) > 0.5 * self.amr.length
+ 
+     def _sync_static_blocks(self) -> None:
+-        for ep in [ep for ep, p in self._drp_plans.items() if p.expires <= self.t]:
++        # Retain expired metadata briefly so a timeout arriving just after
++        # expiry can still advance the shared rung. Its frozen zone expires
++        # on time; retaining the record does not extend motion authority.
++        for ep in [ep for ep, p in self._drp_plans.items() if p.expires + self.cfg.peer_timeout <= self.t]:
+             self._drp_plans.pop(ep, None)
+-        frozen = tuple(sorted(ep for ep, p in self._drp_plans.items() if self.rid not in p.members))
++        frozen = tuple(sorted(ep for ep, p in self._drp_plans.items()
++                              if p.expires > self.t and self.rid not in p.members))
+         sig = (tuple(sorted(self.known_obstacles.items())), frozen)
+         if sig == getattr(self, "_blocks_sig", None):
+             return
+@@ -1455,6 +1484,11 @@
+         # member pulled it into deadlock resolutions it was not part of (3 -> 26 incidents per 480 s)
+         driving = self.mode in MOVING and not (self.paused or self.estop) and bool(self.legs) \
+             and self.mode not in ("loading", "unloading")
++        if driving and self._crossing_brake_peer and abs(self.v) < 0.15:
++            # Safety can stop an otherwise fully-authorized route. Advertise
++            # that physical dependency too, or the wait graph sees only half
++            # of a mutual crossing brake and never opens a recovery incident.
++            self.waiting_for = sorted(set(self.waiting_for) | {self._crossing_brake_peer}, key=id_key)
+         stalled_me = self._drp_watch.update(t, self.pose[0], self.pose[1], driving)
+         if self._drp_mine is not None:
+             self._drp_supervise(t)
+@@ -1610,17 +1644,24 @@
+             return
+         if t - plan.t_plan < RUNG_S:
+             return
++        self.publish(AlertMsg(self.rid, t, "drp_done", plan.epoch, 0.0, 0.0, float(plan.rung), "timeout"))
++        self._drp_timeout(plan, t, announce=True)
++
++    def _drp_timeout(self, plan: DRPPlan, t: float, announce: bool = False) -> None:
++        """Apply the same failed-rung transition at the coordinator and its peers."""
+         key = frozenset(plan.members)
+         rung = plan.rung + 1
+-        self.publish(AlertMsg(self.rid, t, "drp_done", plan.epoch, 0.0, 0.0, float(plan.rung), "timeout"))
+         self._drp_on_done(plan.epoch, token=False)
+-        self._drp_mine = None
++        if self._drp_mine is not None and self._drp_mine.epoch == plan.epoch:
++            self._drp_mine = None
+         if rung > 3:
+             # rung 4: hand it to the operator (console alert), try again later
+-            self._log(f"DRP {plan.epoch}: escalated to the operator after {rung - 1} rungs")
+-            x, y = (prio.x, prio.y) if prio else self.pose[:2]
+-            self.publish(AlertMsg(self.rid, t, "drp_escalated", plan.priority, x, y, 4.0,
+-                                  f"{plan.kind} {', '.join(plan.members)}"))
++            if announce:
++                self._log(f"DRP {plan.epoch}: escalated to the operator after {rung - 1} rungs")
++                prio = self._drp_member(plan.priority)
++                x, y = (prio.x, prio.y) if prio else self.pose[:2]
++                self.publish(AlertMsg(self.rid, t, "drp_escalated", plan.priority, x, y, 4.0,
++                                      f"{plan.kind} {', '.join(plan.members)}"))
+             self._drp_cooldown[key] = t + 60.0
+             self._drp_rung.pop(key, None)
+             # Escalation used to leave no trace, so after the 60 s cooldown the rung read back as 1 and the
+@@ -1629,8 +1670,8 @@
+             # something has actually changed (a member moved, joined or left).
+             self._drp_escalated[key] = self._group_signature(plan.members)
+             return
+-        self._drp_rung[key] = rung
+-        self._drp_detect[key] = t - 1e3  # re-plan at once at the next rung
++        self._drp_rung[key] = max(self._drp_rung.get(key, 1), rung)
++        self._drp_detect[key] = t
+ 
+     def _drp_on_plan(self, plan: DRPPlan) -> None:
+         if plan.expires <= self.t:
+@@ -1639,6 +1680,12 @@
+             if set(old.members) & set(plan.members):  # a newer rung replaces the older plan of the same group
+                 self._drp_plans.pop(ep, None)
+         self._drp_plans[plan.epoch] = plan
++        # Give the coordinator one scheduling/gossip opportunity after expiry
++        # before a higher-ranked peer takes over. Reusing the old detection
++        # time let a peer restart rung 1 on the exact expiry tick.
++        key = frozenset(plan.members)
++        self._drp_detect[key] = plan.expires
++        self._drp_rung[key] = max(self._drp_rung.get(key, 1), plan.rung)
+         mv = plan.move_of(self.rid)
+         if mv is None:
+             return
+@@ -1686,6 +1733,9 @@
+             self._drp_hold_until = 0.0
+             self._drp_prio_rid = ""
+         if token:
++            key = frozenset(plan.members)
++            self._drp_rung.pop(key, None)
++            self._drp_detect.pop(key, None)
+             # anti-relapse: the priority robot keeps precedence on the zone for a while
+             until = self.t + TOKEN_S
+             for b in zone_boxes(plan):
+--- before/core/nrda_fleet/deadlock.py
++++ after/core/nrda_fleet/deadlock.py
+@@ -369,6 +369,21 @@
+             reason = f"{why}; single-file line cannot pass: {loser.rid} re-routes"
+         else:
+             bk, swept, infeasible = plan_backoffs(yielders, zone, everyone, static_hit, L, W, {prio.rid})
++            if infeasible and len(group) == 2 and kind in ("D2", "D3", "D6"):
++                # A preferred right-of-way rule is useless if its yielder is
++                # boxed in. Before rerouting from the same blocked first leg,
++                # try the opposite priority using the same swept-body checks.
++                # Keep this local alternative out of station/single-file cases.
++                candidate = next(m for m in group if m.rid != prio.rid)
++                if not candidate.in_station and not prio.in_station:
++                    alternate_zone = corridor(candidate, L, W)
++                    alternate, alternate_swept, failure = plan_backoffs(
++                        [prio], alternate_zone, everyone, static_hit, L, W, {candidate.rid})
++                    if not failure and alternate:
++                        reason = (f"{why}; preferred reverse infeasible ({infeasible}); "
++                                  f"{prio.rid} yields to {candidate.rid} using a feasible reverse")
++                        prio, zone = candidate, alternate_zone
++                        bk, swept, infeasible = alternate, alternate_swept, ""
+             if infeasible:
+                 # cannot make room physically: re-route the lowest-precedence cycle member instead
+                 loser = _yielder(group, movable)
+--- before/core/tests/test_wait_visibility.py
++++ after/core/tests/test_wait_visibility.py
+@@ -191,3 +191,22 @@
+     ag.mode = "parked"
+     ag._handle_waits(T0, plan)
+     assert ag.waiting_for == []
++
++
++def test_slow_crossing_brake_names_the_peer_for_deadlock_detection(world, dist):
++    ag = _agent(world, dist)
++    ag._go("P09", "to_pickup")
++    ag.v = .1
++    ag._crossing_brake_peer = "AMR_4"
++    ag._drp_tick(T0)
++    assert ag.waiting_for == ["AMR_4"]
++    assert ag.state_msg(T0).waiting_for == ["AMR_4"]
++
++
++def test_approaching_crossing_brake_does_not_advertise_a_stopped_wait(world, dist):
++    ag = _agent(world, dist)
++    ag._go("P09", "to_pickup")
++    ag.v = 1.
++    ag._crossing_brake_peer = "AMR_4"
++    ag._drp_tick(T0)
++    assert ag.waiting_for == []
+--- before/core/tests/test_deadlock.py
++++ after/core/tests/test_deadlock.py
+@@ -60,7 +60,7 @@
+ def test_infeasible_chain_falls_back_to_reroute():
+     prio = m("AMR_1", 0.0, 0.0, path=((3.0, 0.0),))
+     yielder = m("AMR_4", 1.8, 0.0, th=math.pi, lane="H2/B")
+-    wall_behind = lambda x, y, th: x > 2.0  # noqa: E731  (no room to back off)
++    wall_behind = lambda x, y, th: x > 2.0 or x < -0.1  # noqa: E731 (neither robot can reverse)
+     grp = [prio, yielder]
+     plan = make_plan(grp, {x.rid: x for x in grp}, "AMR_1", 1, 0.0, False, wall_behind, L, W)
+     assert plan.move_of("AMR_4").action == "reroute" or plan.move_of("AMR_1").action == "reroute"
+@@ -220,3 +220,27 @@
+     mv14 = plan.move_of("AMR_14")
+     assert mv14 is not None and mv14.action == "reroute"
+ 
++
++
++def test_captured_crossing_uses_feasible_reverse_when_preferred_yielder_is_boxed_in():
++    """Live 301 s: AMR_17 cannot reverse into the rack; AMR_11 has room behind it."""
++    from nrda_fleet.site import Site
++    from visison.geometry import OrientedBox, boxes_overlap
++    site = Site.load()
++    a = m("AMR_11", 4.55, -9.99, th=-.021, core=True,
++          path=((5.05, -10.), (6.2, -10.), (7.4, -10.)))
++    b = m("AMR_17", 6., -9.13, th=2.38, core=True, lane="",
++          path=((3.9, -8.8), (2.7, -8.8), (2.7, -10.)))
++    a.waiting_for, b.waiting_for = (b.rid,), (a.rid,)
++    plan = make_plan([a, b], {a.rid:a, b.rid:b}, a.rid, 1, 301., False,
++                     lambda x,y,th: bool(site.body_hits(x,y,th,.05)), L, W)
++    assert plan.priority == b.rid
++    move = plan.move_of(a.rid)
++    assert move.action == "backoff" and 0 < move.dist <= 3.
++    # Verify every reverse sample against the map and the final body against
++    # the other robot's intended passage, independently of plan acceptance.
++    for k in range(1, 101):
++        d = move.dist*k/100
++        assert not site.body_hits(a.x-d*math.cos(a.th),a.y-d*math.sin(a.th),a.th,.05)
++    after = OrientedBox(a.x-move.dist*math.cos(a.th),a.y-move.dist*math.sin(a.th),L,W,a.th)
++    assert not any(boxes_overlap(after, box) for box in corridor(b,L,W))
+--- before/core/tests/test_drp_rungs.py
++++ after/core/tests/test_drp_rungs.py
+@@ -167,3 +167,51 @@
+     plan.t_plan = a.t - CYCLE_SETTLE - 1.0
+     assert not a._cycle_broken(plan)
+ 
++
++def test_received_timeout_advances_rung_without_granting_success_tokens():
++    from nrda_fleet.bus import AlertMsg
++    a = _agent("AMR_2")
++    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
++    plan.zone = [(0., 0., 1.4, .98, 0.)]
++    a._drp_on_plan(plan)
++    a.t = plan.expires + .3
++    a._sync_static_blocks()
++    assert plan.epoch in a._drp_plans
++    a._on_alert(AlertMsg("AMR_1", a.t, "drp_done", plan.epoch, 0., 0., 1., "timeout"))
++    assert a._drp_rung[frozenset(plan.members)] == 2
++    assert not a.book.tokens
++    assert plan.epoch not in a._drp_plans
++
++
++def test_plan_expiry_does_not_inherit_an_old_takeover_timer():
++    a = _agent("AMR_2")
++    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
++    key = frozenset(plan.members)
++    a._drp_detect[key] = 0.
++    a._drp_on_plan(plan)
++    assert a._drp_detect[key] == plan.expires
++
++
++def test_received_final_timeout_remembers_escalation_on_every_replica():
++    from nrda_fleet.bus import AlertMsg
++    a = _agent("AMR_2")
++    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
++    plan.rung = 3
++    a._drp_on_plan(plan)
++    a._on_alert(AlertMsg("AMR_1", a.t, "drp_done", plan.epoch, 0., 0., 3., "timeout"))
++    key = frozenset(plan.members)
++    assert key in a._drp_escalated
++    assert a._drp_cooldown[key] > a.t
++    assert key not in a._drp_rung
++
++
++def test_success_clears_replicated_rung_for_a_future_incident():
++    from nrda_fleet.bus import AlertMsg
++    a = _agent("AMR_2")
++    plan = _plan(["AMR_1", "AMR_2"], "AMR_1")
++    plan.rung = 2
++    a._drp_on_plan(plan)
++    a._on_alert(AlertMsg("AMR_1", a.t, "drp_done", plan.epoch, 0., 0., 2., "resolved"))
++    key = frozenset(plan.members)
++    assert key not in a._drp_rung
++    assert key not in a._drp_detect
+--- before/core/tests/test_obstacle_turn_routing.py
++++ after/core/tests/test_obstacle_turn_routing.py
+@@ -0,0 +1,31 @@
++"""A newly observed pallet must invalidate unsafe turns in the global lane route."""
++import math
++from test_dead_chain import _agent
++
++
++def test_captured_pallet_routes_around_the_unsafe_turn():
++    a = _agent("AMR_15")
++    a.known_obstacles["pallet"] = (-12.279, -1.924, 1., 1.)
++    start = ("X_V06_H3:NE", "N")
++    goal = a.g.stations["P04"]
++    cost = a._cost_fn()
++    base = a.g.route(start, goal.root, goal.heading)
++    changed = a.g.route(start, goal.root, goal.heading, cost_fn=cost)
++    assert changed is not None and changed != base
++    assert math.isinf(a.g.route_cost(base, cost))
++    assert math.isfinite(a.g.route_cost(changed, cost))
++    # The alternate approach crosses the pallet's lane on a straight segment,
++    # where existing L2 bypass can act, rather than turning into its footprint.
++    assert ("X_V04_H3:SW", "E") in changed
++    assert ("X_V05_H3:SW", "E") in changed
++
++
++def test_a_cleared_obstacle_does_not_leave_a_stale_turn_ban():
++    a = _agent("AMR_15")
++    a.known_obstacles["pallet"] = (-12.279, -1.924, 1., 1.)
++    start = ("X_V06_H3:NE", "N")
++    goal = a.g.stations["P04"]
++    base = a.g.route(start, goal.root, goal.heading)
++    assert math.isinf(a.g.route_cost(base, a._cost_fn()))
++    a.known_obstacles.clear()
++    assert math.isfinite(a.g.route_cost(base, a._cost_fn()))

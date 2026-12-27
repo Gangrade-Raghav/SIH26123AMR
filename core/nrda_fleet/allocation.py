@@ -98,6 +98,7 @@ class Allocator:
         self.agent = LaneCBBAAgent(self.robot_id, self.dist, self.config)
         self.tasks: dict[str, dict] = {}  # open tasks (CBBA dicts)
         self.done: set[str] = set()
+        self.active: dict[str, tuple[str, dict | None, bool]] = {} # owner, order, picked
         self.locked: set[str] = set()
         self.eligible = True
         self._winner_since: dict[str, tuple[str, float]] = {}
@@ -114,15 +115,21 @@ class Allocator:
         if pickup not in g.stations or dropoff not in g.stations:
             return
         p, d = g.stations[pickup].station, g.stations[dropoff].station
-        self.tasks[task_id] = {"task_id": task_id, "pickup": (p.x, p.y), "dropoff": (d.x, d.y),
+        order = {"task_id": task_id, "pickup": (p.x, p.y), "dropoff": (d.x, d.y),
                                "priority": priority, "deadline": deadline or None,
                                "requested_robot": assign_to or "AUTO",
                                "pickup_station": pickup, "dropoff_station": dropoff}
+        if task_id in self.active:
+            owner, prior, picked = self.active[task_id]
+            self.active[task_id] = (owner, prior or order, picked)
+        else:
+            self.tasks[task_id] = order
         self.dirty = True
 
     def finish(self, task_id: str) -> None:
-        """A task was picked up or finished by someone: it leaves the auction."""
+        """Permanently retire a completed or cancelled task from the auction."""
         self.tasks.pop(task_id, None)
+        self.active.pop(task_id, None)
         self.done.add(task_id)
         self.locked.discard(task_id)
         st = self.agent.state
@@ -132,6 +139,31 @@ class Allocator:
         st.winning_robots.pop(task_id, None)
         st.timestamps.pop(task_id, None)
         self.dirty = True
+
+    def observe_active(self, task_id: str, owner: str, picked: bool = False) -> None:
+        """Remove from auction, but retain order and custody until terminal confirmation."""
+        if task_id in self.done:
+            return
+        prior = self.active.get(task_id)
+        if prior is not None:
+            if prior[0] == owner:
+                self.active[task_id] = (owner, prior[1], prior[2] or picked)
+            return
+        order = self.tasks.get(task_id)
+        self.finish(task_id)
+        self.done.discard(task_id)
+        self.active[task_id] = (owner, order, picked)
+
+    def release_active(self, task_id: str, owner: str) -> bool:
+        """Only the current owner may relinquish an unpicked task."""
+        prior = self.active.get(task_id)
+        if prior is None or prior[0] != owner or prior[2] or prior[1] is None:
+            return False
+        self.active.pop(task_id)
+        self.tasks[task_id] = prior[1]
+        self._winner_since.pop(task_id, None)
+        self.dirty = True
+        return True
 
     def cancel(self, task_id: str) -> None:
         self.finish(task_id)
@@ -168,9 +200,9 @@ class Allocator:
         if msg.robot_id == self.robot_id:
             return
         # tasks the peer knows are done must not come back
-        wb = {k: v for k, v in msg.winning_bids.items() if k not in self.done}
-        wr = {k: v for k, v in msg.winning_robots.items() if k not in self.done}
-        ts = {k: v for k, v in msg.timestamps.items() if k not in self.done}
+        wb = {k: v for k, v in msg.winning_bids.items() if k not in self.done and k not in self.active}
+        wr = {k: v for k, v in msg.winning_robots.items() if k not in self.done and k not in self.active}
+        ts = {k: v for k, v in msg.timestamps.items() if k not in self.done and k not in self.active}
         self.agent.resolve_conflicts(msg.robot_id, msg.iteration, wb, wr, ts, self.tasks, now, self.locked)
 
     def purge_peer(self, rid: str, now: float) -> list[str]:

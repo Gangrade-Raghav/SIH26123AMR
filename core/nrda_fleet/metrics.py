@@ -97,6 +97,7 @@ class FleetLedger:
         self.t = 0.0
         self.t0: float | None = None
         self.busy_time: dict[str, float] = defaultdict(float)
+        self.moving_time: dict[str, float] = defaultdict(float)
         self.charge_time: dict[str, float] = defaultdict(float)
         self._last_state_t: dict[str, float] = {}
         self.timeline: deque = deque(maxlen=720)  # (t, done, collisions, near, avoided, busy)
@@ -152,6 +153,8 @@ class FleetLedger:
                 dt = min(max(msg.stamp - last, 0.0), 1.0)
                 if msg.mode in BUSY:
                     self.busy_time[msg.robot_id] += dt
+                    if abs(msg.v) > 0.05 or abs(msg.w) > 0.05:
+                        self.moving_time[msg.robot_id] += dt
                 elif msg.mode == "charging":
                     self.charge_time[msg.robot_id] += dt
             self._last_state_t[msg.robot_id] = msg.stamp
@@ -224,7 +227,6 @@ class FleetLedger:
     def _on_drp(self, m: AlertMsg) -> None:
         if m.kind == "drp_plan":
             try:
-                import json
                 d = json.loads(m.detail)
                 ep, kind, rung, members = d["epoch"], d["kind"], d["rung"], d["members"]
             except Exception:  # noqa: BLE001
@@ -252,8 +254,12 @@ class FleetLedger:
                 self._log(m.stamp, f"deadlock {kind} resolved")
                 for inc in self.incidents:
                     if inc["kind"] == "deadlock" and inc["key"] == m.target and inc["status"] != "solved":
-                        self._solve(inc, m.stamp, f"{inc.get('priority') or 'the priority robot'} got through "
-                                                  f"(rung {inc.get('rung', 1)})")
+                        try:
+                            result = json.loads(m.detail)
+                            reason = result.get("reason", "coordinator reported resolution") if isinstance(result, dict) else "coordinator reported resolution"
+                        except (ValueError, TypeError):
+                            reason = "coordinator reported resolution"
+                        self._solve(inc, m.stamp, f"{reason} (rung {inc.get('rung', 1)})")
         elif m.kind == "drp_escalated":
             self.drp["escalated"] += 1
             for inc in self.incidents:
@@ -412,6 +418,8 @@ class FleetLedger:
             "assign_wait_mean_s": round(statistics.mean(waitq), 1) if waitq else None,
             "deadline_compliance_pct": round(100.0 * len(on_time) / len(with_deadline), 1) if with_deadline else None,
             "utilisation_pct": round(100.0 * sum(self.busy_time.values()) / (dur * n_rob), 1),
+            "mission_engaged_pct": round(100.0 * sum(self.busy_time.values()) / (dur * n_rob), 1),
+            "mission_moving_pct": round(100.0 * sum(self.moving_time.values()) / (dur * n_rob), 1),
             "charging_pct": round(100.0 * sum(self.charge_time.values()) / (dur * n_rob), 1),
             "collisions": self.safety_counts["COLLISION"],
             "collisions_robot_robot": self.collision_kind["robot-robot"],

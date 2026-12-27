@@ -5,13 +5,14 @@ to release a resource, so a cycle in this graph is a circular wait: the
 classical necessary condition for deadlock in a resource-allocation system.
 
 :meth:`WaitForGraph.find_cycles` enumerates the *elementary cycles* by
-depth-first search, recording one on each back edge into the current stack and
-canonicalising it by rotating the lowest-numbered member to the front. Every
+depth-first search rooted at each cycle's lexicographically smallest member,
+with reachability pruning and no globally visited shortcut. Every
 robot therefore derives the same cycle set from the same gossiped edges, with
 no negotiation. Note this is cycle enumeration, not a strongly-connected-
 component decomposition: a clique of five mutually waiting robots yields every
-elementary cycle among them, not one component of five, and
-``agent._check_deadlock`` depends on that per-cycle behaviour.
+elementary cycle among them, not one component of five. Online agent control
+uses bounded :meth:`WaitForGraph.cycle_witnesses` instead, because exhaustive
+enumeration can grow exponentially on dense fleet graphs.
 
     Holt, "Some Deadlock Properties of Computer Systems", ACM Computing
     Surveys 4(3):179-196, 1972 (the wait-for graph and circular wait).
@@ -24,6 +25,7 @@ classification and recovery are :mod:`nrda_fleet.deadlock` (the DRP).
 """
 
 import time
+from collections import deque
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 Position = Tuple[int, int]
@@ -102,40 +104,55 @@ class WaitForGraph:
 
         Returns cycles in canonical order (minimum element first) without duplicates.
         """
-        visited: Set[str] = set()
-        in_stack: Set[str] = set()
-        stack: List[str] = []
-        cycles: List[List[str]] = []
-        seen_canonical: Set[Tuple[str, ...]] = set()
-
-        def dfs(u: str) -> None:
-            visited.add(u)
-            in_stack.add(u)
-            stack.append(u)
-
-            for v in self._adj.get(u, {}).keys():
-                if v not in visited:
-                    dfs(v)
-                elif v in in_stack:
-                    # Cycle detected: extract subpath from v to end of stack
-                    idx = stack.index(v)
-                    cycle = stack[idx:]
-                    # Canonical rotation: shift smallest robot_id to index 0
-                    min_idx = cycle.index(min(cycle))
-                    canonical = tuple(cycle[min_idx:] + cycle[:min_idx])
-                    if canonical not in seen_canonical and len(canonical) >= 2:
-                        seen_canonical.add(canonical)
-                        cycles.append(list(canonical))
-
-            stack.pop()
-            in_stack.remove(u)
-
-        all_nodes = set(self._adj.keys())
-        for targets in self._adj.values():
-            all_nodes.update(targets.keys())
-
-        for node in sorted(all_nodes):
-            if node not in visited:
-                dfs(node)
-
+        nodes = sorted(set(self._adj) | {v for targets in self._adj.values() for v in targets})
+        cycles = []
+        for root in nodes:
+            # Only traverse nodes that can return to root without visiting a
+            # lexicographically smaller vertex. Each cycle has one such root.
+            reachable = {root}
+            frontier = [root]
+            while frontier:
+                v = frontier.pop()
+                for u in nodes:
+                    if u >= root and u not in reachable and v in self._adj.get(u, {}):
+                        reachable.add(u)
+                        frontier.append(u)
+            path = [root]
+            active = {root}
+            def dfs(u):
+                for v in sorted(self._adj.get(u, {})):
+                    if v == root and len(path) >= 2:
+                        cycles.append(path.copy())
+                    elif v in reachable and v not in active:
+                        active.add(v)
+                        path.append(v)
+                        dfs(v)
+                        path.pop()
+                        active.remove(v)
+            dfs(root)
         return cycles
+
+
+    def cycle_witnesses(self, through: str | None = None) -> List[List[str]]:
+        """Polynomial cycle witnesses for online control, one per cyclic edge.
+
+        Unlike exhaustive enumeration, this remains bounded on dense graphs.
+        A cycle through any selected root is detected if one exists.
+        """
+        roots = [through] if through is not None else sorted(self._adj)
+        found = set()
+        for root in roots:
+            for first in sorted(self._adj.get(root, {})):
+                queue = deque([(first, [root, first])])
+                seen = {root, first}
+                while queue:
+                    u, path = queue.popleft()
+                    if root in self._adj.get(u, {}):
+                        k = path.index(min(path))
+                        found.add(tuple(path[k:] + path[:k]))
+                        break
+                    for v in sorted(self._adj.get(u, {})):
+                        if v not in seen:
+                            seen.add(v)
+                            queue.append((v, path + [v]))
+        return [list(c) for c in sorted(found)]

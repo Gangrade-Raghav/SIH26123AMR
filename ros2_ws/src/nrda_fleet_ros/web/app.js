@@ -26,6 +26,8 @@ const state = {
   site: null, snap: null, selected: null, placing: false, showPaths: true, showLabels: true,
   lvl: "", inc: "", lastCollisions: null, seenEvents: new Set(), view: null, sigs: {}, lastMsg: 0, poller: null,
   hb: {}, hbSort: "id", tick: 0,
+  follow: false, focusRobots: null, focusLabel: "", releaseCount: 10, hbUserToggled: false,
+  railCollapsed: false, viewAnim: null,
 };
 
 /* ------------------------------------------------------------------ heartbeat
@@ -165,7 +167,89 @@ function buildMap(site) {
   const box = h("i"); box.style.background = "#B98A4E"; lg.append(h("span", {}, box, "box on the floor"));
 }
 function setView(v) { state.view = v; map.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`); }
-function fitView() { const [x0, y0, x1, y1] = state.site.bounds; setView({ x: x0, y: -y1, w: x1 - x0, h: y1 - y0 }); }
+function cancelViewAnim() { if (state.viewAnim) { cancelAnimationFrame(state.viewAnim); state.viewAnim = null; } }
+function animateView(target, duration = 360) {
+  cancelViewAnim();
+  const start = state.view;
+  if (!start || duration <= 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setView(target); return;
+  }
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / duration);
+    const e = 1 - Math.pow(1 - p, 3);
+    setView({
+      x: start.x + (target.x - start.x) * e,
+      y: start.y + (target.y - start.y) * e,
+      w: start.w + (target.w - start.w) * e,
+      h: start.h + (target.h - start.h) * e,
+    });
+    if (p < 1) state.viewAnim = requestAnimationFrame(step);
+    else state.viewAnim = null;
+  };
+  state.viewAnim = requestAnimationFrame(step);
+}
+function zoomBy(factor) {
+  const v = state.view; if (!v) return;
+  cancelViewAnim();
+  const cx = v.x + v.w / 2, cy = v.y + v.h / 2;
+  const w = Math.min(Math.max(v.w * factor, 6), 120), hh = v.h * (w / v.w);
+  animateView({ x: cx - w / 2, y: cy - hh / 2, w, h: hh }, 180);
+}
+function fitView() {
+  cancelViewAnim();
+  const [x0, y0, x1, y1] = state.site.bounds;
+  animateView({ x: x0, y: -y1, w: x1 - x0, h: y1 - y0 }, 260);
+}
+function setFocus(robotIds, label = "") {
+  const list = (robotIds || []).filter(Boolean);
+  if (!list.length) {
+    state.focusRobots = null; state.focusLabel = "";
+    $("map-focus-pill").hidden = true;
+    applyFocusClasses();
+    return;
+  }
+  state.focusRobots = new Set(list);
+  state.focusLabel = label || `Focused: ${robotsText(list)}`;
+  $("map-focus-label").textContent = state.focusLabel;
+  $("map-focus-pill").hidden = false;
+  applyFocusClasses();
+}
+function clearFocus() { if (state.focusRobots) setFocus(null); }
+function applyFocusClasses() {
+  const f = state.focusRobots;
+  for (const g of layers.robots.querySelectorAll(".m-robot")) {
+    const id = g.dataset.id;
+    g.classList.toggle("focused", !!f && f.has(id));
+    g.classList.toggle("dim", !!f && !f.has(id));
+  }
+  for (const el of layers.labels.querySelectorAll(".m-lbl")) {
+    el.classList.toggle("dim", !!f && !f.has(el.dataset.for));
+  }
+  for (const el of layers.paths.querySelectorAll(".m-path, .m-wait")) {
+    el.classList.toggle("dim", !!f && !f.has(el.dataset.for));
+  }
+}
+function focusOnRobots(robotIds, fallbackX, fallbackY, label = "") {
+  setFocus(robotIds, label);
+  const byId = Object.fromEntries((state.snap?.robots || []).map((r) => [r.id, r]));
+  const pts = (robotIds || []).map((id) => byId[id]).filter(Boolean);
+  if (!pts.length) {
+    if (fallbackX !== undefined && fallbackY !== undefined) zoomTo(fallbackX, fallbackY, 18);
+    return;
+  }
+  if (pts.length === 1) { zoomTo(pts[0].x, pts[0].y, 16); return; }
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const aspect = state.view ? state.view.h / state.view.w : (map.clientHeight || 1) / (map.clientWidth || 1);
+  const spanX = Math.max(maxX - minX + 10, 14);
+  const spanY = Math.max(maxY - minY + 10, 10);
+  const w = Math.min(Math.max(spanX, spanY / Math.max(aspect, 0.25)), 90);
+  const hh = w * aspect;
+  animateView({ x: cx - w / 2, y: -cy - hh / 2, w, h: hh }, 380);
+}
 function toWorld(evt) {
   const pt = map.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
   const p = pt.matrixTransform(map.getScreenCTM().inverse()); return { x: p.x, y: -p.y };
@@ -174,6 +258,7 @@ function toWorld(evt) {
   let drag = null, moved = false;
   map.addEventListener("wheel", (e) => {
     e.preventDefault();
+    cancelViewAnim();
     const v = state.view; if (!v) return;
     const k = e.deltaY > 0 ? 1.15 : 1 / 1.15;
     const pt = map.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
@@ -183,6 +268,7 @@ function toWorld(evt) {
   }, { passive: false });
   map.addEventListener("pointerdown", (e) => {
     if (state.placing || !state.view) return;
+    cancelViewAnim();
     drag = { x: e.clientX, y: e.clientY, v: { ...state.view } }; moved = false;
   });
   map.addEventListener("pointermove", (e) => {
@@ -214,7 +300,10 @@ function toWorld(evt) {
       }
       try { await api(`/api/obstacles/${obs.dataset.name}/remove`, {}); toast(`Pallet ${obs.dataset.name} removed.`); }
       catch (err) { toast(`Pallet not removed: ${err.message}`); }
+      return;
     }
+    // clicking empty map area clears incident focus highlight
+    clearFocus();
   });
 })();
 function setPlacing(on) {
@@ -235,6 +324,9 @@ function drawRobots(snap) {
       svg("circle", { r: 1.0, class: "ring" }, g);
       svg("rect", { x: -0.6, y: -0.39, width: 1.2, height: 0.78, rx: 0.1, class: "body" }, g);
       svg("polygon", { points: "0.56,0 0.28,0.2 0.28,-0.2", class: "nose" }, g);
+      const sb = svg("g", { class: "status-badge", transform: "translate(0.55 -0.38)" }, g);
+      svg("circle", { r: 0.23, class: "sb-ring" }, sb);
+      svg("circle", { r: 0.2, class: "sb-dot" }, sb);
       svg("title", {}, g);
       svg("text", { "text-anchor": "middle", class: "m-lbl", "data-for": r.id }, T);
       svg("polyline", { class: "m-path", "data-for": r.id }, P);
@@ -244,7 +336,16 @@ function drawRobots(snap) {
     g.querySelector(".body").setAttribute("fill", r.stale ? "#5B6570" : modeColour(r.mode));
     g.classList.toggle("selected", state.selected === r.id);
     g.classList.toggle("flag", problems(r).some((p) => p[1] === 2));
-    g.querySelector("title").textContent = `${r.id}: ${modeText(r.mode)}, battery ${pct(r.battery)}`;
+    const isAlert = r.stale || r.mode === "estop" || r.mode === "fault" || (r.safety && r.safety.COLLISION > 0);
+    const isPaused = !isAlert && r.mode === "paused";
+    const isWaiting = !isAlert && !isPaused && (r.waiting_for || []).length > 0;
+    const isBypass = !isAlert && !isPaused && !isWaiting && !!r.bypass;
+    g.classList.toggle("st-alert", isAlert);
+    g.classList.toggle("st-paused", isPaused);
+    g.classList.toggle("st-waiting", isWaiting);
+    g.classList.toggle("st-bypass", isBypass);
+    const stText = isAlert ? " · alert" : isPaused ? " · paused" : isWaiting ? ` · waiting for ${r.waiting_for[0]}` : isBypass ? " · bypassing" : "";
+    g.querySelector("title").textContent = `${r.id}: ${modeText(r.mode)}, battery ${pct(r.battery)}${stText}`;
     const t = T.querySelector(`text[data-for="${r.id}"]`);
     t.setAttribute("x", r.x); t.setAttribute("y", -(r.y + 0.8)); t.setAttribute("transform", "scale(1,-1)");
     t.textContent = r.id.replace("AMR_", "");
@@ -258,6 +359,15 @@ function drawRobots(snap) {
     const b = (r.waiting_for || []).length ? byId[r.waiting_for[0]] : null;
     if (b) { w.setAttribute("x1", r.x); w.setAttribute("y1", r.y); w.setAttribute("x2", b.x); w.setAttribute("y2", b.y); w.style.display = ""; }
     else w.style.display = "none";
+  }
+  applyFocusClasses();
+  if (state.follow && state.selected && !state.viewAnim) {
+    const sel = byId[state.selected];
+    if (sel && state.view) {
+      const tx = sel.x - state.view.w / 2, ty = -sel.y - state.view.h / 2;
+      const dx = tx - state.view.x, dy = ty - state.view.y;
+      if (Math.hypot(dx, dy) > 0.08) setView({ ...state.view, x: state.view.x + dx * 0.22, y: state.view.y + dy * 0.22 });
+    }
   }
   if (changed("obstacles", snap.obstacles)) {
     const O = layers.obstacles; O.innerHTML = "";
@@ -397,7 +507,25 @@ function tick(status) {
   }
   return h("span", { class: `tick ${status}`, "aria-label": status === "needs_you" ? "needs you" : "not solved yet" }, status === "needs_you" ? "!" : "");
 }
-function zoomTo(x, y, w = 18) { if (!state.view) return; const hh = w * (state.view.h / state.view.w); setView({ x: x - w / 2, y: -y - hh / 2, w, h: hh }); }
+function zoomTo(x, y, w = 18) {
+  if (!state.view) return;
+  const hh = w * (state.view.h / state.view.w);
+  animateView({ x: x - w / 2, y: -y - hh / 2, w, h: hh }, 320);
+}
+function incidentTargetRobot(i) {
+  if (i.blocker) return i.blocker;
+  const byId = Object.fromEntries((state.snap?.robots || []).map((r) => [r.id, r]));
+  if (i.priority && byId[i.priority] && (byId[i.priority].waiting_for || []).length) {
+    return byId[i.priority].waiting_for[0];
+  }
+  return i.priority || (i.robots && i.robots[0]) || "";
+}
+function incidentRungLabel(i) {
+  if (i.status === "solved") return "solved";
+  if (i.status === "needs_you") return "needs you";
+  if (i.kind === "deadlock") return i.rung ? `rung ${i.rung}` : "auto-recovering";
+  return "backing off";
+}
 function incidentEnd(i) {
   const took = i.t_solved !== null && i.t_solved !== undefined ? Math.max(0, i.t_solved - i.t) : null;
   return i.status === "solved" ? (took > 0.5 ? `Solved in ${num(took, 0)} s: ${i.how}` : `Solved: ${i.how}`)
@@ -405,11 +533,24 @@ function incidentEnd(i) {
       : i.kind === "deadlock" ? `Being solved${i.rung ? `, try ${i.rung} of 3` : ""}${i.priority ? `: ${i.priority.replace("_", " ")} goes first` : ""}`
         : "Robots paused, backing away";
 }
-function incidentItem(i) {
+function incidentItem(i, withActions = false) {
   const name = i.kind === "deadlock" ? `Deadlock${i.type ? " " + i.type : ""}` : KIND[i.kind];
-  return h("li", { class: `inc ${i.status} ${i.kind}`, "data-x": i.x, "data-y": i.y, tabindex: 0, title: "Show on the map" }, tick(i.status),
-    h("span", { class: "inc-body" }, h("b", {}, name), ` ${robotsText(i.robots)}${i.other ? " and " + i.other : ""}`,
-      h("span", { class: "why" }, incidentEnd(i))),
+  const rids = (i.robots || []).join(",");
+  const target = withActions && i.status !== "solved" ? incidentTargetRobot(i) : "";
+  const shortTarget = target ? target.replace("AMR_", "") : "";
+  const rungBadge = h("span", { class: `inc-rung ${i.status}` }, incidentRungLabel(i));
+  const actions = withActions && i.status !== "solved"
+    ? h("div", { class: "inc-actions" },
+      h("button", { type: "button", class: "btn xs", "data-inc-act": "focus", title: "Zoom to involved robots" }, "Focus"),
+      target ? h("button", { type: "button", class: "btn xs danger", "data-inc-act": "pause", "data-robot": target, title: `Pause ${target}` }, `Pause ${shortTarget}`) : "",
+      target ? h("button", { type: "button", class: "btn xs", "data-inc-act": "resume", "data-robot": target, title: `Resume ${target}` }, `Resume ${shortTarget}`) : "")
+    : "";
+  return h("li", { class: `inc ${i.status} ${i.kind}`, "data-x": i.x, "data-y": i.y, "data-robots": rids, tabindex: 0, title: "Focus on the map" }, tick(i.status),
+    h("span", { class: "inc-body" },
+      h("span", { class: "inc-head" }, h("b", {}, name), rungBadge),
+      ` ${robotsText(i.robots)}${i.other ? " and " + i.other : ""}`,
+      h("span", { class: "why" }, incidentEnd(i)),
+      actions),
     h("time", {}, fmtTime(i.t)));
 }
 
@@ -419,7 +560,7 @@ function renderNeeds(snap) {
   const risk = snap.risk || [];
   const open = (snap.incidents || []).filter((i) => i.status !== "solved").slice().reverse();
   if (!changed("needs", [risk.map((r) => [r.kind, r.robots, Math.round(r.p * 100), r.why]),
-    open.map((i) => [i.id, i.status, i.rung])])) return;
+    open.map((i) => [i.id, i.status, i.rung, i.priority, i.blocker])])) return;
 
   const n = risk.length + open.length;
   const c = $("needs-count");
@@ -434,12 +575,12 @@ function renderNeeds(snap) {
   for (const r of risk) {
     const p = Math.round(r.p * 100);
     const bar = h("span", { class: "meter" }); const fill = h("i"); fill.style.width = `${p}%`; bar.append(fill);
-    ol.append(h("li", { class: `risk ${r.kind}${r.p >= 0.7 ? " high" : r.p >= 0.3 ? " mid" : ""}`, "data-x": r.x, "data-y": r.y, tabindex: 0, title: "Show on the map" },
+    ol.append(h("li", { class: `risk ${r.kind}${r.p >= 0.7 ? " high" : r.p >= 0.3 ? " mid" : ""}`, "data-x": r.x, "data-y": r.y, "data-robots": (r.robots || []).join(","), tabindex: 0, title: "Focus on the map" },
       h("span", { class: "risk-p" }, `${p}%`),
       h("span", { class: "risk-body" }, h("b", {}, KIND[r.kind]), ` ${robotsText(r.robots)}`, h("span", { class: "why" }, r.why)), bar));
   }
   const ul = $("open-list"); ul.innerHTML = "";
-  for (const i of open) ul.append(incidentItem(i));
+  for (const i of open) ul.append(incidentItem(i, true));
 }
 
 /* the full incident history lives on the Safety tab: it is a log, not a decision */
@@ -448,15 +589,49 @@ function renderIncidentLog(snap) {
   if (!changed("incs", [incs.map((i) => [i.id, i.status, i.rung, i.robots.length]), state.inc])) return;
   const ol = $("incident-list"); ol.innerHTML = "";
   if (!incs.length) ol.append(h("li", { class: "empty" }, state.inc === "open" ? "Nothing is waiting to be solved." : "No deadlocks or collisions yet. Each one is listed here with how it ended."));
-  for (const i of incs) ol.append(incidentItem(i));
+  for (const i of incs) ol.append(incidentItem(i, false));
+}
+async function handleIncidentAction(btn, li) {
+  const act = btn.dataset.incAct;
+  if (act === "focus") {
+    const robots = (li.dataset.robots || "").split(",").filter(Boolean);
+    focusOnRobots(robots, +li.dataset.x, +li.dataset.y, robots.length ? `Focused: ${robotsText(robots)}` : "Incident location");
+    return;
+  }
+  const rid = btn.dataset.robot;
+  if (!rid) return;
+  btn.disabled = true;
+  try {
+    await api(`/api/robots/${rid}/mode`, { mode: act });
+    toast(`${rid}: ${act} sent.`);
+  } catch (err) {
+    toast(`${rid}: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+  }
 }
 for (const id of ["risk-list", "open-list", "incident-list"]) {
-  $(id).addEventListener("click", (e) => { const li = e.target.closest("li[data-x]"); if (li) zoomTo(+li.dataset.x, +li.dataset.y); });
-  $(id).addEventListener("keydown", (e) => { const li = e.target.closest("li[data-x]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); zoomTo(+li.dataset.x, +li.dataset.y); } });
+  $(id).addEventListener("click", (e) => {
+    const actBtn = e.target.closest("button[data-inc-act]");
+    const li = e.target.closest("li[data-x]");
+    if (actBtn && li) { e.stopPropagation(); handleIncidentAction(actBtn, li); return; }
+    if (!li) return;
+    const robots = (li.dataset.robots || "").split(",").filter(Boolean);
+    focusOnRobots(robots, +li.dataset.x, +li.dataset.y, robots.length ? `Focused: ${robotsText(robots)}` : "Incident location");
+  });
+  $(id).addEventListener("keydown", (e) => {
+    if (e.target.closest("button")) return;
+    const li = e.target.closest("li[data-x]");
+    if (li && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      const robots = (li.dataset.robots || "").split(",").filter(Boolean);
+      focusOnRobots(robots, +li.dataset.x, +li.dataset.y, robots.length ? `Focused: ${robotsText(robots)}` : "Incident location");
+    }
+  });
 }
 $("band-say").addEventListener("click", () => {
   const top = (state.snap?.risk || [])[0] || (state.snap?.incidents || []).filter((i) => i.status !== "solved").pop();
-  if (top) zoomTo(top.x, top.y);
+  if (top) focusOnRobots(top.robots || [], top.x, top.y, (top.robots || []).length ? `Focused: ${robotsText(top.robots)}` : "Highest risk");
 });
 
 /* ------------------------------------------------------- robots tab: heartbeat
@@ -476,6 +651,14 @@ function renderHeartbeat(snap) {
   const late = rows.filter((o) => o.lvl === "late").length;
   const silent = rows.filter((o) => o.lvl === "silent").length;
   const slowest = rows.reduce((m, o) => (o.ms > m.ms ? o : m), { ms: -1, r: { id: "" } });
+  const pill = $("hb-pill");
+  if (!rows.length) { pill.textContent = "waiting"; pill.className = "hb-pill"; }
+  else if (silent) { pill.textContent = `${silent} silent`; pill.className = "hb-pill bad"; }
+  else if (late) { pill.textContent = `${late} late`; pill.className = "hb-pill warn"; }
+  else { pill.textContent = `${live}/${rows.length} live`; pill.className = "hb-pill"; }
+  if (!state.hbUserToggled) {
+    $("hb-details").open = silent > 0 || late > 0;
+  }
   const sum = $("hb-summary"); sum.innerHTML = "";
   if (!rows.length) sum.textContent = "Waiting for the first reports.";
   else {
@@ -1075,6 +1258,27 @@ async function main() {
     const t = dark ? "light" : "dark"; applyTheme(t); store("nrda.theme", t);
   });
   $("btn-fit").addEventListener("click", fitView);
+  $("btn-zoom-in").addEventListener("click", () => zoomBy(1 / 1.3));
+  $("btn-zoom-out").addEventListener("click", () => zoomBy(1.3));
+  $("btn-follow").addEventListener("click", (e) => {
+    state.follow = !state.follow;
+    e.currentTarget.setAttribute("aria-pressed", state.follow);
+    if (state.follow && !state.selected) toast("Select a robot on the map or list to follow it.");
+  });
+  $("btn-focus-clear").addEventListener("click", clearFocus);
+  const railToggle = $("btn-rail-toggle");
+  const layoutEl = document.querySelector(".layout");
+  const applyRailCollapsed = (collapsed) => {
+    state.railCollapsed = collapsed;
+    layoutEl.classList.toggle("rail-collapsed", collapsed);
+    railToggle.setAttribute("aria-pressed", collapsed);
+    railToggle.title = collapsed ? "Show side rail" : "Collapse side rail for full-bleed map view";
+    store("nrda.railCollapsed", collapsed ? "1" : "0");
+    setTimeout(() => refresh(), 200);
+  };
+  applyRailCollapsed(store("nrda.railCollapsed") === "1");
+  railToggle.addEventListener("click", () => applyRailCollapsed(!state.railCollapsed));
+  $("hb-details").addEventListener("toggle", () => { state.hbUserToggled = true; });
   $("btn-pallet").addEventListener("click", () => setPlacing(!state.placing));
   $("btn-legend").addEventListener("click", (e) => {       // the key is on demand, so it stops covering the floor
     const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
@@ -1095,11 +1299,20 @@ async function main() {
   $("btn-labels").addEventListener("click", (e) => { state.showLabels = !state.showLabels; e.currentTarget.setAttribute("aria-pressed", state.showLabels); refresh(); });
 
   const rel = $("btn-random");
+  const relTitle = $("release-title");
+  for (const rc of document.querySelectorAll(".rc-btn")) {
+    rc.addEventListener("click", () => {
+      state.releaseCount = +rc.dataset.count || 10;
+      relTitle.textContent = `Release ${state.releaseCount} random tasks`;
+      for (const b of document.querySelectorAll(".rc-btn")) b.setAttribute("aria-pressed", b === rc);
+    });
+  }
   rel.addEventListener("click", async () => {
     if (rel.classList.contains("busy")) return;
     rel.classList.add("busy");
     try {
-      const r = await api("/api/tasks", { random: 10 });
+      const n = state.releaseCount || 10;
+      const r = await api("/api/tasks", { random: n });
       toast(`Released ${r.created.length} tasks (${r.created[0]} to ${r.created[r.created.length - 1]}). The robots are bidding for them.`);
     } catch (e) { toast(`Tasks not released: ${e.message}`); }
     finally { rel.classList.remove("busy"); }
@@ -1132,7 +1345,13 @@ async function main() {
       msg.textContent = `Released ${r.created.join(", ")}${body.assign_to ? ` to ${body.assign_to}` : " to the fleet auction"}.`;
     } catch (err) { msg.className = "form-msg err"; msg.textContent = `Not released: ${err.message}`; }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { setPlacing(false); if (state.selected) { state.selected = null; refresh(); } } });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      setPlacing(false);
+      clearFocus();
+      if (state.selected) { state.selected = null; refresh(); }
+    }
+  });
   connect();
 }
 main().catch((e) => { setLink("Console error", "bad"); console.error(e); toast(`The console failed to start: ${e.message}`, true); });
