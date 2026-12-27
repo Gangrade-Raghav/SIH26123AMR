@@ -860,6 +860,8 @@ class EdgeAgent:
         return [Leg("move", p.x, p.y, tag=node[0])], node
 
     def _go(self, station: str, mode: str) -> bool:
+        prev_goal = self.goal
+        prev_pose = self.pose[:2] if self.pose is not None else None
         node = self.g.stations[station]
         pre, start = self._start_state()
         if start is None:
@@ -895,7 +897,9 @@ class EdgeAgent:
         self.station = None
         self.goal = station
         self.mode = mode
-        self._wait_since = None
+        if prev_goal != station or self.pose is None or prev_pose is None \
+                or math.hypot(self.pose[0] - prev_pose[0], self.pose[1] - prev_pose[1]) >= 0.5:
+            self._wait_since = None
         return True
 
     def _reroute(self, why: str) -> None:
@@ -1574,8 +1578,8 @@ class EdgeAgent:
             if stalled_me and not self.waiting_for and self.goal and self.bypass is None \
                     and t - self.__dict__.get("_unstick_t", -1e9) > 20.0:
                 self._unstick_t = t
-                if self._last_safety_reason == "rotation guard" and self._back_off(t, 0.8):
-                    self._log("no progress under rotation guard: backing off to clear corner")
+                if self._last_safety_reason == "rotation guard" and self._escape_move(t, 0.8):
+                    self._log("no progress under rotation guard: nudging out to clear corner")
                     return
                 self._log("no progress and nothing to wait for: planning the route again from here")
                 self._go(self.goal, self.mode)
@@ -1599,9 +1603,9 @@ class EdgeAgent:
             return
         was = self._drp_escalated.get(key)
         if was is not None:
-            if was == self._group_signature(group):
-                return  # already escalated and nothing has moved: it is the operator's, not ours to replay
-            self._drp_escalated.pop(key, None)  # the situation changed, so it is worth another attempt
+            # Cooldown already elapsed (checked above); clear stale escalation so DRP retries
+            # autonomously instead of permanently freezing when the pose signature is unchanged.
+            self._drp_escalated.pop(key, None)
         if any(key & set(p.members) and p.expires > t for p in self._drp_plans.values()):
             return  # a resolution covering us is already running
         since = self._drp_detect.setdefault(key, t)
@@ -1730,7 +1734,7 @@ class EdgeAgent:
                 self.book.own.clear()
                 self.bypass = None
                 self.book.extra.clear()
-                if not self._back_off(t, 0.8):
+                if not self._escape_move(t, 0.8):
                     for w in (self.plan.waits if self.plan else []):
                         k_, i_ = w.res
                         if "/" in k_:
@@ -1776,8 +1780,8 @@ class EdgeAgent:
             self._drp_prio_rid = plan.priority  # advertise the edge: the wait-for graph is built from these
             self._log(f"DRP {plan.epoch}: holding for {plan.priority}")
         elif mv.action == "reroute":
-            if self._last_safety_reason == "rotation guard" and self._back_off(self.t, 0.8):
-                self._log(f"DRP {plan.epoch}: backing off to clear rotation guard")
+            if self._last_safety_reason == "rotation guard" and self._escape_move(self.t, 0.8):
+                self._log(f"DRP {plan.epoch}: nudging out to clear rotation guard")
                 return
             forbid_done = False
             for w in (self.plan.waits if self.plan else []):
@@ -1839,6 +1843,58 @@ class EdgeAgent:
         self._backed_off = True
         self._log(f"deadlock: backing off {dist:.1f} m to make room")
         return True
+
+    def _peer_body_clear(self, px: float, py: float, th: float, pad: float = 0.08) -> bool:
+        """True if placing our body at ``(px, py, th)`` stays clear of every known peer body.
+
+        If a peer is already closer than the conservative bounding radius, allow moves that
+        strictly increase separation from that peer so tight robots can always pull apart.
+        """
+        cx, cy, _ = self.pose
+        rad = self.amr.length / 2 + self.amr.width / 2 + pad
+        for rid, p in self.peers.items():
+            if self.t - self.peer_heard.get(rid, -1e9) > self.cfg.peer_timeout:
+                continue
+            now_d = math.hypot(p.x - cx, p.y - cy)
+            new_d = math.hypot(p.x - px, p.y - py)
+            if new_d < rad and new_d <= now_d + 0.01:
+                return False
+        return True
+
+    def _escape_move(self, t: float, dist: float = 0.8) -> bool:
+        """Fallback escape for rotation-guard and post-escalation DRP deadlocks.
+
+        Tries normal booking-checked ``_back_off(dist)`` first, then shorter reverse moves
+        checked against static geometry and physical peer bodies (ignoring stale claims),
+        and finally short forward creeps so a robot pinned with open space never loops forever.
+        """
+        if self._back_off(t, dist):
+            return True
+        if self.mode not in MOVING or self._in_station(self.rid):
+            return False
+        x, y, th = self.pose
+        for sign, tag in ((-1.0, "backoff"), (1.0, "backoff")):
+            for d in (0.5, 0.35):
+                steps = max(4, math.ceil(d / 0.2))
+                ok = True
+                for k in range(1, steps + 1):
+                    f = k / steps
+                    px = x + sign * f * d * math.cos(th)
+                    py = y + sign * f * d * math.sin(th)
+                    if self.site.body_hits(px, py, th, 0.05) or not self._peer_body_clear(px, py, th):
+                        ok = False
+                        break
+                if ok:
+                    bx = x + sign * d * math.cos(th)
+                    by = y + sign * d * math.sin(th)
+                    self.book.own.clear()
+                    self.legs = [Leg("move", bx, by, reverse=sign < 0, v_max=0.25, tag=tag)]
+                    self._leg_start = (x, y)
+                    self._backed_off = True
+                    direction = "reversing" if sign < 0 else "creeping forward"
+                    self._log(f"escape: {direction} {d:.2f} m using physical body clearance")
+                    return True
+        return False
 
     def _collision_recover(self, t: float, dist: float = 0.4) -> None:
         """After a collision pause: move ``dist`` m away from the contact along the side the lidar shows clear
@@ -1947,7 +2003,7 @@ class EdgeAgent:
         states: dict[str, MemberState] = {
             self.rid: MemberState(
                 self.rid,
-                self._priority(),
+                self._effective_priority(self.rid),
                 self._in_station(self.rid),
                 self.mode == "to_drop",
                 (t - self._wait_since) if self._wait_since is not None else 0.0,
@@ -1963,7 +2019,7 @@ class EdgeAgent:
             st = self.peers.get(rid)
             states[rid] = MemberState(
                 rid,
-                pc.priority,
+                self._effective_priority(rid),
                 bool(st is not None and self._in_station(rid) and st.mode in MOVING),
                 bool(st is not None and st.mode == "to_drop"),
                 0.0,

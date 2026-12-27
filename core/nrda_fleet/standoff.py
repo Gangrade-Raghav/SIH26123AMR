@@ -194,6 +194,18 @@ def request(agent, session, t: float) -> bool:
     if st.obstacle != session.obstacle_id:
         st.reset(session.obstacle_id)
     if st.attempt >= MAX_ATTEMPTS or t < st.next_try:
+        if st.attempt >= MAX_ATTEMPTS and not session.gave_up:
+            # Do not sit silently forever once every chain-reverse attempt is exhausted:
+            # hand control back to L3 with a cooldown so the robot can reroute.
+            why = f"standoff exhausted {MAX_ATTEMPTS} attempts"
+            for c in list(agent.book.extra):
+                agent.book.extra.pop(c, None)
+            session.gave_up = why
+            agent._l2_retry = t + 15.0
+            plan = getattr(agent, "plan", None)
+            if plan and plan.waits and "/" in plan.waits[0].res[0]:
+                agent._forbid_resource(plan.waits[0].res[0], plan.waits[0].res[1])
+            agent._reroute(f"L2b {session.obstacle_id}: {why}")
         return False
 
     plan, why = plan_for(agent, session, t)

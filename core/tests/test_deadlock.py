@@ -520,7 +520,7 @@ def test_drp_timeout_after_rung_3_attempts_autonomous_recovery(world):
     ag.goal = "P10"
     ag.t = 200.0
     calls = []
-    ag._back_off = lambda t, dist=1.2: calls.append(("backoff", t, dist)) or False
+    ag._escape_move = lambda t, dist=0.8: calls.append(("backoff", t, dist)) or False
     ag._reroute = lambda reason="": calls.append(("reroute", reason))
 
     plan = DRPPlan("AMR_9:99", "AMR_9", "D2", "AMR_9", [Move("AMR_20", "reroute")],
