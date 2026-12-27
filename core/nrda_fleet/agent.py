@@ -1555,7 +1555,7 @@ class EdgeAgent:
         if self._drp_prio_rid and t >= self._drp_hold_until:
             self._drp_prio_rid = ""  # the hold lapsed: the edge goes with it
         elif t < self._drp_hold_until and self._drp_prio_rid:
-            if self.book.waiting_on_me(self._drp_prio_rid):
+            if self.book.waiting_on_me(self._drp_prio_rid) or self._waits_on_me_transitively(self._drp_prio_rid):
                 self._drp_hold_until = 0.0
                 self._drp_prio_rid = ""
         # cycles through me that persisted
@@ -1744,6 +1744,29 @@ class EdgeAgent:
         self._drp_rung[key] = max(self._drp_rung.get(key, 1), rung)
         self._drp_detect[key] = t
 
+    def _waits_on_me_transitively(self, start_rid: str, max_depth: int = 6) -> bool:
+        """True if ``start_rid`` waits on ``self.rid`` through any peer wait chain.
+
+        Prevents DRP ``hold`` directives from creating/sustaining self-inflicted cycles
+        such as ``AMR_1 (hold) -> AMR_3 -> AMR_4 -> AMR_1``.
+        """
+        seen = {start_rid}
+        frontier = [(start_rid, 0)]
+        while frontier:
+            cur, depth = frontier.pop(0)
+            if depth >= max_depth:
+                continue
+            p = self.peers.get(cur)
+            if p is None or self.t - self.peer_heard.get(cur, -1e9) > self.cfg.peer_timeout:
+                continue
+            for nxt in p.waiting_for:
+                if nxt == self.rid:
+                    return True
+                if nxt not in seen:
+                    seen.add(nxt)
+                    frontier.append((nxt, depth + 1))
+        return False
+
     def _drp_on_plan(self, plan: DRPPlan) -> None:
         if plan.expires <= self.t:
             return
@@ -1773,6 +1796,11 @@ class EdgeAgent:
             self._drp_prio_rid = ""
             self._log(f"DRP {plan.epoch}: backing off {mv.dist:.1f} m for {plan.priority}")
         elif mv.action == "hold":
+            if self.book.waiting_on_me(plan.priority) or self._waits_on_me_transitively(plan.priority):
+                self._drp_hold_until = 0.0
+                self._drp_prio_rid = ""
+                self._log(f"DRP {plan.epoch}: skipping hold for {plan.priority} (it waits on me transitively)")
+                return
             self.book.own.clear()  # our bookings ahead of the leader go
             # hold out the rung: a 10 s hold lapsed half-way through it, and the re-plan re-booked the same
             # cell keeping its original stamp, so the held robot regained precedence over the priority robot

@@ -120,3 +120,32 @@ def test_standoff_exhaustion_hands_control_back_to_l3():
     assert ag._l2_retry == 65.0
     assert ag.book.extra == {}
     assert len(reroutes) == 1
+
+
+def test_drp_hold_skipped_and_released_on_transitive_wait():
+    ag = _make_agent("AMR_1", x=-29.09, y=-2.52, th=0.0)
+    _peer(ag, "AMR_3", -30.36, -4.35, ["AMR_4"], mode="to_park")
+    _peer(ag, "AMR_4", -27.88, -3.69, ["AMR_1"], mode="to_pickup")
+    # 1) _drp_on_plan skips hold when priority robot waits on us via a 2-hop chain
+    plan = DRPPlan(
+        epoch="AMR_1:5808",
+        coordinator="AMR_1",
+        kind="D4",
+        members=["AMR_1", "AMR_3", "AMR_4"],
+        priority="AMR_3",
+        moves=[Move("AMR_1", "hold", 0.0)],
+        zone=[],
+        rung=1,
+        t_plan=ag.t,
+        expires=ag.t + 20.0,
+        reason="test",
+    )
+    ag._drp_on_plan(plan)
+    assert ag._drp_prio_rid == ""
+    assert ag._drp_hold_until == 0.0
+    # 2) _drp_tick releases an already-active hold once the transitive wait appears
+    ag._drp_prio_rid = "AMR_3"
+    ag._drp_hold_until = ag.t + 20.0
+    ag._drp_tick(ag.t)
+    assert ag._drp_prio_rid == ""
+    assert ag._drp_hold_until == 0.0
