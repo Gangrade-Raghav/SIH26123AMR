@@ -1,0 +1,15 @@
+{
+ "id": "S5_failure_s4",
+ "case": {
+  "id": "S5_failure_s4",
+  "map": "M1_nrds",
+  "scenario": "S5_robot_failure",
+  "seed": 4,
+  "beams": 91,
+  "latency": 0.0,
+  "cfg": {}
+ },
+ "wall_s": 526.0,
+ "n_collisions": 0,
+ "captures": []
+}

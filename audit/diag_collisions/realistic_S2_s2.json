@@ -1,0 +1,15 @@
+{
+ "id": "realistic_S2_s2",
+ "case": {
+  "id": "realistic_S2_s2",
+  "map": "M1_nrds",
+  "scenario": "S2_blockages",
+  "seed": 2,
+  "beams": 271,
+  "latency": 0.1,
+  "cfg": {}
+ },
+ "wall_s": 673.6,
+ "n_collisions": 0,
+ "captures": []
+}

@@ -1,0 +1,23 @@
+{
+ "map": "M3_sortation",
+ "scenario": "S3_busy",
+ "seed": 2,
+ "robots": 20,
+ "lines": 14,
+ "xings": 45,
+ "duration": 600,
+ "wall_s": 537.9,
+ "tasks_released": 120,
+ "tasks_completed": 77,
+ "throughput_per_hour": 462.0,
+ "latency_mean_s": 183.5,
+ "wait_time_s": 3005.3,
+ "collisions": 0,
+ "collisions_robot_robot": 0,
+ "collisions_static": 0,
+ "near_misses": 6,
+ "deadlocks_resolved": 15,
+ "deadlocks_escalated": 4,
+ "plan_ms_p95": 14.62,
+ "bytes_per_robot_s": 146978.8
+}

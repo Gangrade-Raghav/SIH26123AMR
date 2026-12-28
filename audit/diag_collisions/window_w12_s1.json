@@ -1,0 +1,17 @@
+{
+ "id": "window_w12_s1",
+ "case": {
+  "id": "window_w12_s1",
+  "map": "M1_nrds",
+  "scenario": "S3_busy",
+  "seed": 1,
+  "beams": 91,
+  "latency": 0.0,
+  "cfg": {
+   "window": 12.0
+  }
+ },
+ "wall_s": 652.6,
+ "n_collisions": 0,
+ "captures": []
+}

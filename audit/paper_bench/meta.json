@@ -1,0 +1,13 @@
+{
+  "commit": "0f83cda",
+  "python": "3.12.3",
+  "os": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu_count": 16,
+  "workers": 14,
+  "suites": [
+    "ablation",
+    "scaling",
+    "window"
+  ],
+  "timestamp": "2026-12-28T14:29:14+0530"
+}

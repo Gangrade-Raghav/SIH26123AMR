@@ -1,0 +1,23 @@
+{
+ "map": "M4_deeptree",
+ "scenario": "S3_busy",
+ "seed": 2,
+ "robots": 20,
+ "lines": 9,
+ "xings": 18,
+ "duration": 600,
+ "wall_s": 268.3,
+ "tasks_released": 120,
+ "tasks_completed": 9,
+ "throughput_per_hour": 54.0,
+ "latency_mean_s": 162.8,
+ "wait_time_s": 6468.3,
+ "collisions": 0,
+ "collisions_robot_robot": 0,
+ "collisions_static": 0,
+ "near_misses": 18,
+ "deadlocks_resolved": 5,
+ "deadlocks_escalated": 6,
+ "plan_ms_p95": 4.37,
+ "bytes_per_robot_s": 131952.1
+}

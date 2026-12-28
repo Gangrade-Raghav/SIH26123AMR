@@ -1,0 +1,20 @@
+{
+ "id": "A1_pibt_tp_s1",
+ "case": {
+  "id": "A1_pibt_tp_s1",
+  "map": "M1_nrds",
+  "scenario": "S1_nominal",
+  "seed": 1,
+  "beams": 91,
+  "latency": 0.0,
+  "cfg": {
+   "gd_rhcr": false,
+   "pibt_tp": true,
+   "pack_zone_cap": 99,
+   "live_congestion": false
+  }
+ },
+ "wall_s": 615.8,
+ "n_collisions": 0,
+ "captures": []
+}

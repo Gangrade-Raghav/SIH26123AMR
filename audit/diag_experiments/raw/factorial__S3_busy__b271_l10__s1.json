@@ -1,0 +1,32 @@
+{
+ "suite": "factorial",
+ "label": "S3_busy__b271_l10",
+ "map": "M1_nrds",
+ "scenario": "S3_busy",
+ "seed": 1,
+ "robots": 20,
+ "beams": 271,
+ "latency": 0.1,
+ "cfg": {
+  "latency": 0.1
+ },
+ "duration": 600.0,
+ "wall_s": 425.7,
+ "tasks_released": 120,
+ "tasks_completed": 21,
+ "backlog": 99,
+ "oldest_unfinished_age_s": 579.7,
+ "censored_latency_mean_s": 334.2,
+ "throughput_per_hour": 126.0,
+ "latency_mean_s": 248.2,
+ "wait_time_s": 1785.3,
+ "persistent_stall_robots": 14,
+ "persistent_stall_s": 1300.6,
+ "collisions_rr": 0,
+ "collisions_static": 0,
+ "near_misses": 0,
+ "deadlocks_resolved": 12,
+ "deadlocks_escalated": 2,
+ "plan_ms_p95": 15.61,
+ "kib_per_robot_s": 189.1
+}

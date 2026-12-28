@@ -1,0 +1,23 @@
+{
+ "map": "M2_fulfillment",
+ "scenario": "S1_nominal",
+ "seed": 2,
+ "robots": 20,
+ "lines": 12,
+ "xings": 35,
+ "duration": 600,
+ "wall_s": 441.4,
+ "tasks_released": 60,
+ "tasks_completed": 46,
+ "throughput_per_hour": 276.0,
+ "latency_mean_s": 106.8,
+ "wait_time_s": 2397.5,
+ "collisions": 0,
+ "collisions_robot_robot": 0,
+ "collisions_static": 0,
+ "near_misses": 6,
+ "deadlocks_resolved": 8,
+ "deadlocks_escalated": 1,
+ "plan_ms_p95": 11.75,
+ "bytes_per_robot_s": 102583.1
+}

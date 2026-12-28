@@ -1,0 +1,32 @@
+{
+ "suite": "m4_scale",
+ "label": "M4_n15",
+ "map": "M4_deeptree",
+ "scenario": "S3_busy",
+ "seed": 3,
+ "robots": 15,
+ "beams": 91,
+ "latency": 0.0,
+ "cfg": {
+  "latency": 0.0
+ },
+ "duration": 600.0,
+ "wall_s": 395.7,
+ "tasks_released": 120,
+ "tasks_completed": 39,
+ "backlog": 81,
+ "oldest_unfinished_age_s": 432.6,
+ "censored_latency_mean_s": 235.9,
+ "throughput_per_hour": 234.0,
+ "latency_mean_s": 139.1,
+ "wait_time_s": 3705.6,
+ "persistent_stall_robots": 15,
+ "persistent_stall_s": 2149.6,
+ "collisions_rr": 0,
+ "collisions_static": 0,
+ "near_misses": 0,
+ "deadlocks_resolved": 6,
+ "deadlocks_escalated": 2,
+ "plan_ms_p95": 13.17,
+ "kib_per_robot_s": 93.5
+}

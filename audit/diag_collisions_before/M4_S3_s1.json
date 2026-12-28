@@ -1,0 +1,2644 @@
+{
+ "id": "M4_S3_s1",
+ "case": {
+  "id": "M4_S3_s1",
+  "map": "M4_deeptree",
+  "scenario": "S3_busy",
+  "seed": 1,
+  "beams": 91,
+  "latency": 0.0,
+  "cfg": {}
+ },
+ "wall_s": 486.3,
+ "n_collisions": 2,
+ "captures": [
+  {
+   "event": {
+    "event_id": "E00075",
+    "stamp": 366.05,
+    "level": "COLLISION",
+    "robots": [
+     "AMR_11",
+     "AMR_12"
+    ],
+    "other": "AMR_12",
+    "x": 9.13,
+    "y": -9.52,
+    "rel_speed": 0.06,
+    "source": "overlap",
+    "detail": ""
+   },
+   "peer_ages": {
+    "AMR_12": 0.1,
+    "AMR_11": 0.1
+   },
+   "robot_trace": [
+    {
+     "t": 362.4,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(345.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 362.55,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.006,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(345.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 362.7,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(345.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 362.85,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(345.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 363.0,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(345.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 363.15,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.15, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 363.3,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.2, 'risk brake: AMR_12 P=1.00')"
+    },
+    {
+     "t": 363.45,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.74,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.2, 'risk brake: AMR_12 P=1.00')"
+    },
+    {
+     "t": 363.6,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.006,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.6, 'no progress and nothing to wait for: planning the route again from here')"
+    },
+    {
+     "t": 363.75,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.6, 'no progress and nothing to wait for: planning the route again from here')"
+    },
+    {
+     "t": 363.9,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 1,
+     "last_ev": "(363.6, 'no progress and nothing to wait for: planning the route again from here')"
+    },
+    {
+     "t": 364.05,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 1,
+     "last_ev": "(363.6, 'no progress and nothing to wait for: planning the route again from here')"
+    },
+    {
+     "t": 364.2,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=9.700000000000001, y1=-12.500000000000002, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='X_VE_HB:NW')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 1,
+     "last_ev": "(364.2, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 364.35,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.3, 'DRP AMR_11:3643: backing off 2.6 m for AMR_12')"
+    },
+    {
+     "t": 364.5,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.3, 'DRP AMR_11:3643: backing off 2.6 m for AMR_12')"
+    },
+    {
+     "t": 364.65,
+     "x": 8.92,
+     "y": -10.134,
+     "th": -2.739,
+     "v": 0.0,
+     "w": -0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.5, res=('VE/B', 10), blockers=('AMR_12',), t_start=373.9205266907712)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.3, 'DRP AMR_11:3643: backing off 2.6 m for AMR_12')"
+    },
+    {
+     "t": 364.8,
+     "x": 8.922,
+     "y": -10.132,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.5, res=('VE/B', 10), blockers=('AMR_12',), t_start=373.9205266907712)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 364.95,
+     "x": 8.922,
+     "y": -10.132,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.5, res=('VE/B', 10), blockers=('AMR_12',), t_start=373.9205266907712)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 365.1,
+     "x": 8.925,
+     "y": -10.131,
+     "th": -2.739,
+     "v": -0.062,
+     "w": -0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=376.85, res=('VE/B', 10), blockers=('AMR_12',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.75, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 365.25,
+     "x": 8.925,
+     "y": -10.131,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=376.85, res=('VE/B', 10), blockers=('AMR_12',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.15, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 365.4,
+     "x": 8.925,
+     "y": -10.131,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.0, res=('VE/B', 10), blockers=('AMR_12',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.15, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    },
+    {
+     "t": 365.55,
+     "x": 8.925,
+     "y": -10.131,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.0, res=('VE/B', 10), blockers=('AMR_12',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.5, 'safety: protective field (0.08 m)')"
+    },
+    {
+     "t": 365.7,
+     "x": 8.925,
+     "y": -10.131,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.35, res=('VE/B', 10), blockers=('AMR_12',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.5, 'safety: protective field (0.08 m)')"
+    },
+    {
+     "t": 365.85,
+     "x": 8.928,
+     "y": -10.13,
+     "th": -2.739,
+     "v": -0.062,
+     "w": -0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.35, res=('VE/B', 10), blockers=('AMR_12',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.5, 'safety: protective field (0.08 m)')"
+    },
+    {
+     "t": 366.0,
+     "x": 8.928,
+     "y": -10.13,
+     "th": -2.739,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_12"
+     ],
+     "first_wait": "Wait(u=0.41249999999993175, until=373.35, res=('VE/B', 10), blockers=('AMR_12',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=11.31148237884421, y1=-9.114562025860689, th1=0.0, reverse=True, v_max=0.3, duration=0.0, tag='drp_backoff')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.9, 'predictive crossing brake: AMR_12 TTC=0.00 s')"
+    }
+   ],
+   "other_trace": [
+    {
+     "t": 362.4,
+     "x": 9.319,
+     "y": -8.886,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=364.00000000004815, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(362.4, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 362.55,
+     "x": 9.319,
+     "y": -8.886,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=364.00000000004815, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(362.4, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 362.7,
+     "x": 9.319,
+     "y": -8.886,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=364.00000000004815, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "protective field (0.07 m)",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(362.7, 'safety: protective field (0.07 m)')"
+    },
+    {
+     "t": 362.85,
+     "x": 9.319,
+     "y": -8.886,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6610063190060345, until=364.3500000000482, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(362.7, 'safety: protective field (0.07 m)')"
+    },
+    {
+     "t": 363.0,
+     "x": 9.319,
+     "y": -8.886,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6610063190060345, until=364.3500000000482, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(362.7, 'safety: protective field (0.07 m)')"
+    },
+    {
+     "t": 363.15,
+     "x": 9.32,
+     "y": -8.889,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=364.7000000000483, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.1, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 363.3,
+     "x": 9.32,
+     "y": -8.889,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=364.7000000000483, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.1, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 363.45,
+     "x": 9.321,
+     "y": -8.892,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=365.0500000000484, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.45, 'reroute: moving reroute around stalled queue at VE/B[7]')"
+    },
+    {
+     "t": 363.6,
+     "x": 9.321,
+     "y": -8.892,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=365.0500000000484, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.45, 'reroute: moving reroute around stalled queue at VE/B[7]')"
+    },
+    {
+     "t": 363.75,
+     "x": 9.322,
+     "y": -8.895,
+     "th": -1.267,
+     "v": 0.062,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=365.0500000000484, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(363.45, 'reroute: moving reroute around stalled queue at VE/B[7]')"
+    },
+    {
+     "t": 363.9,
+     "x": 9.322,
+     "y": -8.895,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=365.40000000004846, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 1,
+     "last_ev": "(363.8, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 364.05,
+     "x": 9.322,
+     "y": -8.895,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=365.40000000004846, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 1,
+     "last_ev": "(363.8, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 364.2,
+     "x": 9.323,
+     "y": -8.898,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=365.75000000004854, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 1,
+     "last_ev": "(364.15, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 364.35,
+     "x": 9.323,
+     "y": -8.898,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=365.75000000004854, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.15, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 364.5,
+     "x": 9.323,
+     "y": -8.901,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=366.1000000000486, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.5, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 364.65,
+     "x": 9.323,
+     "y": -8.901,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=366.1000000000486, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.5, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 364.8,
+     "x": 9.323,
+     "y": -8.901,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.5420249999998576, until=366.1000000000486, res=('VE/B', 7), blockers=('AMR_11',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.8, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 364.95,
+     "x": 9.323,
+     "y": -8.901,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6606509514721967, until=374.0, res=('VE/B', 7), blockers=('AMR_11',), t_start=366.3339709366684)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.8, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 365.1,
+     "x": 9.323,
+     "y": -8.901,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6606509514721967, until=374.0, res=('VE/B', 7), blockers=('AMR_11',), t_start=366.3339709366684)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.8, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 365.25,
+     "x": 9.324,
+     "y": -8.904,
+     "th": -1.267,
+     "v": 0.062,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6606509514721967, until=366.8000000000488, res=('VE/B', 7), blockers=('AMR_11',), t_start=370.04708506526856)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(364.8, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 365.4,
+     "x": 9.324,
+     "y": -8.904,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6606509514721967, until=366.8000000000488, res=('VE/B', 7), blockers=('AMR_11',), t_start=370.04708506526856)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.3, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 365.55,
+     "x": 9.324,
+     "y": -8.904,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6605680736082337, until=367.15000000004886, res=('VE/B', 7), blockers=('AMR_11',), t_start=370.39678591818495)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.3, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 365.7,
+     "x": 9.325,
+     "y": -8.907,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6605680736082337, until=367.15000000004886, res=('VE/B', 7), blockers=('AMR_11',), t_start=370.39678591818495)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.7, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 365.85,
+     "x": 9.325,
+     "y": -8.907,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6605680736082337, until=367.15000000004886, res=('VE/B', 7), blockers=('AMR_11',), t_start=370.39678591818495)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.7, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    },
+    {
+     "t": 366.0,
+     "x": 9.325,
+     "y": -8.907,
+     "th": -1.267,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P04",
+     "wait": [
+      "AMR_11"
+     ],
+     "first_wait": "Wait(u=0.6604812267890169, until=367.50000000004894, res=('VE/B', 7), blockers=('AMR_11',), t_start=370.7464723449596)",
+     "first_leg": "Leg(kind='move', x1=9.7, y1=-10.1, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E1')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(365.7, 'predictive crossing brake: AMR_11 TTC=0.00 s')"
+    }
+   ]
+  },
+  {
+   "event": {
+    "event_id": "E00151",
+    "stamp": 593.75,
+    "level": "COLLISION",
+    "robots": [
+     "AMR_18",
+     "AMR_19"
+    ],
+    "other": "AMR_19",
+    "x": 9.41,
+    "y": 6.34,
+    "rel_speed": 0.0,
+    "source": "overlap",
+    "detail": ""
+   },
+   "peer_ages": {
+    "AMR_19": 0.05,
+    "AMR_18": 0.05
+   },
+   "robot_trace": [
+    {
+     "t": 590.1,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.634,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4031219541211724, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=597.0338175459451)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(589.9, 'reroute: waiting 12 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 590.25,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.633,
+     "v": 0.0,
+     "w": 0.006,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.403650324942151, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=597.3840053989036)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.25, 'reroute: waiting 12 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 590.4,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.633,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.403650324942151, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=597.3840053989036)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.25, 'reroute: waiting 12 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 590.55,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.633,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.403650324942151, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=597.3840053989036)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.25, 'reroute: waiting 12 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 590.7,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.633,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.404178587763329, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=597.7341930164456)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.6, 'reroute: waiting 13 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 590.85,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.633,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.404178587763329, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=597.7341930164456)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.6, 'reroute: waiting 13 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 591.0,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.633,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.404706742584508, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.95, 'reroute: waiting 13 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 591.15,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.633,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.404706742584508, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.95, 'reroute: waiting 13 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 591.3,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.632,
+     "v": 0.0,
+     "w": 0.006,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4052347894054864, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.3, 'reroute: waiting 13 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 591.45,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.632,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4052347894054864, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.3, 'reroute: waiting 13 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 591.6,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.632,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4052347894054864, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.3, 'reroute: waiting 13 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 591.75,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.632,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.405762728226665, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=598.7847544821244)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.65, 'reroute: waiting 14 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 591.9,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.632,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.405762728226665, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=598.7847544821244)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.65, 'reroute: waiting 14 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 592.05,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.632,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4062905590478434, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.0, 'reroute: waiting 14 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 592.2,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.632,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4062905590478434, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.0, 'reroute: waiting 14 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 592.35,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.006,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.406818281868822, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=599.4851276562172)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.35, 'reroute: waiting 14 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 592.5,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.406818281868822, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=599.4851276562172)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.35, 'reroute: waiting 14 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 592.65,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.406818281868822, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=599.4851276562172)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.35, 'reroute: waiting 14 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 592.8,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4073458966900003, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=599.8353138888655)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.7, 'reroute: waiting 15 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 592.95,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4073458966900003, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=599.8353138888655)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.7, 'reroute: waiting 15 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 593.1,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.407873403511179, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=600.1854998789325)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.05, 'reroute: waiting 15 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 593.25,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.407873403511179, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=600.1854998789325)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.05, 'reroute: waiting 15 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 593.4,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.006,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4084008023321575, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.4, 'reroute: waiting 15 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 593.55,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4084008023321575, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.4, 'reroute: waiting 15 s for H1/B[41] held by drp:AMR_15:5772')"
+    },
+    {
+     "t": 593.7,
+     "x": 9.51,
+     "y": 5.788,
+     "th": -2.631,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P05",
+     "wait": [
+      "drp:AMR_15:5772"
+     ],
+     "first_wait": "Wait(u=3.4084008023321575, until=inf, res=('H1/B', 41), blockers=('drp:AMR_15:5772',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=3.370000000000001, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E7')",
+     "safety_reason": "rotation guard",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.4, 'reroute: waiting 15 s for H1/B[41] held by drp:AMR_15:5772')"
+    }
+   ],
+   "other_trace": [
+    {
+     "t": 590.1,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=594.2, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(589.9, 'reroute: waiting 12 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 590.25,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": -0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=594.5500000000001, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.25, 'reroute: waiting 12 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 590.4,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=594.5500000000001, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.25, 'reroute: waiting 12 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 590.55,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=594.5500000000001, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.25, 'reroute: waiting 12 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 590.7,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=594.9, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.6, 'reroute: waiting 13 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 590.85,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=594.9, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.6, 'reroute: waiting 13 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 591.0,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.25, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.95, 'reroute: waiting 13 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 591.15,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.25, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(590.95, 'reroute: waiting 13 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 591.3,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": -0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.6, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.3, 'reroute: waiting 13 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 591.45,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.6, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.3, 'reroute: waiting 13 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 591.6,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.6, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.3, 'reroute: waiting 13 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 591.75,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.95, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.65, 'reroute: waiting 14 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 591.9,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.95, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(591.65, 'reroute: waiting 14 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 592.05,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=596.3000000000001, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.0, 'reroute: waiting 14 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 592.2,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=596.3000000000001, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.0, 'reroute: waiting 14 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 592.35,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": -0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=596.65, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.35, 'reroute: waiting 14 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 592.5,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=596.65, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.35, 'reroute: waiting 14 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 592.65,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=596.65, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.35, 'reroute: waiting 14 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 592.8,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=597.0, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.7, 'reroute: waiting 15 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 592.95,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=597.0, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": false,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(592.7, 'reroute: waiting 15 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 593.1,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=597.35, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.05, 'reroute: waiting 15 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 593.25,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=597.35, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.05, 'reroute: waiting 15 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 593.4,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": -0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.0000000000081, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.4, 'reroute: waiting 15 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 593.55,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.0000000000081, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.4, 'reroute: waiting 15 s for VE/B[39] held by AMR_18')"
+    },
+    {
+     "t": 593.7,
+     "x": 9.303,
+     "y": 6.882,
+     "th": -1.269,
+     "v": 0.0,
+     "w": 0.0,
+     "cmd": [
+      0.0,
+      0.0
+     ],
+     "mode": "to_pickup",
+     "goal": "P07",
+     "wait": [
+      "AMR_18"
+     ],
+     "first_wait": "Wait(u=0.33749999999989766, until=595.0000000000081, res=('VE/B', 39), blockers=('AMR_18',), t_start=inf)",
+     "first_leg": "Leg(kind='move', x1=9.700000000000003, y1=5.609999999999999, th1=0.0, reverse=False, v_max=None, duration=0.0, tag='stop:REST_E8')",
+     "safety_reason": "",
+     "bypass": "",
+     "impatient": true,
+     "backed_off": true,
+     "drp_prio": "",
+     "drp_plans": 2,
+     "last_ev": "(593.4, 'reroute: waiting 15 s for VE/B[39] held by AMR_18')"
+    }
+   ]
+  }
+ ]
+}
