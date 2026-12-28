@@ -149,6 +149,15 @@ Verified directly from `audit/phase-F3-bench/` and `audit/phase-G-bench/`:
 - **`0` robot–robot collisions and `0` near misses** across all 9/9 runs.
 - Every run held **`plan_ms_p95 < 32 ms`** (vs. `61.3 ms` peak in Phase F3).
 
+### Cross-Map, Ablation & Diagnostic Benchmarks (`174` Total Trials)
+
+Full reproducible results, IEEE plots, and per-trial tables are documented in [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md) and [`docs/NRDA_FA_Benchmark_Report.pdf`](docs/NRDA_FA_Benchmark_Report.pdf):
+- **96-trial single-site suite (`M1_nrds`):** `0` RR collisions across all 45/45 scenario+realistic runs and 12/12 scaling runs (`S1_nominal`: **`242.4 ± 6.8`/h**, `0` escalations; `w = 16 s` peak `S3_busy`: **`310.1 ± 27.1`/h**, `0` escalations, `16.4 ms` p95).
+- **18-trial cross-map suite (`M2_fulfillment`, `M3_sortation`, `M4_deeptree`, zero `core/` changes):** `M3_sortation` reached **`434.0 ± 43.4`/h** (`462.0/h` peak, **`0/0` collisions**, **`12.3 ms`** p95); `M4_deeptree` exposed the single-spine cul-de-sac phase transition at `n = 15 → 20` (`258.0 → 62.0/h`, stalls `1,552 → 6,777 s`).
+- **Priority 1 collision root-cause fixes (`10 → 2`, −80%; `5/7` trials now `0`):** kept full `base` protective margin when `not docking` and added straight-path braking inside `arc guard` (`core/nrda_fleet/safety.py`); aligned charger-tower docking ignore in `core/nrda_fleet/sim2d.py` with `safety_monitor_node.py:91` (`core/tests/test_collision_regressions.py`, **50/50** safety/DRP tests passing).
+- **Priority 3 `2×2` factorial (`beams × latency`):** **`0.1 s` actuation latency** — not 271 lidar beams — causes virtually the entire `~2×` throughput collapse (`S1`: `248 → 112/h` at 0.1 s vs. `248 → 230/h` for 271 beams at 0.0 s).
+- **Priority 4 fixed-priority baseline vs. full `NRDA-FA`:** On `M1_nrds`, full `NRDA-FA` slashes persistent stalls **−53% to −80%**, cuts escalations **−90% to −100%** (`S1`: `3 → 0`; `S3`: `10 → 1`), and cuts variance **5.7×**; on saturated `M4/S3`, it raises throughput **+63%** (`38 → 62/h`).
+
 ### Live Gazebo Harmonic Verification (`39c2bab`, `scenario:=nominal`)
 
 Captured directly from `/api/snapshot` at `Shift 37:30–38:23` (`2,250 s`):
@@ -187,7 +196,7 @@ The 20 AMRs spawn parked at their assigned bays (5 chargers, 15 sleeping bays) w
 | `./nrda.sh sim gui:=false` | Headless Gazebo with RViz2 + console (~1.0× real time) |
 | `./nrda.sh sim sensor_profile:=fleet` | GPU lidars instead of CPU lidar model |
 | `./nrda.sh sim sim_speed:=1.5` | Target 1.5× real time when CPU headroom permits |
-| `./nrda.sh test` | Run core pytest suite (**448 tests**) + ROS 2 tests |
+| `./nrda.sh test` | Run core pytest suite (**452 tests**) + ROS 2 tests |
 | `./nrda.sh bench --quick` | Run the 2-D multi-seed scenario benchmark + KPI report (`--realistic` for 271 beams, 0.1 s latency) |
 | `./nrda.sh stop` | Cleanly stop all simulation processes |
 
@@ -203,7 +212,9 @@ The 20 AMRs spawn parked at their assigned bays (5 chargers, 15 sleeping bays) w
 
 | Document | Contents |
 |---|---|
-| [`docs/NRDA_FA_Unabridged_Monograph.pdf`](docs/NRDA_FA_Unabridged_Monograph.pdf) | 84-page monograph covering architecture, subsystems, interfaces, algorithms, and evidence |
+| [`docs/NRDA_FA_Unabridged_Monograph.pdf`](docs/NRDA_FA_Unabridged_Monograph.pdf) | 91-page monograph covering architecture, subsystems, interfaces, algorithms, Addenda A–C & evidence |
+| [`docs/NRDA_FA_Benchmark_Report.pdf`](docs/NRDA_FA_Benchmark_Report.pdf) | 5-page standalone benchmark report (114 trials + 60 diagnostic trials + 5 IEEE figures) |
+| [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md) | Markdown companion to the standalone benchmark report |
 | [`docs/MASTER_PROJECT_REPORT.md`](docs/MASTER_PROJECT_REPORT.md) | Top-to-bottom project report, paper catalog, line references, benchmarks, and failure analysis |
 | [`docs/FINAL_ALGORITHM.md`](docs/FINAL_ALGORITHM.md) | Complete five-layer NRDA-FA specification |
 | [`docs/FINAL_AUDIT.md`](docs/FINAL_AUDIT.md) | Algorithm audit with published sources and mathematics |

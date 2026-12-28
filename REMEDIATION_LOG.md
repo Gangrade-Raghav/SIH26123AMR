@@ -305,3 +305,16 @@ Observed in `52:59` live Gazebo run (**`120/120` delivered, `0` RR collisions, `
   - Added `_waits_on_me_transitively()` (bounded BFS over peer `waiting_for` edges) in `core/nrda_fleet/agent.py` and checked it in both `_drp_on_plan()` (skip `hold` if the priority robot waits on us transitively) and `_drp_tick()` (release active `hold` immediately if a transitive wait appears).
   - Added `test_drp_hold_skipped_and_released_on_transitive_wait` in `core/tests/test_deadlock_escapes.py`.
   - Verified: affected suites (`test_deadlock.py`, `test_deadlock_escapes.py`, `test_drp_rungs.py`, `test_standoff_wiring.py`, `test_gd_rhcr.py`) **78/78 passed** (`448` total core tests).
+
+### Phase H — Cross-Map Benchmarks, Safety Fixes & Diagnostic Suite (2026-12-28)
+- **96-trial single-site suite (`benchmarks/paper_bench.py`, `audit/paper_bench/`):** 6 scenarios (`n=5`), realistic 271-beam / `0.1 s` latency (`n=3`), matched-seed ablation `A0–A4` (`n=3`), scaling `n=5..20` (`n=3`), and reservation window sweep `w=4..16 s` (`n=3`). `0` RR collisions across all 45/45 scenario+realistic runs and 12/12 scaling runs. `pack_zone_cap = 2` cut `S1` wait time **−78%**; `w = 16 s` hit **`310.1 ± 27.1`/h** (`0` escalations, `16.4 ms` p95) on `S3_busy`.
+- **18-trial cross-map suite (`benchmarks/maps.py`, `benchmarks/multimap_bench.py`, `audit/multimap_bench/`):** Built 3 parametric `Site` maps (`M2_fulfillment`, `M3_sortation`, `M4_deeptree`, 100% station reachability, 0 blocked stretches, 0 `core/` changes). `M3_sortation/S3_busy` hit **`434.0 ± 43.4`/h** (`0/0` collisions, `12.3 ms` p95); `M4_deeptree` exposed the single-spine cul-de-sac bottleneck (`48–54/h` at `n=20`).
+- **Priority 1 collision root-cause fixes (`benchmarks/diag_collisions.py`, `audit/diag_collisions{,_before}/`):**
+  - `core/nrda_fleet/safety.py`: kept full `base` protective margin when `not docking` (eliminating `-0.062 m/s` reverse backoff creep) and added straight-path braking inside `arc guard` (preventing `0.28 m/s` straight hits during L2 bypass).
+  - `core/nrda_fleet/sim2d.py`: aligned charger-tower docking ignore tuple with `safety_monitor_node.py:91` (`("charging", "parked", "to_charger", "to_park")` + `goal`).
+  - Added `core/tests/test_collision_regressions.py` (**50/50** across 5 safety/DRP suites). Before/after replays reduced collisions **`10 → 2` (−80%)**, with `5/7` trials strictly **`0`**.
+- **Priorities 2–4 diagnostic suite (`benchmarks/diag_experiments.py`, `audit/diag_experiments/` — 60 trials, `failed=0`):**
+  - `m4_scale`: sharp congestion phase transition between `n = 15` (`258.0/h`, `0/0` coll) and `n = 20` (`62.0/h`, `6,776.5 s` stall, `16` esc).
+  - `factorial` (`beams × latency` on `M1_nrds`): **`0.1 s` actuation latency** — not 271 lidar beams — drives virtually the entire `~2×` throughput collapse.
+  - `baseline` (`fixed_prio` vs. `full_nrda_fa` on `M1` & `M4`): full `NRDA-FA` slashes `M1` persistent stalls **−53% to −80%**, cuts escalations **−90% to −100%**, cuts variance **5.7×**, and raises `M4/S3` throughput **+63%**.
+- **Documentation updated:** `docs/BENCHMARK_REPORT.md`, `docs/NRDA_FA_Benchmark_Report.pdf` (5 pages), `docs/NRDA_FA_Unabridged_Monograph.pdf` (Addendum C, 91 pages), `README.md`, and `REMEDIATION_LOG.md`.
