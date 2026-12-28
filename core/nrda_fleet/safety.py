@@ -134,7 +134,7 @@ class SafetySupervisor:
             gap = self._path_gap(pts_body, v, w, d, L, W)
             if gap is not None:
                 out.gap = gap
-                protect = base * 0.6 + self.reaction * abs(v) + v * v / (2 * self.amr.e_decel)
+                protect = (base * 0.6 if docking else base) + self.reaction * abs(v) + v * v / (2 * self.amr.e_decel)
                 if gap < protect or (not docking and gap <= base):
                     out.cmd, out.brake, out.reason = Command(0.0, 0.0), True, f"protective field ({gap:.2f} m)"
                     return out
@@ -183,6 +183,13 @@ class SafetySupervisor:
                     now_inside = (np.abs(near[:, 0]) <= L) & (np.abs(near[:, 1]) <= self.amr.width / 2)
                     if (inside & ~now_inside).any():
                         w = 0.0
+                        # Do not keep driving straight if straight-ahead travel is also blocked
+                        d_arc = 1.0 if v > 0 else -1.0
+                        s_gap = self._path_gap(pts_body, v, 0.0, d_arc, L, W)
+                        s_stop = (base * 0.6 if docking else base) + self.reaction * abs(v) + v * v / (2 * self.amr.e_decel)
+                        if s_gap is not None and s_gap <= s_stop:
+                            out.cmd, out.brake, out.reason = Command(0.0, 0.0), True, f"arc guard brake ({s_gap:.2f} m)"
+                            return out
                         out.capped, out.reason = True, "arc guard"
                         break
         out.cmd = Command(v, w)

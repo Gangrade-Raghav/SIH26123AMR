@@ -267,7 +267,8 @@ class Sim2D:
 
     def _check_contacts(self) -> None:
         bodies = [Body(rid, r.x, r.y, r.th, r.v,
-                       r.agent.station or "" if r.agent and r.agent.mode in ("charging", "parked") else "")
+                       (r.agent.station or r.agent.goal or "")
+                       if r.agent and r.agent.mode in ("charging", "parked", "to_charger", "to_park") else "")
                   for rid, r in self.robots.items()]
         obs = [(ob.name, ob.box()) for ob in self.obstacles if ob.active(self.t)]
         self.truth.check(self.t, bodies, obs)
