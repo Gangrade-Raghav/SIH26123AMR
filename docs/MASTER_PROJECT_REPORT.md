@@ -3,7 +3,7 @@
 > **Project:** NRDA-FA (Non-blocking, Resilient, Decentralised Autonomy — Fleet Architecture)
 > **Domain:** 20-AMR Autonomous Smart Warehouse Fleet OS (`NRDS` warehouse layout)
 > **Status:** **Frozen Release Candidate (2026-12-27)** — Phases 1–4, Phases F1–F4, Phases G1–G4, Live Follow-Ups #1–#5, Redesigned Web Console
-> **Test Suite:** **440/440 core Python tests passing** · **8 passed / 2 skipped ROS 2 tests** · **0 robot–robot collisions across all post-Phase-1 benchmarks** · **Live Gazebo milestone: `Shift 33:22`, `88` delivered, `0` collisions, `0` near misses**
+> **Test Suite:** **452/452 core Python tests passing** (33 files) · **8 passed / 2 skipped ROS 2 tests** · **0 RR collisions across 45/45 scenario+realistic & 12/12 scaling trials** · **Live Gazebo milestone: `Shift 37:55–38:23`, `113/120` delivered, `0` collisions, `0` near misses, `0` escalated** *(see [`docs/BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md) and Addendum B–C of `NRDA_FA_Unabridged_Monograph.pdf` for the latest 174-trial cross-map & diagnostic results)*
 
 ---
 
@@ -172,7 +172,7 @@ sequenceDiagram
 | `ros2_ws/src/nrda_fleet_ros/` | ROS 2 nodes + Web Console | `edge_agent_node.py`, `gateway_node.py`, `safety_monitor_node.py`, `lidar_emulator_node.py`, `web/{index.html,style.css,app.js}` |
 | `ros2_ws/src/nrds_warehouse_sim/` | Gazebo world, AMR SDF, launch files, config | `config/floor_boxes.yaml` (test props disabled), `launch/fleet_utils.py`, warehouse geometry |
 | `benchmarks/` | Headless multi-seed benchmark harness | `run_scenarios.py` (`--beams`, `--latency`, `--realistic`), `report.py` |
-| `core/tests/` | Comprehensive unit & integration test suite | **439 tests** covering safety, claims, deadlocks, bypass, phantom obstacles, CBBA, GD-RHCR, PIBT-TP, admission control |
+| `core/tests/` | Comprehensive unit & integration test suite | **452 tests (33 files)** covering safety, collision regressions, deadlock escapes, claims, deadlocks, bypass, phantom obstacles, CBBA, GD-RHCR, PIBT-TP, admission control |
 | `audit/` | Immutable historical benchmark archives | `2026-12-26/bench_raw/`, `phase-1-bench/`, `phase-2-bench/`, `phase-F1-bench/`, `phase-F2-bench/`, `phase-F3-bench/`, `phase-G-bench/` |
 
 ---
@@ -263,7 +263,7 @@ sequenceDiagram
 ## 7. Verification, Test Suite & Complete Benchmark Comparisons
 
 ### 7.1 Automated Test Suite (Frozen Release)
-- **Core Python (`PYTHONPATH=core python3 -m pytest core/tests -q --tb=short`):** **439 / 439 passed**
+- **Core Python (`PYTHONPATH=core python3 -m pytest core/tests -q --tb=short`):** **452 / 452 passed** (33 files)
   - Includes regression tests for creeping-motion safety (`test_safety_arc_field.py`), rotate-pad physical margin & DRP backoff preservation (`test_deadlock.py`), `rotation guard` escape, `until=inf` obstacle backoff/reroute, `_collision_recover` phantom cleanup, autonomous DRP rung-4 recovery, phantom-obstacle peer/broadcast filtering (`test_phantom_obstacles.py`, **30/30**), bypass deadlines (`test_bypass_deadline.py`), and Phase G (`test_gd_rhcr.py`, **6/6**).
 - **ROS 2 Jazzy (`ros2_ws/src/nrda_fleet_ros/test/test_*.py`):** **8 passed, 2 skipped**.
 - **Web Console:** `node --check web/app.js` passed; **0 / 71 missing DOM IDs** between `app.js` and `index.html`.
@@ -363,7 +363,7 @@ This chapter documents **every significant failure, dead end, and reverted exper
 
 ### Verification & Benchmarking
 ```bash
-# Core ROS-free test suite (439/439 passing)
+# Core ROS-free test suite (452/452 passing across 33 files)
 PYTHONPATH=core python3 -m pytest core/tests -q --tb=short
 
 # ROS 2 package tests (8 passed, 2 skipped)
@@ -377,7 +377,7 @@ python3 benchmarks/run_scenarios.py --scenarios S1_nominal S3_busy S6_density_10
 ```
 
 ### Frozen Release Sign-Off
-- [x] Core pytest: **439/439 passed**
+- [x] Core pytest: **452/452 passed** (33 files)
 - [x] ROS 2 pytest: **8 passed, 2 skipped**
 - [x] Web console JS & DOM ID audit: **0 syntax errors, 0 missing IDs**
 - [x] 0 robot–robot collisions & 0 near misses across Phase G benchmarks (`audit/phase-G-bench/`)

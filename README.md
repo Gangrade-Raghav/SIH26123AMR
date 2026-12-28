@@ -5,7 +5,7 @@
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/jazzy/)
 [![Gazebo Harmonic](https://img.shields.io/badge/Gazebo-Harmonic_8.11-F58113)](https://gazebosim.org/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Core Tests](https://img.shields.io/badge/core_tests-448_passing-22C55E)](#build-run--quick-start)
+[![Core Tests](https://img.shields.io/badge/core_tests-452_passing-22C55E)](#build-run--quick-start)
 [![Safety](https://img.shields.io/badge/RR_collisions-0-22C55E)](#verified-benchmarks--live-results)
 
 <p align="center">
@@ -124,12 +124,12 @@ The goal of this project (**SIH26123**) is a **fully decentralised, real-time, c
 |---|---|
 | `core/visison/` | Core planning primitives: reservation-aware bypass planner, ORCA-DD, emergency/standoff logic, `MotionArbiter` |
 | `core/nrda_fleet/` | ROS-free fleet OS: `agent.py`, `gd_rhcr.py`, `claims.py`, `deadlock.py`, `scheduler.py`, `lane_graph.py`, `allocation.py`, `bypass.py`, `standoff.py`, `safety.py`, `sim2d.py`, `metrics.py` |
-| `core/tests/` | **448 unit & integration tests** (including `test_gd_rhcr.py`, `test_deadlock_escapes.py`, `test_drp_rungs.py`, `test_standoff_wiring.py`) |
+| `core/tests/` | **452 unit & integration tests** across **33 files** (including `test_gd_rhcr.py`, `test_deadlock_escapes.py`, `test_collision_regressions.py`, `test_drp_rungs.py`, `test_standoff_wiring.py`) |
 | `ros2_ws/src/nrds_warehouse_sim/` | Gazebo Harmonic warehouse world, AMR-01 SDF model, 20 assigned parking/charger bays, fleet config (`fleet.yaml`, `floor_boxes.yaml`), launch files |
 | `ros2_ws/src/nrda_msgs/` | Typed ROS 2 peer-bus messages (`RobotState`, `ClaimSet`, `Bid`, `Task`, `Alert`, `Control`, `SafetyEvent`) |
 | `ros2_ws/src/nrda_fleet_ros/` | Edge-agent node, lidar emulator, independent `safety_monitor_node`, RViz fleet view, web gateway & redesigned console (`web/`) |
 | `benchmarks/` | 2-D multi-seed scenario runner (`S1_nominal` … `S6_density_10`) and KPI reporter |
-| `docs/` | 84-page monograph PDF, Master Project Report, algorithm spec, audit, architecture, interfaces, safety case, and runbook |
+| `docs/` | Full monograph PDF (`NRDA_FA_Unabridged_Monograph.pdf`), 5-page benchmark report PDF, Master Project Report, algorithm spec, audit, architecture, interfaces, safety case, and runbook |
 
 ---
 

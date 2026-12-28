@@ -53,7 +53,7 @@ There are also restricted environment metadata directories in the parent workspa
 
 ### Git provenance
 
-The active development base is `c2ad181dddc40f6ed085dbfe4db46fbd407ca06c`.
+The active development base has moved past historical snapshot `c2ad181dddc40f6ed085dbfe4db46fbd407ca06c` to Phase H (`3df88e6` on `main`). See `REMEDIATION_LOG.md` and `docs/BENCHMARK_REPORT.md` for current status.
 The validated implementation is `86b61e1f127a167f71111a72d930589eede8edf4`, tag `report-validation-2026-12-13` in the validation checkout.
 The evidence/documentation revision is `69c5f8b03f1743aa197162ed892da18cfe9aa77d`, tag `report-evidence-2026-12-13`.
 The evidence commit adds validation and corrects stale cadence comments; `documentation_equivalence.json` records checks that the listed corrections do not alter runtime semantics. The active checkout can still contain those older comments. Treat configuration and executed code as authoritative over stale prose.
