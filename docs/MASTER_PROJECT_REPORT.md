@@ -3,7 +3,7 @@
 > **Project:** NRDA-FA (Non-blocking, Resilient, Decentralised Autonomy — Fleet Architecture)
 > **Domain:** 20-AMR Autonomous Smart Warehouse Fleet OS (`NRDS` warehouse layout)
 > **Status:** **Frozen Release Candidate (2026-12-27)** — Phases 1–4, Phases F1–F4, Phases G1–G4, Live Follow-Ups #1–#5, Redesigned Web Console
-> **Test Suite:** **457/457 core Python tests passing** (34 files) · **8 passed / 2 skipped ROS 2 tests** · **0 RR collisions across 45/45 scenario+realistic, 12/12 scaling & 60/60 M1 external-baseline trials** · **Latest live Gazebo Harmonic v4 verify (`v4_gz_verify`): `777.0 s`, `55/104` delivered (`256.5/h`), `0` collisions, `0` near misses, `0` escalated, `14.14 ms` p95** *(see [`docs/BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md), [`docs/SAFETY_ENVELOPE_PROPOSITION.md`](SAFETY_ENVELOPE_PROPOSITION.md), and Addendum D of `NRDA_FA_Unabridged_Monograph.pdf`)*
+> **Test Suite:** **457/457 core Python tests passing** (34 files) · **16/16 ROS 2 tests passing** · **0 RR collisions across 45/45 scenario+realistic, 12/12 scaling & 60/60 M1 external-baseline trials** · **Latest live Gazebo Harmonic v4 verify (`v4_gz_verify`): `777.0 s`, `55/104` delivered (`256.5/h`), `0` collisions, `0` near misses, `0` escalated, `14.14 ms` p95** *(see [`docs/BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md), [`docs/SAFETY_ENVELOPE_PROPOSITION.md`](SAFETY_ENVELOPE_PROPOSITION.md), and Addendum D of `NRDA_FA_Unabridged_Monograph.pdf`)*
 
 ---
 
