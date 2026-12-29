@@ -86,6 +86,7 @@ class AgentConfig:
     latency: float = 0.0  # s from a command to its effect on the wheels + age of the pose / speed feedback
     # (Gazebo through ros_gz_bridge: ~0.1 s). Tracking and the safety layer act on the pose predicted this far
     # ahead, so a turn next to a rack is judged where the robot will really be when the command lands.
+    latency_dedup: bool = True  # avoid double-counting cfg.latency in safety.reaction/scan_age when pose_c/pts_b already predict ahead
     peer_timeout: float = 3.0
     orca: bool = True
     safety: bool = True
@@ -104,7 +105,7 @@ class AgentConfig:
     pack_zone_cap: int = 2  # Phase G1: combined admission cap across packing_induct_1/2/3 dead-end corner
     obstacle_broadcast_scans: int = 15  # Phase G1: local-first (5 scans), fleet broadcast after 15 scans (1.5 s)
     pibt_tp: bool = True  # Phase G2: decentralized PIBT-TP temporary dead-end priority + priority inheritance
-    gd_rhcr: bool = True  # Phase G3: group decentralized rolling-horizon collision resolution
+    gd_rhcr: bool = True  # Phase G3 / PC-RHCR: peer-claim windowed replanner (wire key kept for compatibility)
 
 
 @dataclass
@@ -161,8 +162,9 @@ class EdgeAgent:
             neighbours=self._orca_inputs, orca_cfg=OrcaConfig(tau=2.0, neighbour_range=6.0, headway=0.6),
             orca_enabled=cfg.orca, odom_timeout=0.5)
         self.safety = SafetySupervisor(self.amr, enabled=cfg.safety)
-        self.safety.reaction += cfg.latency
-        self.safety.scan_age += cfg.latency
+        if not cfg.latency_dedup:
+            self.safety.reaction += cfg.latency
+            self.safety.scan_age += cfg.latency
         self.static_map = static_map
         self.tracker = ObjectTracker(prefix=f"{robot_id}.T")
         self.monitor = EmergencyMonitor(robot_id, self.amr.e_decel,
@@ -359,7 +361,7 @@ class EdgeAgent:
             return
         if msg.kind == "gd_rhcr":
             if self.cfg.gd_rhcr:
-                from .gd_rhcr import RHCRPlan
+                from .pc_rhcr import RHCRPlan
                 self._gd_rhcr_on_plan(RHCRPlan.from_json(msg.detail))
             return
         if msg.kind == "drp_done":
@@ -2006,7 +2008,7 @@ class EdgeAgent:
                 frontier.append((self.rid, depth + 1))
         return best
 
-    # ============================================================ Phase G3: GD-RHCR
+    # ============================================================ Phase G3: PC-RHCR
 
     def _gd_rhcr_tick(self, t: float) -> None:
         """Proactive group-decentralized rolling-horizon collision resolution (1 Hz)."""
@@ -2015,7 +2017,7 @@ class EdgeAgent:
                 or t - self.__dict__.get("_rhcr_tick_t", -1e9) < 1.0):
             return
         self._rhcr_tick_t = t
-        from .gd_rhcr import MemberState, elect_leader, find_conflict_group, solve_group
+        from .pc_rhcr import MemberState, elect_leader, find_conflict_group, solve_group
 
         def _claims_of(by_res) -> tuple[tuple[str, int, float, float], ...]:
             out = []
@@ -2081,7 +2083,7 @@ class EdgeAgent:
             self._rhcr_reroute_t = self.t
             k, i = d.avoid_res
             self._forbid_resource(k, i)
-            self._reroute(f"GD-RHCR {plan.epoch}: proactive reroute around {k}[{i}] (delay {d.delay_s:.1f} s)")
+            self._reroute(f"PC-RHCR {plan.epoch}: proactive reroute around {k}[{i}] (delay {d.delay_s:.1f} s)")
 
     # ============================================================ L4 allocation
 
@@ -2321,16 +2323,22 @@ class EdgeAgent:
                 continue
             if abs(math.sin(p.th - self.pose[2])) <= 0.5:
                 continue
-            if abs(self.v) + abs(p.v) < 0.03:
-                continue
             px = p.x + age*p.v*math.cos(p.th)
             py = p.y + age*p.v*math.sin(p.th)
+            if abs(self.v) + abs(p.v) < 0.03:
+                # Only latch on actual body overlap (clearance=0.0) and yield asymmetrically so
+                # the higher-priority robot can clear without a mutual permanent brake deadlock.
+                if (id_key(self.rid) > id_key(rid)
+                        and crossing_conflict_time(self.pose, 0.0, (px, py, p.th), 0.0,
+                                                   self.amr.length, self.amr.width, 0.0) == 0.0):
+                    return rid, 0.0
+                continue
             # Include actuation, message age and cooperative braking delay.
-            horizon = (self.monitor.cfg.t_react_other + self.cfg.latency + age
-                       + max(abs(self.v), abs(p.v))/self.amr.e_decel)
             ttc = crossing_conflict_time(self.pose, self.v, (px, py, p.th), p.v,
                                          self.amr.length, self.amr.width,
                                          self.monitor.cfg.min_gap)
+            horizon = (self.monitor.cfg.t_react_other + self.cfg.latency + age
+                       + max(abs(self.v), abs(p.v))/self.amr.e_decel)
             if ttc <= horizon:
                 return rid, ttc
         return None
