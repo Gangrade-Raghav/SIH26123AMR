@@ -5,7 +5,7 @@
 [![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/jazzy/)
 [![Gazebo Harmonic](https://img.shields.io/badge/Gazebo-Harmonic_8.11-F58113)](https://gazebosim.org/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Core Tests](https://img.shields.io/badge/core_tests-452_passing-22C55E)](#build-run--quick-start)
+[![Core Tests](https://img.shields.io/badge/core_tests-457_passing-22C55E)](#build-run--quick-start)
 [![Safety](https://img.shields.io/badge/RR_collisions-0-22C55E)](#verified-benchmarks--live-results)
 
 <p align="center">
@@ -45,7 +45,7 @@ The goal of this project (**SIH26123**) is a **fully decentralised, real-time, c
   │ L5  Task lifecycle · battery · health   │                     near misses → /fleet/safety_events)
   │ L4  CBBA auction (lane-graph costs)     │
   │ L3  A* routing · space-time claims ·    │
-  │     GD-RHCR · PIBT-TP · admission cap   │
+  │     PC-RHCR · PIBT-TP · admission cap   │
   │ L2  visison bypass + L2b chain-reverse  │
   │ L1  Lidar tracking · risk P=Φ(−m/σ) ·   │
   │     ORCA-DD · MotionArbiter · E-stop    │──▶ /AMR_i/cmd_vel  (only writer per robot)
@@ -67,13 +67,13 @@ The goal of this project (**SIH26123**) is a **fully decentralised, real-time, c
 |---|---|---|
 | **L5 — Task & Health** | Mission lifecycle, battery guardrails, watchdog, assigned home parking | State machine, fault isolation, task re-auction on silent peer, `_go_park()` home-bay assignment (`agent.py`) |
 | **L4 — Allocation** | Decentralised task assignment | **CBBA** (Consensus-Based Bundle Algorithm) with lane-graph travel-cost bids & congestion awareness (`allocation.py`) |
-| **L3 — Routing & Coordination** | Global paths, reservations, congestion & deadlock avoidance | Time-aware **A\*** on directed lane graph (`lane_graph.py`), owner-authoritative space-time `ClaimBook` (`claims.py`), **GD-RHCR** proactive group replanning (`gd_rhcr.py`), **PIBT-TP** dead-end & bounded priority inheritance, `pack_zone_cap = 2` admission control, **DRP** 3-rung + autonomous escalation (`deadlock.py`) |
+| **L3 — Routing & Coordination** | Global paths, reservations, congestion & deadlock avoidance | Time-aware **A\*** on directed lane graph (`lane_graph.py`), owner-authoritative space-time `ClaimBook` (`claims.py`), **PC-RHCR** peer-claim windowed replanner (`pc_rhcr.py`; `gd_rhcr.py` shim), **PIBT-TP** dead-end & bounded priority inheritance, `pack_zone_cap = 2` admission control, **DRP** 3-rung + autonomous escalation (`deadlock.py`) |
 | **L2 — Local Manoeuvre** | Dynamic lane bypass & tight-aisle yielding | Reservation-aware `visison` **BypassPlanner** (`bypass.py`) + **L2b** chain-reverse standoff protocol (`standoff.py`) |
 | **L1 — Perception & Safety** | Obstacle tracking, collision avoidance & hard safety stop | Static-map lidar filtering, alpha-beta tracker, probabilistic collision risk $P = \Phi(-m/\sigma)$, **ORCA-DD**, ISO 3691-4 style speed-scaled protective fields, rotation guard, latency compensation (`safety.py`) |
 
 ### Key Engineering Breakthroughs
 1. **Proactive Decentralised Conflict Resolution (`Phase G`):**
-   - **GD-RHCR (`core/nrda_fleet/gd_rhcr.py`):** forms local 2–5 AMR transitive conflict groups over a 10 s horizon, elects a deterministic leader (`min id_key`), and issues proactive reroutes/yields over `AlertMsg("gd_rhcr")` — skipping reroutes within `2.5 m` of a robot's goal bay so docking completes cleanly.
+   - **PC-RHCR (`core/nrda_fleet/pc_rhcr.py`):** renamed from `GD-RHCR` to avoid colliding with DeWeese, Li & Qu (`arXiv:2608.17928`, Aug 2026); forms local 2–5 AMR transitive conflict groups over a 10 s horizon, elects a deterministic leader (`min id_key`), and issues proactive reroutes/yields over `AlertMsg("gd_rhcr")` — skipping reroutes within `2.5 m` of a robot's goal bay so docking completes cleanly.
    - **PIBT-TP (`_effective_priority()`):** boosts priority by `+10` for robots exiting dead-end stations/bays and propagates bounded, cycle-safe priority inheritance (depth 4) across reverse wait edges inside both `claims.py` and `gd_rhcr.py`.
    - **Pack-zone admission control (`pack_zone_cap = 2`):** prevents more than 2 AMRs from piling into the `packing_induct_1/2/3` dead-end corner simultaneously.
    - **Perception hygiene:** requires 15 lidar scans (vs. 5 local) before broadcasting an unmapped obstacle fleet-wide, ignores peer bodies (`pad = 1.2 m`), and expires unseen `lidar:*` entries locally after 60 s.
@@ -124,7 +124,7 @@ The goal of this project (**SIH26123**) is a **fully decentralised, real-time, c
 |---|---|
 | `core/visison/` | Core planning primitives: reservation-aware bypass planner, ORCA-DD, emergency/standoff logic, `MotionArbiter` |
 | `core/nrda_fleet/` | ROS-free fleet OS: `agent.py`, `gd_rhcr.py`, `claims.py`, `deadlock.py`, `scheduler.py`, `lane_graph.py`, `allocation.py`, `bypass.py`, `standoff.py`, `safety.py`, `sim2d.py`, `metrics.py` |
-| `core/tests/` | **452 unit & integration tests** across **33 files** (including `test_gd_rhcr.py`, `test_deadlock_escapes.py`, `test_collision_regressions.py`, `test_drp_rungs.py`, `test_standoff_wiring.py`) |
+| `core/tests/` | **457 unit & integration tests** across **34 files** (including `test_v4_upgrades.py`, `test_gd_rhcr.py`, `test_deadlock_escapes.py`, `test_collision_regressions.py`, `test_drp_rungs.py`, `test_standoff_wiring.py`) |
 | `ros2_ws/src/nrds_warehouse_sim/` | Gazebo Harmonic warehouse world, AMR-01 SDF model, 20 assigned parking/charger bays, fleet config (`fleet.yaml`, `floor_boxes.yaml`), launch files |
 | `ros2_ws/src/nrda_msgs/` | Typed ROS 2 peer-bus messages (`RobotState`, `ClaimSet`, `Bid`, `Task`, `Alert`, `Control`, `SafetyEvent`) |
 | `ros2_ws/src/nrda_fleet_ros/` | Edge-agent node, lidar emulator, independent `safety_monitor_node`, RViz fleet view, web gateway & redesigned console (`web/`) |
@@ -154,7 +154,8 @@ Verified directly from `audit/phase-F3-bench/` and `audit/phase-G-bench/`:
 Full reproducible results, IEEE plots, and per-trial tables are documented in [`docs/BENCHMARK_REPORT.md`](docs/BENCHMARK_REPORT.md) and [`docs/NRDA_FA_Benchmark_Report.pdf`](docs/NRDA_FA_Benchmark_Report.pdf):
 - **96-trial single-site suite (`M1_nrds`):** `0` RR collisions across all 45/45 scenario+realistic runs and 12/12 scaling runs (`S1_nominal`: **`242.4 ± 6.8`/h**, `0` escalations; `w = 16 s` peak `S3_busy`: **`310.1 ± 27.1`/h**, `0` escalations, `16.4 ms` p95).
 - **18-trial cross-map suite (`M2_fulfillment`, `M3_sortation`, `M4_deeptree`, zero `core/` changes):** `M3_sortation` reached **`434.0 ± 43.4`/h** (`462.0/h` peak, **`0/0` collisions**, **`12.3 ms`** p95); `M4_deeptree` exposed the single-spine cul-de-sac phase transition at `n = 15 → 20` (`258.0 → 62.0/h`, stalls `1,552 → 6,777 s`).
-- **Priority 1 collision root-cause fixes (`10 → 2`, −80%; `5/7` trials now `0`):** kept full `base` protective margin when `not docking` and added straight-path braking inside `arc guard` (`core/nrda_fleet/safety.py`); aligned charger-tower docking ignore in `core/nrda_fleet/sim2d.py` with `safety_monitor_node.py:91` (`core/tests/test_collision_regressions.py`, **50/50** safety/DRP tests passing).
+- **Priority 1 collision root-cause fixes (`10 → 2 → 0`, 100% eliminated across all 7 replays):** kept full `base` protective margin when `not docking` and added straight-path braking inside `arc guard` (`core/nrda_fleet/safety.py`); aligned charger-tower docking ignore + `undock` leg grace in `core/nrda_fleet/sim2d.py`; added asymmetric stationary overlap brake latch (`clearance = 0.0`, `id_key`) in `core/nrda_fleet/agent.py` (`core/tests/test_collision_regressions.py` + `test_v4_upgrades.py`, **457/457** core tests passing).
+- **Paper v4 upgrades (`branch: paper-v4-upgrades`, commit `f9cd17b`):** deduplicated `cfg.latency` compensation (`latency_dedup = True`, `+17.3%` S1 / `+21.3%` S3 throughput, `−41%` / `−43%` stalls, `0/0` collisions; formal bound in [`docs/SAFETY_ENVELOPE_PROPOSITION.md`](docs/SAFETY_ENVELOPE_PROPOSITION.md)), **`external_baselines` (`75` runs, `n=5`)** beating `EXT_pibt_tp` on `S1` stalls **−84%** & wait **−78%** (`p = 0.0625`), and **live 3-D Gazebo Harmonic verification shift (`v4_gz_verify`)**: `777 s`, `55/104` delivered (**`256.5/h`**), **`0` collisions**, **`0` near misses**, **`0` escalated**, **`14.14 ms` p95**.
 - **Priority 3 `2×2` factorial (`beams × latency`):** **`0.1 s` actuation latency** — not 271 lidar beams — causes virtually the entire `~2×` throughput collapse (`S1`: `248 → 112/h` at 0.1 s vs. `248 → 230/h` for 271 beams at 0.0 s).
 - **Priority 4 fixed-priority baseline vs. full `NRDA-FA`:** On `M1_nrds`, full `NRDA-FA` slashes persistent stalls **−53% to −80%**, cuts escalations **−90% to −100%** (`S1`: `3 → 0`; `S3`: `10 → 1`), and cuts variance **5.7×**; on saturated `M4/S3`, it raises throughput **+63%** (`38 → 62/h`).
 
@@ -196,7 +197,7 @@ The 20 AMRs spawn parked at their assigned bays (5 chargers, 15 sleeping bays) w
 | `./nrda.sh sim gui:=false` | Headless Gazebo with RViz2 + console (~1.0× real time) |
 | `./nrda.sh sim sensor_profile:=fleet` | GPU lidars instead of CPU lidar model |
 | `./nrda.sh sim sim_speed:=1.5` | Target 1.5× real time when CPU headroom permits |
-| `./nrda.sh test` | Run core pytest suite (**452 tests**) + ROS 2 tests |
+| `./nrda.sh test` | Run core pytest suite (**457 tests**) + ROS 2 tests |
 | `./nrda.sh bench --quick` | Run the 2-D multi-seed scenario benchmark + KPI report (`--realistic` for 271 beams, 0.1 s latency) |
 | `./nrda.sh stop` | Cleanly stop all simulation processes |
 

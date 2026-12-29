@@ -3,7 +3,7 @@
 > **Project:** NRDA-FA (Non-blocking, Resilient, Decentralised Autonomy — Fleet Architecture)
 > **Domain:** 20-AMR Autonomous Smart Warehouse Fleet OS (`NRDS` warehouse layout)
 > **Status:** **Frozen Release Candidate (2026-12-27)** — Phases 1–4, Phases F1–F4, Phases G1–G4, Live Follow-Ups #1–#5, Redesigned Web Console
-> **Test Suite:** **452/452 core Python tests passing** (33 files) · **8 passed / 2 skipped ROS 2 tests** · **0 RR collisions across 45/45 scenario+realistic & 12/12 scaling trials** · **Live Gazebo milestone: `Shift 37:55–38:23`, `113/120` delivered, `0` collisions, `0` near misses, `0` escalated** *(see [`docs/BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md) and Addendum B–C of `NRDA_FA_Unabridged_Monograph.pdf` for the latest 174-trial cross-map & diagnostic results)*
+> **Test Suite:** **457/457 core Python tests passing** (34 files) · **8 passed / 2 skipped ROS 2 tests** · **0 RR collisions across 45/45 scenario+realistic, 12/12 scaling & 60/60 M1 external-baseline trials** · **Latest live Gazebo Harmonic v4 verify (`v4_gz_verify`): `777.0 s`, `55/104` delivered (`256.5/h`), `0` collisions, `0` near misses, `0` escalated, `14.14 ms` p95** *(see [`docs/BENCHMARK_REPORT.md`](BENCHMARK_REPORT.md), [`docs/SAFETY_ENVELOPE_PROPOSITION.md`](SAFETY_ENVELOPE_PROPOSITION.md), and Addendum D of `NRDA_FA_Unabridged_Monograph.pdf`)*
 
 ---
 
@@ -20,7 +20,7 @@
 | **L3 Reservations** | **Owner-Authoritative Space-Time Claims** | Each robot publishes its own 8.0 s rolling claim snapshot (`ClaimMsg`). Every replica computes the exact same winner deterministically with zero negotiation round-trips. | `core/nrda_fleet/claims.py:94` (`on_msg`), `claims.py:134` (`_wins`) |
 | **L3 Flow Control** | **Green-Wave Approach Speed Scaling** | For short delays (`0.1 < wait_for ≤ 4.0 s`) with `≥ 1.5 m` approach distance, modulates `v_max` (`0.35 × v_cruise ≤ v_green < v_cruise`) to glide into the safe interval instead of braking to zero. | `core/nrda_fleet/scheduler.py:419` (`_scale_approach_speed`) |
 | **L3 Yielding** | **Decentralized PIBT-TP (Priority Inheritance + Temporary Priorities)** | Gives robots exiting dead-ends/reverse bays `+10` temporary override priority and propagates urgency through reverse `waiting_for` chains (depth ≤ 4, cycle-safe BFS). | `core/nrda_fleet/claims.py:164`, `agent.py:1880` (`_effective_priority`) |
-| **L3 Proactive MAPF** | **GD-RHCR (Group Decentralized Rolling-Horizon Collision Resolution)** | Forms transitive overlapping conflict groups (`2–5` AMRs) over a `10.0 s` rolling horizon; lowest `id_key` runs windowed Prioritized Planning **while moving** and broadcasts `pass`/`yield`/`reroute` via `AlertMsg("gd_rhcr")`. | `core/nrda_fleet/gd_rhcr.py` (189 LOC), `agent.py:1916` (`_gd_rhcr_tick`) |
+| **L3 Proactive MAPF** | **PC-RHCR (Peer-Claim Windowed Replanner)** *(renamed from `GD-RHCR`, citing DeWeese, Li & Qu `arXiv:2608.17928`, 2026)* | Forms transitive overlapping conflict groups (`2–5` AMRs) over a `10.0 s` rolling horizon; lowest `id_key` runs windowed Prioritized Planning **while moving** and broadcasts `pass`/`yield`/`reroute` via `AlertMsg("gd_rhcr")`. | `core/nrda_fleet/pc_rhcr.py` (`gd_rhcr.py` shim), `agent.py:2011` (`_gd_rhcr_tick`) |
 | **L2 Local Maneuvre** | **Dynamic Lane-Frame Bypass (`visison`)** | Swings around unmapped obstacles or stopped peers using oncoming lanes when clear; bounded by `HOLD_MAX = 8.0 s`, `STALL_MAX = 8.0 s`, `MANOEUVRE_MAX = 60.0 s`, with `15 s` L2 retry cooldown and cell forbid on expiry. | `core/nrda_fleet/bypass.py:46–48`, `bypass.py:207` (`tick`), `core/visison/planner.py` (638 LOC) |
 | **L2b Evasion** | **Chain-Reverse Standoff Resolution** | Requests blocking robots in an adjacent lane to chain-reverse when a bypassing robot is stranded between lanes. | `core/nrda_fleet/standoff.py` (232 LOC), `core/visison/standoff.py` (1,084 LOC) |
 | **Deadlock Recovery** | **WFG Cycle Detection + DRP (D1–D6) + Anti-Relapse Tokens** | Tarjan/witness cycle detection on gossiped `waiting_for` edges; classifies deadlocks into 6 geometric types (`D1–D6`), runs 3 escalating rungs (`20 s` each), issues `15 s` anti-relapse tokens, and attempts autonomous backoff/reroute on rung 4 (`drp_escalated`). | `core/nrda_fleet/waitgraph.py` (158 LOC), `deadlock.py` (426 LOC), `agent.py:1697` (`_drp_timeout`), `agent.py:1732` (`_drp_on_plan`) |
@@ -172,7 +172,7 @@ sequenceDiagram
 | `ros2_ws/src/nrda_fleet_ros/` | ROS 2 nodes + Web Console | `edge_agent_node.py`, `gateway_node.py`, `safety_monitor_node.py`, `lidar_emulator_node.py`, `web/{index.html,style.css,app.js}` |
 | `ros2_ws/src/nrds_warehouse_sim/` | Gazebo world, AMR SDF, launch files, config | `config/floor_boxes.yaml` (test props disabled), `launch/fleet_utils.py`, warehouse geometry |
 | `benchmarks/` | Headless multi-seed benchmark harness | `run_scenarios.py` (`--beams`, `--latency`, `--realistic`), `report.py` |
-| `core/tests/` | Comprehensive unit & integration test suite | **452 tests (33 files)** covering safety, collision regressions, deadlock escapes, claims, deadlocks, bypass, phantom obstacles, CBBA, GD-RHCR, PIBT-TP, admission control |
+| `core/tests/` | Comprehensive unit & integration test suite | **457 tests (34 files)** covering safety, collision regressions, v4 upgrades (`PC-RHCR`, `latency_dedup`, asymmetric crossing-brake latch, `undock` grace), deadlock escapes, claims, deadlocks, bypass, phantom obstacles, CBBA, PIBT-TP, admission control |
 | `audit/` | Immutable historical benchmark archives | `2026-12-26/bench_raw/`, `phase-1-bench/`, `phase-2-bench/`, `phase-F1-bench/`, `phase-F2-bench/`, `phase-F3-bench/`, `phase-G-bench/` |
 
 ---
@@ -263,7 +263,7 @@ sequenceDiagram
 ## 7. Verification, Test Suite & Complete Benchmark Comparisons
 
 ### 7.1 Automated Test Suite (Frozen Release)
-- **Core Python (`PYTHONPATH=core python3 -m pytest core/tests -q --tb=short`):** **452 / 452 passed** (33 files)
+- **Core Python (`PYTHONPATH=core python3 -m pytest core/tests -q --tb=short`):** **457 / 457 passed** (34 files)
   - Includes regression tests for creeping-motion safety (`test_safety_arc_field.py`), rotate-pad physical margin & DRP backoff preservation (`test_deadlock.py`), `rotation guard` escape, `until=inf` obstacle backoff/reroute, `_collision_recover` phantom cleanup, autonomous DRP rung-4 recovery, phantom-obstacle peer/broadcast filtering (`test_phantom_obstacles.py`, **30/30**), bypass deadlines (`test_bypass_deadline.py`), and Phase G (`test_gd_rhcr.py`, **6/6**).
 - **ROS 2 Jazzy (`ros2_ws/src/nrda_fleet_ros/test/test_*.py`):** **8 passed, 2 skipped**.
 - **Web Console:** `node --check web/app.js` passed; **0 / 71 missing DOM IDs** between `app.js` and `index.html`.
@@ -363,7 +363,7 @@ This chapter documents **every significant failure, dead end, and reverted exper
 
 ### Verification & Benchmarking
 ```bash
-# Core ROS-free test suite (452/452 passing across 33 files)
+# Core ROS-free test suite (457/457 passing across 34 files)
 PYTHONPATH=core python3 -m pytest core/tests -q --tb=short
 
 # ROS 2 package tests (8 passed, 2 skipped)
@@ -377,7 +377,7 @@ python3 benchmarks/run_scenarios.py --scenarios S1_nominal S3_busy S6_density_10
 ```
 
 ### Frozen Release Sign-Off
-- [x] Core pytest: **452/452 passed** (33 files)
+- [x] Core pytest: **457/457 passed** (34 files)
 - [x] ROS 2 pytest: **8 passed, 2 skipped**
 - [x] Web console JS & DOM ID audit: **0 syntax errors, 0 missing IDs**
 - [x] 0 robot–robot collisions & 0 near misses across Phase G benchmarks (`audit/phase-G-bench/`)

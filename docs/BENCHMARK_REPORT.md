@@ -182,3 +182,51 @@ All single-site and cross-map runs execute for `600 s` simulated time using `Sim
 | `M4_deeptree__S1_nominal__full_nrda_fa` | 3 | 40.0±9.2 | 53.3±1.5 | 585.0±14.6 | 255.5±34.8 | 6121.2±831.3 | 0/0 | 22 | 4/6 | 9.8±3.8 | 120.5 |
 | `M4_deeptree__S3_busy__fixed_prio` | 3 | 38.0±9.2 | 113.7±1.5 | 590.0±7.3 | 317.5±25.2 | 7626.0±203.0 | 0/0 | 34 | 8/19 | 9.5±1.6 | 138.8 |
 | `M4_deeptree__S3_busy__full_nrda_fa` | 3 | 62.0±19.3 | 109.7±3.2 | 590.0±7.3 | 312.8±24.3 | 6776.5±897.5 | 1/0 | 45 | 11/16 | 7.0±1.4 | 135.1 |
+
+## 11. Paper v4 Upgrades (`branch: paper-v4-upgrades`, commit `f9cd17b`)
+
+Raw data: `audit/paper_v4_bench/{summary.md, gazebo_v4_verify.json, raw/*.json}` · Formal bound: `docs/SAFETY_ENVELOPE_PROPOSITION.md` · Runner: `benchmarks/paper_v4_bench.py`.
+
+### 11.1 Final Collision Replay Closure (`10 → 2 → 0`, 7/7 Replays Clean)
+- **`A2_pack_cap_s1` (`1 → 0`):** Kept `docked_at` active while `legs[0].tag == "undock"` in `core/nrda_fleet/sim2d.py`.
+- **`M4_S3_s1` (`1 → 0`):** Asymmetric stationary overlap latch (`clearance = 0.0`, `id_key(self.rid) > id_key(rid)`) in `core/nrda_fleet/agent.py`.
+
+### 11.2 Deduplicated Latency Compensation (`latency_ablation`, `M1_nrds`, `beams=271`, `n=3`)
+| Config | n | Thru (/h) mean±SD (±95%CI) | Backlog | Stall (s) | Wait (s) | Coll RR/St | Res/Esc | p95 (ms) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| `S1_nominal__ideal_0s` | 3 | 214.0±9.2 (±10.4) | 24.3 | 884 | 1231 | 0/1 | 13/4 | 26.9 |
+| `S1_nominal__v3_double` | 3 | 104.0±42.1 (±47.7) | 42.7 | 1496 | 1588 | 0/1 | 13/0 | 30.8 |
+| `S1_nominal__v4_dedup` | 3 | **122.0±3.5 (±3.9)** | 39.7 | **881** | **1236** | **0/0** | 24/1 | **25.8** |
+| `S3_busy__ideal_0s` | 3 | 166.0±28.4 (±32.1) | 92.3 | 3043 | 3690 | 0/1 | 20/11 | 29.5 |
+| `S3_busy__v3_double` | 3 | 94.0±42.6 (±48.2) | 104.3 | 2444 | 2807 | 0/0 | 24/9 | 26.2 |
+| `S3_busy__v4_dedup` | 3 | **114.0±45.3 (±51.3)** | 101.0 | **1397** | **2496** | **0/0** | 54/9 | **20.7** |
+
+### 11.3 External Baselines (`75/75` Runs, `n=5`, `beams=91`, Matched Diff-Drive + Lidar Stack)
+| Config | n | Thru (/h) mean±SD (±95%CI) | Backlog | Stall (s) | Wait (s) | Coll RR/St | Res/Esc | p95 (ms) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| `M1_nrds__S1_nominal_l00__EXT_fixed_prio` | 5 | 241.2±54.9 (±48.1) | 19.8 | 1569 | 2574 | 0/0 | 43/10 | 23.4 |
+| `M1_nrds__S1_nominal_l00__EXT_pibt_tp` | 5 | 222.0±84.0 (±73.6) | 23.0 | 2126 | 3145 | 0/0 | 40/14 | 25.3 |
+| `M1_nrds__S1_nominal_l00__NRDA_FA_v4` | 5 | 232.8±15.5 (±13.6) | 21.2 | **341** | **690** | **0/0** | 11/**3** | **22.9** |
+| `M1_nrds__S1_nominal_l10__EXT_fixed_prio` | 5 | 76.8±26.6 (±23.3) | 47.2 | 2879 | 3860 | 0/0 | 45/31 | 22.0 |
+| `M1_nrds__S1_nominal_l10__EXT_pibt_tp` | 5 | 117.6±31.9 (±28.0) | 40.4 | 1730 | 3210 | 0/0 | 50/10 | 32.4 |
+| `M1_nrds__S1_nominal_l10__NRDA_FA_v4` | 5 | 92.4±27.7 (±24.3) | 44.6 | **1539** | **1982** | **0/0** | 33/**9** | **20.5** |
+| `M1_nrds__S3_busy_l00__EXT_fixed_prio` | 5 | 259.2±64.0 (±56.1) | 76.8 | 2303 | 3652 | 0/0 | 51/20 | 24.0 |
+| `M1_nrds__S3_busy_l00__EXT_pibt_tp` | 5 | 232.8±112.8 (±98.9) | 81.2 | 2945 | 4393 | 0/0 | 44/12 | 26.1 |
+| `M1_nrds__S3_busy_l00__NRDA_FA_v4` | 5 | 240.0±88.9 (±77.9) | 80.0 | **1546** | **1992** | **0/0** | 33/**6** | **21.7** |
+| `M1_nrds__S3_busy_l10__EXT_fixed_prio` | 5 | 110.4±47.4 (±41.5) | 101.6 | 2919 | 3955 | 0/0 | 72/23 | 22.7 |
+| `M1_nrds__S3_busy_l10__EXT_pibt_tp` | 5 | 120.0±41.4 (±36.2) | 100.0 | 1870 | 3451 | 0/0 | 61/14 | 26.0 |
+| `M1_nrds__S3_busy_l10__NRDA_FA_v4` | 5 | 94.8±32.1 (±28.2) | 104.2 | 2367 | **2961** | **0/0** | 61/22 | **20.3** |
+| `M4_deeptree__S3_busy_l00__EXT_fixed_prio` | 5 | 38.4±6.8 (±6.0) | 113.6 | 7650 | 6773 | 0/0 | 10/32 | 15.6 |
+| `M4_deeptree__S3_busy_l00__EXT_pibt_tp` | 5 | 39.6±8.0 (±7.1) | 113.4 | 7545 | 6600 | 1/0 | 10/28 | 14.9 |
+| `M4_deeptree__S3_busy_l00__NRDA_FA_v4` | 5 | **48.0±9.5 (±8.3)** | 112.0 | **7400** | 6748 | 2/0 | 7/37 | **8.9** |
+
+Paired exact Wilcoxon `p`-values (`n=5`; minimum possible is `0.0625`): `M1/S1 l00` vs `EXT_pibt_tp` — stall `p=0.0625` (**−84%**), wait `p=0.0625` (**−78%**); `M1/S3 l00` vs `EXT_pibt_tp` — wait `p=0.0625` (**−55%**); `M1/S1 l10` vs `EXT_fixed_prio` — stall `p=0.0625`, wait `p=0.0625`; `M4/S3 l00` vs `EXT_fixed_prio` — throughput `p=0.0656` (**+25%**).
+
+### 11.4 Honest `m4_admission` Negative Result (`station_wip: 4 → 2`, `n=3`)
+| Config | n | Thru (/h) mean±SD | Stall (s) | Wait (s) | Coll RR/St | p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| `M4_n15__wip4` → `wip2` | 3 | `172.0±60.1 → 72.0±36.5` | `2803 → 3888` | `3477 → 3819` | `0/0 → 0/0` | `18.6 → 15.4` |
+| `M4_n20__wip4` → `wip2` | 3 | `46.0±9.2 → 24.0±0.0` | `7117 → 4982` | `6660 → 3887` | `2/0 → 0/0` | `9.4 → 6.0` |
+
+### 11.5 Live 3-D Gazebo Harmonic `v4` Verification Shift (`v4_gz_verify`)
+- `20/20` AMRs, 2 × 271-beam lidars @ 10 Hz, `scenario:=nominal`, `sim_speed:=1.0`: **`777.0 s`** continuous physics, **`55/104` delivered (`256.5/h`)**, **`0` collisions** (`0` RR, `0` static, `0` obs), **`0` near misses**, **`14` avoided**, **`4/5` deadlocks resolved (`0` escalated, `0` in flight)**, **`14.14 ms` p95**.

@@ -143,7 +143,7 @@ Tests covering these rules (`core/tests/test_nrda_fleet.py`, `core/tests/test_de
 ## 4. Verification
 
 ```bash
-cd core && python3 -m pytest     # 452 unit and integration tests across 33 files, ROS-free
+cd core && python3 -m pytest     # 457 unit and integration tests across 34 files, ROS-free
 # plus 16 ROS 2 tests (sourced) and 10 JS console heartbeat checks
 ./nrda.sh build                  # colcon: core, warehouse, messages, fleet runtime
 ./nrda.sh bench --quick          # scenario benchmark in the 2-D simulator (--realistic for 271 beams, 0.1 s latency)

@@ -317,4 +317,20 @@ Observed in `52:59` live Gazebo run (**`120/120` delivered, `0` RR collisions, `
   - `m4_scale`: sharp congestion phase transition between `n = 15` (`258.0/h`, `0/0` coll) and `n = 20` (`62.0/h`, `6,776.5 s` stall, `16` esc).
   - `factorial` (`beams × latency` on `M1_nrds`): **`0.1 s` actuation latency** — not 271 lidar beams — drives virtually the entire `~2×` throughput collapse.
   - `baseline` (`fixed_prio` vs. `full_nrda_fa` on `M1` & `M4`): full `NRDA-FA` slashes `M1` persistent stalls **−53% to −80%**, cuts escalations **−90% to −100%**, cuts variance **5.7×**, and raises `M4/S3` throughput **+63%**.
-- **Documentation updated:** `docs/BENCHMARK_REPORT.md`, `docs/NRDA_FA_Benchmark_Report.pdf` (5 pages), `docs/NRDA_FA_Unabridged_Monograph.pdf` (Addendum C, 91 pages), `README.md`, and `REMEDIATION_LOG.md`.
+- **Documentation updated:** `docs/BENCHMARK_REPORT.md`, `docs/NRDA_FA_Benchmark_Report.pdf` (5 pages), `docs/NRDA_FA_Unabridged_Monograph.pdf` (Addendum C, 92 pages), `README.md`, and `REMEDIATION_LOG.md`.
+
+### Phase I — Paper v4 Upgrades, External Baselines, Proposition 1 & Gazebo v4 Verify (`paper-v4-upgrades`, 2026-12-29)
+- **`PC-RHCR` rename (`core/nrda_fleet/pc_rhcr.py`):** Renamed from `GD-RHCR` to avoid colliding with *Group Decentralized RHCR* (DeWeese, Li & Qu, `arXiv:2608.17928`, Aug 2026); kept `core/nrda_fleet/gd_rhcr.py` as a compatibility re-export shim. Wire key `AlertMsg("gd_rhcr")` preserved.
+- **Final 2 collision replays eliminated (`10 → 2 → 0` across all 7 replays):**
+  - `A2_pack_cap_s1` (`1 → 0`): preserved `docked_at` while `legs[0].tag == "undock"` in `core/nrda_fleet/sim2d.py`.
+  - `M4_S3_s1` (`1 → 0`): latched `_crossing_risk()` asymmetrically on actual body overlap (`clearance = 0.0`, `id_key(self.rid) > id_key(rid)`) in `core/nrda_fleet/agent.py`. *(Caught and fixed an initial symmetric `clearance = 0.15 m` latch regression that had dropped `ideal_0s` to `120.0/h`; archived in `audit/paper_v4_bench_sym_latch_bak/`.)*
+- **Deduplicated latency compensation (`latency_dedup = True` in `agent.py`):** Stopped double-counting `cfg.latency` inside `safety.reaction` and `safety.scan_age` when `pose_c`/`pts_b` already predict ahead by `cfg.latency`. Formalized in `docs/SAFETY_ENVELOPE_PROPOSITION.md` (Proposition 1, Cecchi RA-L 2021 style).
+  - Clean `latency_ablation` (`M1_nrds`, `beams=271`, `n=3`): `S1_nominal` `104.0±42.1 → 122.0±3.5/h` (**+17.3%**, **12× lower SD**), stalls `1496 → 881 s` (**−41.1%**), collisions `0/1 → 0/0`; `S3_busy` `94.0±42.6 → 114.0±45.3/h` (**+21.3%**), stalls `2444 → 1397 s` (**−42.8%**), collisions `0/0`.
+- **Honest `m4_admission` negative result (`M4_deeptree`, `S3_busy`, `n=3`):** Tightening `station_wip: 4 → 2` cut `n=20` stalls `7117 → 4982 s` (**−30%**) and collisions `2/0 → 0/0`, but halved throughput (`n=15: 172 → 72/h`, `n=20: 46 → 24/h`).
+- **`external_baselines` (`75/75` runs, `n=5`, `beams=91`, `audit/paper_v4_bench/summary.md`):**
+  - `M1/S1 (0.0 s)`: `NRDA_FA_v4` vs `EXT_pibt_tp`: stalls `341 vs 2126 s` (**−84%**, `p=0.0625`), wait `690 vs 3145 s` (**−78%**, `p=0.0625`), SD `±15.5 vs ±84.0` (**5.4×**), esc `3 vs 14`, `0/0` collisions.
+  - `M1/S3 (0.0 s)`: wait `1992 vs 4393 s` (**−55%**, `p=0.0625`), stalls `1546 vs 2945 s`, esc `6 vs 12`.
+  - `M1 (0.1 s)`: `NRDA_FA_v4` kept lowest wait (`S1: 1982 vs 3210/3860 s`, `p=0.0625` vs `fixed_prio`) & p95 compute (`20.5 ms`); `EXT_pibt_tp` reached slightly higher raw throughput (`117.6 vs 92.4/h`).
+  - `M4/S3 (0.0 s)`: `NRDA_FA_v4` highest throughput (`48.0 vs 39.6/38.4/h`, `+25%` vs `fixed_prio`, `p=0.0656`) and fastest p95 compute (`8.9 ms`).
+- **Live 3-D Gazebo Harmonic verification (`v4_gz_verify`, `audit/paper_v4_bench/gazebo_v4_verify.json`):** `20/20` AMRs, `777.0 s` continuous real-time physics, `55/104` delivered (**`256.5/h`**), **`0` collisions**, **`0` near misses**, `14` avoided, `4/5` deadlocks resolved (`0` escalated, `0` in flight), **`14.14 ms` p95**.
+- **Tests:** **`457/457`** core pytest tests passing across **`34`** files (added `core/tests/test_v4_upgrades.py`).
