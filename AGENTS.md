@@ -188,7 +188,9 @@ python3 benchmarks/run_scenarios.py --realistic --scenarios S1_nominal S2_blocka
 
 ---
 
-## 5. Phase Series G (G1–G4) — Decentralized GD-RHCR, PIBT-TP, Admission Control & Perception Hygiene
+## 5. Phase Series G (G1–G4) — Decentralized PC-RHCR (formerly GD-RHCR), PIBT-TP, Admission Control & Perception Hygiene
+
+> **Naming update (`paper-v4-upgrades`, 2026-12-29):** Phase G3's heuristic planner is now **`PC-RHCR`** (`core/nrda_fleet/pc_rhcr.py`; `gd_rhcr.py` kept as a compatibility shim) to avoid colliding with *Group Decentralized RHCR (GD-RHCR)* (DeWeese, Li & Qu, `arXiv:2608.17928`, Aug 2026).
 
 This phase series moves beyond reactive symptom patches to eliminate **capacity cul-de-sac deadlocks** (`pack 1/2/3`), **phantom `lidar:*` obstacles**, and **reactive-only conflict resolution** — while staying **100% decentralized** (zero central server).
 

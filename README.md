@@ -74,7 +74,7 @@ The goal of this project (**SIH26123**) is a **fully decentralised, real-time, c
 ### Key Engineering Breakthroughs
 1. **Proactive Decentralised Conflict Resolution (`Phase G`):**
    - **PC-RHCR (`core/nrda_fleet/pc_rhcr.py`):** renamed from `GD-RHCR` to avoid colliding with DeWeese, Li & Qu (`arXiv:2608.17928`, Aug 2026); forms local 2–5 AMR transitive conflict groups over a 10 s horizon, elects a deterministic leader (`min id_key`), and issues proactive reroutes/yields over `AlertMsg("gd_rhcr")` — skipping reroutes within `2.5 m` of a robot's goal bay so docking completes cleanly.
-   - **PIBT-TP (`_effective_priority()`):** boosts priority by `+10` for robots exiting dead-end stations/bays and propagates bounded, cycle-safe priority inheritance (depth 4) across reverse wait edges inside both `claims.py` and `gd_rhcr.py`.
+   - **PIBT-TP (`_effective_priority()`):** boosts priority by `+10` for robots exiting dead-end stations/bays and propagates bounded, cycle-safe priority inheritance (depth 4) across reverse wait edges inside both `claims.py` and `pc_rhcr.py`.
    - **Pack-zone admission control (`pack_zone_cap = 2`):** prevents more than 2 AMRs from piling into the `packing_induct_1/2/3` dead-end corner simultaneously.
    - **Perception hygiene:** requires 15 lidar scans (vs. 5 local) before broadcasting an unmapped obstacle fleet-wide, ignores peer bodies (`pad = 1.2 m`), and expires unseen `lidar:*` entries locally after 60 s.
 2. **Single-File Corridor Engineering (`VE`):**
@@ -123,7 +123,7 @@ The goal of this project (**SIH26123**) is a **fully decentralised, real-time, c
 | Path | Contents |
 |---|---|
 | `core/visison/` | Core planning primitives: reservation-aware bypass planner, ORCA-DD, emergency/standoff logic, `MotionArbiter` |
-| `core/nrda_fleet/` | ROS-free fleet OS: `agent.py`, `gd_rhcr.py`, `claims.py`, `deadlock.py`, `scheduler.py`, `lane_graph.py`, `allocation.py`, `bypass.py`, `standoff.py`, `safety.py`, `sim2d.py`, `metrics.py` |
+| `core/nrda_fleet/` | ROS-free fleet OS: `agent.py`, `pc_rhcr.py` (`gd_rhcr.py` shim), `claims.py`, `deadlock.py`, `scheduler.py`, `lane_graph.py`, `allocation.py`, `bypass.py`, `standoff.py`, `safety.py`, `sim2d.py`, `metrics.py` |
 | `core/tests/` | **457 unit & integration tests** across **34 files** (including `test_v4_upgrades.py`, `test_gd_rhcr.py`, `test_deadlock_escapes.py`, `test_collision_regressions.py`, `test_drp_rungs.py`, `test_standoff_wiring.py`) |
 | `ros2_ws/src/nrds_warehouse_sim/` | Gazebo Harmonic warehouse world, AMR-01 SDF model, 20 assigned parking/charger bays, fleet config (`fleet.yaml`, `floor_boxes.yaml`), launch files |
 | `ros2_ws/src/nrda_msgs/` | Typed ROS 2 peer-bus messages (`RobotState`, `ClaimSet`, `Bid`, `Task`, `Alert`, `Control`, `SafetyEvent`) |

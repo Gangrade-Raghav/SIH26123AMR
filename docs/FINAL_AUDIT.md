@@ -66,7 +66,7 @@ The same agent code runs in the fast 2-D simulator (`core/nrda_fleet/sim2d.py`) 
 | Last line of defence | Lidar safety supervisor: hard stop, protective field, warning field, rotation guard, arc guard | `safety.py` | Runtime | 10 |
 | Gazebo command/feedback delay | Latency compensation (pose prediction), scan/pose time alignment | `agent.tick`, `edge_agent_node._pose_at` | Runtime | 11 |
 | After a physical contact | Collision auto-recovery (lidar-checked 0.4 m move, clears self-reported `lidar:{rid}:*` within 1.2 m, then re-plan) | `agent._collision_recover` | Runtime | 11 |
-| Proactive multi-agent resolution (Phase G) | GD-RHCR local conflict groups (`2–5` AMRs, `10 s` horizon), PIBT-TP dead-end priority inheritance, `pack_zone_cap = 2` | `gd_rhcr.py`, `claims.py`, `agent.py` | Runtime | See `MASTER_PROJECT_REPORT.md` |
+| Proactive multi-agent resolution (Phase G / v4) | **PC-RHCR** local conflict groups (`2–5` AMRs, `10 s` horizon; renamed from `GD-RHCR` citing DeWeese, Li & Qu `arXiv:2608.17928`), PIBT-TP dead-end priority inheritance, `pack_zone_cap = 2` | `pc_rhcr.py` (`gd_rhcr.py` shim), `claims.py`, `agent.py` | Runtime | See `MASTER_PROJECT_REPORT.md` & `BENCHMARK_REPORT.md` |
 | Robot health / faults | Operational health state machine (`can_move`, `eligible_for_cbba`) + heartbeat timeout | `health.py`, `agent.py` | Runtime | 14.8 |
 | Independent collision counting | OBB **separating-axis test** + contact sensors + near-miss gap + 2 s de-duplication | `safety_monitor.py`, `visison/geometry.py` | Runtime (monitor) | 14.7 |
 | Simulated lidar (CPU) | Vectorised ray vs oriented-box **slab intersection** | `raycast.py`, `lidar_emulator_node.py` | Tooling | 14.5 |

@@ -50,7 +50,7 @@
 3. **Alonso-Mora, J., Breitenmoser, A., Rufli, M., Beardsley, P., & Siegwart, R. (2013).** *"Optimal Reciprocal Collision Avoidance for Multiple Non-Holonomic Robots."* DARS. → Differential-drive adaptation of ORCA.
 4. **Phillips, M., & Likhachev, M. (2011).** *"SIPP: Safe Interval Path Planning for Dynamic Environments."* IEEE ICRA. → Basis for **L3 continuous-time safe intervals** (`visison/intervals.py`, `scheduler.py`).
 5. **Li, J., Tinka, A., Kiesel, S., Durham, J. W., Kumar, T. K. S., & Koenig, S. (2021).** *"Lifelong Multi-Agent Path Finding in Large-Scale Warehouses."* AAAI. → **RHCR (Rolling-Horizon Collision Resolution)**.
-6. **Group Decentralized RHCR (GD-RHCR) literature (2024–2025).** Transitive space-time overlap partitioning into parallel local conflict groups with deterministic leadership. → Basis for **Phase G3** (`gd_rhcr.py`).
+6. **Rolling-Horizon Collision Resolution (RHCR) & Group Decentralized RHCR.** Li et al. (AAAI 2021) for windowed replanning; DeWeese, Li & Qu (`arXiv:2608.17928`, Aug 2026) coined *GD-RHCR* with a formal LI-MDP duality proof. Our **PC-RHCR** (`core/nrda_fleet/pc_rhcr.py`) is a lightweight ROS 2 / DDS claim-overlap adaptation renamed to avoid colliding with GD-RHCR.
 7. **Okumura, K., Machida, M., Défago, X., & Tamura, Y. (2019/2022).** *"Priority Inheritance with Backtracking for Iterative Multi-Agent Path Finding."* IJCAI / Artificial Intelligence. → Basis for **PIBT**.
 8. **PIBT-TP (Temporary Priorities for Dead-Ends) literature.** Extends PIBT completeness beyond biconnected graphs into tree-shaped warehouse bays/stations. → Basis for **Phase G2** (`claims.py`, `agent.py:_effective_priority`).
 9. **League of Robot Runners (2024–2025) — Online Guidance Graphs & Traffic Flow.** Live congestion-aware edge weighting on directed warehouse graphs. → Basis for **Phase F1** (`agent.py:_cost_fn`).
@@ -75,7 +75,7 @@ A naive centralized planner creates a **single point of failure**, scales poorly
 ### 2.2 Why Decentralized Architecture?
 NRDA-FA adopts a **strictly decentralized edge-agent architecture** where **every AMR runs an identical, autonomous `EdgeAgent` node** with:
 1. **Zero central dispatcher & zero single point of failure:** If one robot loses power, stalls, or disconnects, the remaining 19 AMRs detect silence after `peer_timeout = 3.0 s`, purge its auctioned tasks, keep its last body footprint blocked as a static obstacle, and continue operating.
-2. **Deterministic replica agreement (no consensus stalls):** Claim precedence, DRP leader election, and GD-RHCR group leadership are all computed deterministically from replicated state (`owner-authoritative snapshots` + `id_key`). Every robot reaches the **same verdict** without multi-round locking protocols.
+2. **Deterministic replica agreement (no consensus stalls):** Claim precedence, DRP leader election, and PC-RHCR group leadership are all computed deterministically from replicated state (`owner-authoritative snapshots` + `id_key`). Every robot reaches the **same verdict** without multi-round locking protocols.
 3. **Sub-50 ms onboard replanning:** Each AMR plans only its own `8.0 s` rolling window (`4 Hz` moving, `1 Hz` idle) and tiny `2–5` robot conflict groups — achieving `plan_ms_p95 < 32 ms` in Phase G benchmarks.
 4. **Hard physical safety independence:** Motor commands are gated locally by raw lidar (`SafetySupervisor` + `ORCA-DD` + `MotionArbiter`), completely independent of network health or peer honesty.
 5. **Honest independent auditing:** A separate `SafetyMonitor` reads Gazebo ground truth (`/nrda/ground_truth`) and chassis contact sensors directly — agents cannot hide or under-report their own collisions.
@@ -95,14 +95,14 @@ flowchart TB
     T1["/fleet/state (10 Hz heartbeat)"]
     T2["/fleet/claims (4 Hz + on-change snapshots)"]
     T3["/fleet/bids (CBBA auctions)"]
-    T4["/fleet/alerts (obstacles, DRP, GD-RHCR, ownership)"]
+    T4["/fleet/alerts (obstacles, DRP, PC-RHCR, ownership)"]
     T5["/fleet/tasks & /fleet/control"]
   end
 
   subgraph AMR["Per-Robot EdgeAgent (×20 independent instances)"]
     L5["L5: LaneGraph A* + Live Congestion Cost"]
     L4["L4: CBBA Allocator + Pack/Station Admission"]
-    L3["L3: SIPP Scheduler + Claims + Green-Wave<br/>+ PIBT-TP + GD-RHCR (10 s groups)"]
+    L3["L3: SIPP Scheduler + Claims + Green-Wave<br/>+ PIBT-TP + PC-RHCR (10 s groups)"]
     DRP["DRP: WFG Cycle Detector + D1–D6 + Autonomous Rung 4"]
     L2["L2 / L2b: Visison Bypass + Standoff Chain-Reverse"]
     L1["L1: Perception + Risk + ORCA-DD + SafetySupervisor"]
@@ -149,7 +149,7 @@ sequenceDiagram
     A->>A: L3 Scheduler.plan(): SIPP + green-wave + PIBT-TP claims
     A->>B: Publish ClaimMsg snapshot (owner-authoritative)
     A->>A: DRP _drp_tick(): detect cycles / stalled chains / auto-recover
-    A->>A: GD-RHCR _gd_rhcr_tick() (1 Hz): local group 2–5 AMRs
+    A->>A: PC-RHCR _gd_rhcr_tick() (1 Hz): local group 2–5 AMRs
     opt Conflict needs proactive action
       A->>B: Broadcast AlertMsg("gd_rhcr", RHCRPlan)
     end
@@ -166,7 +166,7 @@ sequenceDiagram
 
 | Path | Role | Key Size / Contents |
 |---|---|---|
-| `core/nrda_fleet/` | ROS-free fleet autonomy engine | 30 modules (~9,400 LOC): `agent.py` (2,307), `lane_graph.py` (1,088), `cbba.py` (508), `scheduler.py` (481), `metrics.py` (458), `deadlock.py` (426), `bypass.py` (360), `claims.py` (354), `gd_rhcr.py` (189), `safety.py` (189), etc. |
+| `core/nrda_fleet/` | ROS-free fleet autonomy engine | 31 modules: `agent.py`, `lane_graph.py`, `cbba.py`, `scheduler.py`, `metrics.py`, `deadlock.py`, `bypass.py`, `claims.py`, `pc_rhcr.py` (`gd_rhcr.py` shim), `safety.py`, etc. |
 | `core/visison/` | Local geometry, bypass, ORCA-DD, risk, arbiter | 14 modules (~3,550 LOC): `standoff.py` (1,084), `planner.py` (638), `controller.py` (378), `orca.py` (326), `emergency.py` (310), `motion_models.py` (292), `arbiter.py` (231), `geometry.py` (124), etc. |
 | `ros2_ws/src/nrda_msgs/` | Custom ROS 2 IDL messages | `RobotState`, `Claim`, `Bid`, `Task`, `TaskEvent`, `Alert`, `Control`, `SafetyEvent`, `ObstacleList` |
 | `ros2_ws/src/nrda_fleet_ros/` | ROS 2 nodes + Web Console | `edge_agent_node.py`, `gateway_node.py`, `safety_monitor_node.py`, `lidar_emulator_node.py`, `web/{index.html,style.css,app.js}` |
@@ -193,7 +193,7 @@ sequenceDiagram
   - `station_wip = 4` per individual station (1 served + 3 queued).
   - **`pack_zone_cap = 2`** (Phase G1) across **all three `packing_induct_1/2/3` stations combined** — because they share one tight 5 m × 7 m corner, capping the entire zone prevents the 9-robot cul-de-sac pileups observed live. Already-carrying `to_drop` robots are never blocked.
 
-### 4.3 L3 — Space-Time Claims, SIPP, Green-Wave, PIBT-TP & GD-RHCR
+### 4.3 L3 — Space-Time Claims, SIPP, Green-Wave, PIBT-TP & PC-RHCR
 - **Owner-Authoritative Claims (`core/nrda_fleet/claims.py`):**
   - Rolling window: `window = 8.0 s`, confirm delay `confirm = 0.3 s` (skipped when no live peer is within `4 m`).
   - Deterministic precedence (`_wins`, `claims.py:134`):
@@ -205,7 +205,7 @@ sequenceDiagram
     6. Claim stamp bucket (`0.05 s`), base priority, then lowest `id_key`.
 - **In-Place Rotation Margin (`scheduler.py:238`, `_cover_at()`):** Uses `0.02 m` physical margin for `rotate` primitives (fixing phantom adjacent-lane overlap from the old `0.10 m` forward-travel pad).
 - **Green-Wave Speed Scaling (`scheduler.py:419`, `_scale_approach_speed()`):** Added in Phase F3 (`green_wave = True`). For `0.1 < wait_for ≤ 4.0 s` and `u_hold ≥ 1.5 m`, scales approach speed to `v_green` instead of braking to zero and inserting `Leg("wait")`.
-- **GD-RHCR (`core/nrda_fleet/gd_rhcr.py`, `agent.py:1916`):** Added in Phase G3 (`gd_rhcr = True`, ticks at `1 Hz` when moving with active claims and no active DRP plan).
+- **PC-RHCR (`core/nrda_fleet/pc_rhcr.py`, `agent.py:2011`):** Added in Phase G3 and renamed from `GD-RHCR` in `paper-v4-upgrades` (`gd_rhcr = True`, ticks at `1 Hz` when moving with active claims and no active DRP plan; citing DeWeese, Li & Qu `arXiv:2608.17928`, Aug 2026).
   - Builds transitive space-time overlap groups (`2–5` AMRs) over `HORIZON_S = 10.0 s`.
   - Elects leader deterministically (`min id_key`).
   - Runs windowed Prioritized Planning ranking by `(exiting_deadend, loaded_to_drop, wait_age, priority, id_key)`.
@@ -242,7 +242,7 @@ sequenceDiagram
 | **Task Allocation** | CBBA (Choi et al., 2009) | Combined `pack_zone_cap = 2` admission control across `packing_induct_1/2/3`, peer-purge recovery, and `TaskAuthority` ownership tokens. |
 | **Path Planning** | `A*` + Online Guidance Graphs | Zero-radio-cost live peer density & stopped-queue penalties in `_cost_fn()`, moving-approach rerouting (`≤ 8.0 m`). |
 | **Time Scheduling** | SIPP (Phillips & Likhachev, 2011) | Continuous-time `Scheduler._cover_at()` (`0.02 m` rotate margin), **green-wave speed scaling** (`_scale_approach_speed`), owner-authoritative rolling claims. |
-| **Conflict Resolution** | RHCR / GD-RHCR + PIBT / PIBT-TP | Lightweight Python **GD-RHCR** (`gd_rhcr.py`) using transitive `2–5` AMR groups over `AlertMsg` + bounded cycle-safe **PIBT-TP** hook inside `ClaimBook._wins()`. |
+| **Conflict Resolution** | RHCR / GD-RHCR + PIBT / PIBT-TP | Lightweight Python **PC-RHCR** (`pc_rhcr.py`; `gd_rhcr.py` shim) using transitive `2–5` AMR groups over `AlertMsg("gd_rhcr")` + bounded cycle-safe **PIBT-TP** hook inside `ClaimBook._wins()`. |
 | **Local Avoidance** | ORCA-DD (van den Berg / Alonso-Mora) | `visison` dynamic lane-frame bypass with hard deadlines (`HOLD_MAX = 8 s`), anti-loop `_l2_retry` cooldown, and `standoff` chain-reverse. |
 | **Deadlock Handling** | Classic Wait-For Graph | Geometric `D1–D6` DRP classifier, `15 s` anti-relapse tokens, autonomous rung-4 backoff/reroute, `rotation guard` corner escape. |
 | **Safety & Truth** | SAT OBB (Gottschalk, 1996) | Independent Gazebo ground-truth + contact-sensor `SafetyMonitor` writing SQLite audit trail; creeping-motion & corner-gap brake fixes. |
@@ -264,7 +264,7 @@ sequenceDiagram
 
 ### 7.1 Automated Test Suite (Frozen Release)
 - **Core Python (`PYTHONPATH=core python3 -m pytest core/tests -q --tb=short`):** **457 / 457 passed** (34 files)
-  - Includes regression tests for creeping-motion safety (`test_safety_arc_field.py`), rotate-pad physical margin & DRP backoff preservation (`test_deadlock.py`), `rotation guard` escape, `until=inf` obstacle backoff/reroute, `_collision_recover` phantom cleanup, autonomous DRP rung-4 recovery, phantom-obstacle peer/broadcast filtering (`test_phantom_obstacles.py`, **30/30**), bypass deadlines (`test_bypass_deadline.py`), and Phase G (`test_gd_rhcr.py`, **6/6**).
+  - Includes regression tests for creeping-motion safety (`test_safety_arc_field.py`), rotate-pad physical margin & DRP backoff preservation (`test_deadlock.py`), `rotation guard` escape, `until=inf` obstacle backoff/reroute, `_collision_recover` phantom cleanup, autonomous DRP rung-4 recovery, phantom-obstacle peer/broadcast filtering (`test_phantom_obstacles.py`, **30/30**), bypass deadlines (`test_bypass_deadline.py`), Phase G (`test_gd_rhcr.py`, **8/8**), and paper-v4 upgrades (`test_v4_upgrades.py`, **5/5**).
 - **ROS 2 Jazzy (`ros2_ws/src/nrda_fleet_ros/test/test_*.py`):** **8 passed, 2 skipped**.
 - **Web Console:** `node --check web/app.js` passed; **0 / 71 missing DOM IDs** between `app.js` and `index.html`.
 
